@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMORA · 칼라세븐</title>
+<meta name="description" content="칼라세븐의 가시광선 제품군 LUMORA. 피부에 붙이고 20분, Daily light care.">
+<meta name="theme-color" content="#F3F4F5">
+<meta property="og:title" content="LUMORA · 칼라세븐"><meta property="og:description" content="Daily light care. 피부에 붙이고 20분.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314171B'/%3E%3Crect x='6' y='6' width='9' height='9' rx='3' fill='%236FB1D8'/%3E%3Crect x='17' y='6' width='9' height='9' rx='3' fill='%23EFB44F'/%3E%3Crect x='6' y='17' width='9' height='9' rx='3' fill='%23EC8159'/%3E%3Crect x='17' y='17' width='9' height='9' rx='3' fill='%23E0B3A8'/%3E%3C/svg%3E">
+<meta name="claude:search" content="LUMORA is the visible-light product line of Color Seven. Browse the WSF and VPOD devices by colour, the PAMS technology, company history, research, news and customer service. Also known as a brand site or product landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gl:rgba(255,255,255,.2); --gl-b:rgba(255,255,255,.55); --gl-sh:0 24px 60px rgba(40,44,50,.16), inset 0 1px 0 rgba(255,255,255,.7);
+  --ink:#14171B; --body:#3A3E44; --mute:#6E737A; --line:#E4E5E7; --soft:#F3F4F5; --paper:#fff;
+  --steel:#6FB1D8; --mustard:#EFB44F; --coral:#EC8159; --rose:#E0B3A8; --cream:#EAE5E1;
+  --tint:#F3F4F5;
+  --f:'Outfit','Noto Sans KR',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --gut:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--body);font:300 17px/1.8 var(--f);font-feature-settings:'kern','liga';text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color-scheme:light;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3,.big{text-wrap:balance}p,li,summary{text-wrap:pretty}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:var(--gut);max-width:1440px;margin-inline:auto}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400}
+
+.h1{font-weight:300;font-size:clamp(48px,6.6vw,108px);line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.h2{font-weight:400;font-size:clamp(30px,3.9vw,56px);line-height:1.3;letter-spacing:-.045em;color:var(--ink)}
+.h3{font-weight:400;font-size:clamp(21px,2vw,27px);line-height:1.4;letter-spacing:-.03em;color:var(--ink)}
+.cap{font-size:14px;line-height:1.6;color:var(--mute)}
+.idx{display:flex;gap:12px;align-items:baseline;font-size:14px;color:var(--mute);font-weight:400}
+.idx b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.sec{padding-block:clamp(72px,9vw,132px)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.split>.l{position:sticky;top:104px;align-self:start;display:grid;gap:18px}
+@media(max-width:900px){.split{grid-template-columns:1fr}.split>.l{position:static}}
+p.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.85;max-width:34em}
+
+/* reveal + split headings */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+.rv.z{transform:scale(.9) translateY(40px)}.rv.z.in{transform:none}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wd>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease);transition-delay:calc(var(--i,0) * 65ms)}
+.sp.in .wd>span{transform:none}
+.noanim .rv{opacity:1;transform:none;transition:none}
+.noanim .wd>span{transform:none;transition:none}
+.noanim .cb img{clip-path:none;transition:none}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--pg,0));z-index:50}
+
+/* header */
+header{position:fixed;inset:14px 0 auto 0;z-index:40;transition:transform .5s var(--ease);pointer-events:none}
+header.hide{transform:translateY(-140%)}
+.bar{pointer-events:auto;max-width:none;margin-inline:clamp(12px,2.6vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 10px 0 28px;border-radius:32px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:var(--gl-sh);transition:background .4s}
+header.solid .bar{background:rgba(255,255,255,.72)}
+header.dk .bar{background:rgba(30,30,32,.5);border-color:rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+header.dk nav a:not(.pill),header.dk .bar>a{color:#fff}
+header.dk nav a:not(.pill)::after{background:#fff}
+header.dk .bar>a img{filter:brightness(0) invert(1)}
+header.dk .pill{background:#fff;color:var(--ink);border-color:#fff}
+.bar,.bar>a img,nav a{transition:background .5s,border-color .5s,box-shadow .5s,color .4s,filter .4s}
+.bar>a img{height:18px;width:auto}
+nav{display:flex;gap:clamp(16px,2.6vw,36px);font-size:15px;font-weight:400;align-items:center;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;white-space:nowrap;color:var(--ink);position:relative;padding:6px 0}
+nav a:not(.pill)::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:not(.pill):hover::after{transform:scaleX(1)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:25px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:16px;font-weight:400;transition:background .3s,color .3s,box-shadow .3s;will-change:transform}
+.pill:hover{box-shadow:0 10px 28px rgba(20,23,27,.22)}
+.pill.ghost{background:transparent;color:var(--ink)}
+.pill.sm{height:40px;padding:0 20px;font-size:14px}
+@media(max-width:760px){
+  header{inset:10px 0 auto 0}
+  .bar{height:54px;gap:12px;padding:0 8px 0 18px;margin-inline:10px}.bar>a img{height:15px}
+  nav{gap:16px;font-size:14px}nav a.opt{display:none}
+  .pill.sm{height:36px;padding:0 16px;font-size:13px}
+}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:780px;overflow:hidden;background:#E9EBEE}
+.hero .pic{position:absolute;inset:-4% -3% -4% 18%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%);will-change:transform;transform:translate3d(calc(var(--mx,0) * -18px),calc(var(--sy,0) * .16px + var(--my,0) * -12px),0) scale(calc(1.06 - var(--hp,0) * .05))}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.hero .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px circle at var(--gx,70%) var(--gy,50%),rgba(255,255,255,.8),rgba(255,236,200,.32) 40%,transparent 70%);mix-blend-mode:screen}
+.hero .copy{position:absolute;inset:0;display:flex;align-items:center}
+.hero .in{max-width:640px;display:grid;gap:22px}
+.hero .ln{display:block;overflow:hidden}
+.hero .ln>span{display:block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--d,0) * .14s)}
+@keyframes up{to{transform:none}}
+.hero .sub{color:var(--ink);font-size:clamp(17px,1.5vw,20px);max-width:24em;opacity:0;animation:fade 1s .7s var(--ease) forwards}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1s .9s var(--ease) forwards}
+@keyframes fade{to{opacity:1}}
+.hcards{position:absolute;left:0;right:0;bottom:clamp(20px,3.4vw,44px);z-index:3}
+.hcards .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.gcard{display:grid;gap:10px;padding:10px;border-radius:30px;background:var(--gl);border:1px solid var(--gl-b);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:var(--gl-sh);text-decoration:none;color:var(--ink);transition:transform .5s var(--ease),background .4s,box-shadow .4s;position:relative;overflow:hidden}
+.gcard::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);pointer-events:none}
+.gcard:hover{transform:translateY(-8px);background:rgba(255,255,255,.34);box-shadow:0 34px 70px rgba(40,44,50,.22),inset 0 1px 0 rgba(255,255,255,.8)}
+.gcard .im{aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#eceef0}
+.gcard .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gcard:hover .im img{transform:scale(1.06)}
+.gcard .lb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 4px 10px;font-size:clamp(15px,1.3vw,18px);font-weight:400;letter-spacing:-.01em}
+.gcard .lb i{width:38px;height:38px;border-radius:50%;border:1px solid rgba(20,23,27,.55);display:grid;place-items:center;font-style:normal;transition:background .3s,color .3s,transform .4s var(--ease)}
+.gcard:hover .lb i{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+.hero .copy{padding-bottom:clamp(230px,26vw,340px);padding-top:96px}
+.scrollhint{display:none}
+.scrollhint{position:absolute;left:var(--gut);bottom:30px;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink)}
+.scrollhint i{display:block;width:1px;height:46px;background:rgba(20,23,27,.25);position:relative;overflow:hidden}
+.scrollhint i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--ink);animation:drop 1.8s var(--ease) infinite}
+@keyframes drop{to{top:110%}}
+@media(max-width:760px){
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
+  .hero .copy{order:0}.hero .pic{order:1}.hcards{order:2}
+  .hero .pic{position:relative;inset:auto;aspect-ratio:4/3;transform:none;-webkit-mask-image:none;mask-image:none}
+  .hero .glow{display:none}
+  .hero .copy{position:static;padding:calc(54px + 36px) var(--gut) 32px;background:#fff}
+  .hcards{position:static;background:#E9EBEE;padding:20px 0 28px}
+  .hcards .wrap{padding-inline:0}
+  .hcards .g4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--gut);scrollbar-width:none}
+  .hcards .g4::-webkit-scrollbar{display:none}
+  .gcard{flex:0 0 74%;scroll-snap-align:center;background:rgba(255,255,255,.6)}
+}
+
+/* marquees */
+.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:#fff}
+.mq .tr{display:inline-flex;animation:mq 38s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:36px;padding:20px 18px;font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em;color:var(--ink);font-weight:300}
+.mq span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.words{overflow:hidden;white-space:nowrap;padding-block:clamp(28px,4vw,56px);background:#fff}
+.words .row{display:inline-flex;gap:.5em;font-size:clamp(72px,14vw,220px);line-height:1;letter-spacing:-.05em;font-weight:300;will-change:transform;transform:translate3d(calc(var(--sx,0) * var(--dir,-1) * 1px),0,0)}
+.words .row span{color:var(--ink)}
+.words .row span.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.words .row span.c1{color:var(--steel)}.words .row span.c2{color:var(--mustard)}.words .row span.c3{color:var(--coral)}.words .row span.c4{color:var(--rose)}
+
+/* statement */
+.state{padding-block:clamp(96px,14vw,200px)}
+.state p.big{font-size:clamp(28px,4.2vw,62px);line-height:1.42;letter-spacing:-.045em;font-weight:400;color:var(--ink);max-width:20em}
+.state p.big .w{opacity:.14;transition:opacity .5s}
+.state p.big .w.on{opacity:1}
+.state .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);margin-top:clamp(40px,6vw,88px);align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.stats>div{padding:22px 18px 0 0}
+.stats>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(44px,5.6vw,88px);font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats b small{font-size:.38em;letter-spacing:-.02em;margin-left:4px;font-weight:400}
+.stats span{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.state .row{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div:nth-child(3){border-left:0;padding-left:0}.stats>div:nth-child(n+3){margin-top:28px}}
+
+/* full-bleed photo, natural ratio, zooms out to full frame */
+.bleed{position:relative;overflow:hidden;background:var(--soft);line-height:0}
+.bleed .im{overflow:hidden;line-height:0}
+.bleed img{width:100%;height:auto;transform:translate3d(0,var(--ty,0%),0) scale(var(--z,1.13));will-change:transform}
+.bleed .gstats{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(20px,3.4vw,44px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);line-height:1.4}
+.bleed .gstats>div{padding:clamp(18px,2vw,30px);border-radius:30px;background:var(--gl);border:1px solid var(--gl-b);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:var(--gl-sh);position:relative;overflow:hidden}
+.bleed .gstats>div::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%);pointer-events:none}
+.bleed .gstats b{display:block;font-size:clamp(40px,5vw,80px);font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;position:relative}
+.bleed .gstats b small{font-size:.38em;letter-spacing:-.02em;margin-left:4px;font-weight:400}
+.bleed .gstats span{display:block;margin-top:10px;font-size:15px;color:#2a2e34;position:relative}
+.bleed .tag{top:var(--gut);bottom:auto}
+@media(max-width:900px){.bleed .gstats{position:static;grid-template-columns:repeat(2,minmax(0,1fr));padding:20px var(--gut) 28px;background:var(--soft)}.bleed .gstats>div{background:#fff;border-color:var(--line);box-shadow:none;backdrop-filter:none}.bleed .gstats>div::before{display:none}.bleed .tag{display:none}}
+.cb img{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--ease)}
+.cb[data-rev=l] img{clip-path:inset(0 100% 0 0)}.cb[data-rev=r] img{clip-path:inset(0 0 0 100%)}.cb[data-rev=b] img{clip-path:inset(100% 0 0 0)}.cb[data-rev=c] img{clip-path:inset(50% 50% 50% 50%)}
+.cb.in img{clip-path:inset(0 0 0 0)}
+.bleed .tag{position:absolute;left:var(--gut);bottom:var(--gut);display:flex;gap:10px;flex-wrap:wrap;line-height:1}
+.glass{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);font-size:14px;color:var(--ink);font-weight:400;line-height:1}
+.glass i{width:12px;height:12px;border-radius:50%;display:block}
+
+/* products */
+.prod{background:color-mix(in srgb,var(--tint) 10%,#fff);transition:background .9s var(--ease)}
+.shopfull{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;margin-top:clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
+.pbg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.pbg i{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease);background:radial-gradient(55% 70% at 22% 32%,color-mix(in srgb,var(--c) 38%,#fff),transparent 72%),radial-gradient(60% 70% at 84% 80%,color-mix(in srgb,var(--c) 58%,#fff),transparent 72%),linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff),color-mix(in srgb,var(--c) 42%,#fff))}
+.pbg i.on{opacity:1}
+.pbg::after{content:"";position:absolute;width:62vmax;height:62vmax;left:-14vmax;top:-26vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 62%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(34vmax,16vmax,0)}}
+.stagewrap{perspective:1400px}
+.stage{position:relative;aspect-ratio:1/1;overflow:hidden;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0) * 1deg)) rotateY(calc(var(--tx,0) * 1deg));transition:transform .5s var(--ease)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12%;opacity:0;transform:scale(.9) translateY(18px) rotate(-3deg);transition:opacity .8s var(--ease),transform 1.3s var(--ease);filter:drop-shadow(0 40px 36px rgba(70,40,30,.24))}
+.stage img.on{opacity:1;transform:none}
+.stage img.pair{padding:4%}
+.stage .glass{position:absolute;left:24px;top:24px;z-index:2}
+.pinfo{display:grid;align-content:center;padding:clamp(24px,4vw,64px) var(--gut) clamp(24px,4vw,64px) clamp(24px,4vw,64px)}
+.pinfo .gp{padding:clamp(28px,3.4vw,56px);border-radius:36px;background:var(--gl);border:1px solid var(--gl-b);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);box-shadow:var(--gl-sh);position:relative;overflow:hidden}
+.pinfo .gp::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%);pointer-events:none}
+.pinfo .gp>*{position:relative}
+.tabs{display:inline-flex;padding:4px;border-radius:26px;background:rgba(20,23,27,.06);position:relative;margin-bottom:34px;justify-self:start}
+.tab{position:relative;z-index:1;height:44px;padding:0 24px;border:0;background:none;border-radius:22px;font-size:15px;font-weight:400;transition:color .3s}
+.tab[aria-selected="true"]{color:#fff}
+.tabs .thumb{position:absolute;z-index:0;top:4px;left:4px;height:44px;border-radius:22px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease)}
+.pinfo .ko{font-size:15px;color:var(--mute);font-weight:400}
+.pinfo .nm{font-size:clamp(48px,6.4vw,104px);font-weight:300;letter-spacing:-.05em;line-height:1.02;color:var(--ink);margin:6px 0 20px}
+.pinfo .desc{max-width:27em;margin-bottom:30px;min-height:7em;font-size:16.5px}
+.sw{display:flex;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+.sw button{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 8px;border-radius:24px;border:1px solid rgba(20,23,27,.12);background:#fff;font-size:15px;font-weight:400;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.sw button:hover{transform:translateY(-3px)}
+.sw button i{width:32px;height:32px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.06)}
+.sw button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.autobar{height:2px;background:rgba(20,23,27,.1);margin-bottom:30px;max-width:320px;overflow:hidden}
+.autobar i{display:block;height:100%;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.autobar.run i{animation:ab 3.6s linear forwards}
+@keyframes ab{to{transform:scaleX(1)}}
+@media(max-width:900px){.shopfull{grid-template-columns:1fr}.pinfo{padding:18px var(--gut) 36px}.pinfo .desc{min-height:0}}
+
+/* horizontal gallery */
+.hs{position:relative;background:#fff}
+.hs .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.hs .track{display:flex;gap:clamp(16px,2vw,32px);padding-inline:var(--gut);will-change:transform;align-items:center}
+.hs .track figure{margin:0;flex:none;height:76svh;position:relative;overflow:hidden;border-radius:30px;background:#F0F1F2}
+.hs .track figure img{height:100%;width:auto;max-width:none}
+.hs .count{position:absolute;right:var(--gut);bottom:28px;font-size:14px;color:var(--ink);padding:10px 18px;border-radius:24px;background:rgba(255,255,255,.55);border:1px solid var(--gl-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-variant-numeric:tabular-nums;display:flex;gap:12px;align-items:center}
+.hs .count i{display:block;width:120px;height:1px;background:var(--line);position:relative}
+.hs .count i::after{content:"";position:absolute;left:0;top:0;height:1px;width:calc(var(--hp2,0) * 100%);background:var(--ink)}
+@media(max-width:760px){
+  .hs{height:auto!important}.hs .pin{position:static;height:auto;display:block;overflow:visible;padding-block:48px}
+  .hs .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+  .hs .track::-webkit-scrollbar{display:none}
+  .hs .track figure{height:62svh;scroll-snap-align:center}.hs .count{display:none}
+}
+
+/* vision split */
+.vis{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh;isolation:isolate;overflow:hidden}
+.vbg{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 18% 30%,#F8E6DE,transparent 70%),radial-gradient(60% 70% at 86% 82%,#E7B9AB,transparent 72%),linear-gradient(120deg,#F3DAD1,#EBC4B7 50%,#F4E0D5);overflow:hidden}
+.vbg::after{content:"";position:absolute;width:60vmax;height:60vmax;right:-20vmax;top:-24vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.65),transparent 62%);animation:drift2 15s ease-in-out infinite alternate}
+@keyframes drift2{to{transform:translate3d(-26vmax,18vmax,0)}}
+.vis .ph{position:relative;overflow:hidden;line-height:0;background:transparent}
+.vis .ph img{position:sticky;top:0;width:100%;height:100svh;object-fit:contain;object-position:50% 50%;padding:6svh 4vw;filter:drop-shadow(0 50px 50px rgba(120,60,50,.28));transform:scale(var(--z,1.04))}
+.vis .tx{margin:clamp(20px,3vw,48px) var(--gut) clamp(20px,3vw,48px) clamp(20px,3vw,48px);padding:clamp(32px,4.4vw,72px);border-radius:40px;background:var(--gl);border:1px solid var(--gl-b);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);box-shadow:var(--gl-sh);display:grid;align-content:center;gap:26px}
+.vis .tx p.t{font-size:clamp(17px,1.45vw,19px);line-height:1.9;max-width:32em}
+@media(max-width:900px){.vis{grid-template-columns:1fr}.vis .ph{aspect-ratio:3/4;max-height:80svh}.vis .ph img{position:static;height:100%}.vis .tx{margin:16px var(--gut) 24px;padding:30px 24px}}
+
+/* tech */
+.why{display:grid;gap:0;border-top:1px solid var(--ink)}
+.why>div{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:30px 0;border-bottom:1px solid var(--line)}
+.why b{font-size:15px;font-weight:500;color:var(--ink);padding-top:6px}
+.why p.t{font-size:clamp(21px,2.2vw,30px);line-height:1.5;letter-spacing:-.035em;color:var(--ink);font-weight:400}
+.chain{margin-top:clamp(48px,7vw,88px)}
+.chain ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.chain li{padding:22px 18px 0 0;color:#B4B8BD;transition:color .5s;position:relative}
+.chain li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--ink);transition:width .8s var(--ease)}
+.chain li.on{color:var(--ink)}
+.chain li.on::before{width:100%}
+.chain li b{display:block;font-size:13px;font-weight:500;margin-bottom:8px}
+.chain li span{font-size:clamp(16px,1.5vw,19px);line-height:1.5;letter-spacing:-.02em;font-weight:400}
+@media(max-width:760px){.chain ol{grid-template-columns:1fr}.chain li{padding:18px 0;border-bottom:1px solid var(--line)}.chain li::before{display:none}}
+.proc{margin-top:clamp(64px,9vw,128px)}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:5px;top:6px;width:1px;height:calc((100% - 12px) * var(--tp,0));background:var(--ink)}
+.tl li{position:relative;padding:0 0 30px;color:#A9ADB3;transition:color .5s}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-34px;top:11px;width:11px;height:11px;border-radius:50%;background:#fff;border:1px solid #BFC3C8;transition:background .4s,border-color .4s,transform .5s var(--ease)}
+.tl li.on{color:var(--ink)}
+.tl li.on::before{background:var(--ink);border-color:var(--ink);transform:scale(1.25)}
+.tl li b{font-weight:500;font-size:14px;margin-right:12px;font-variant-numeric:tabular-nums}
+.tl li span{font-size:clamp(17px,1.6vw,20px);letter-spacing:-.02em;line-height:1.7}
+
+/* research */
+.paper{border-top:1px solid var(--ink)}
+.paper a{display:grid;grid-template-columns:70px 1fr 220px;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline;transition:padding .45s var(--ease),background .3s}
+.paper a:hover{padding-left:14px;background:var(--soft)}
+.paper .y{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.paper .t{font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:var(--ink);font-weight:400;letter-spacing:-.01em}
+.paper .j{font-size:14px;color:var(--mute);text-align:right}
+.paper .k{display:block;font-size:13px;color:var(--mute);margin-bottom:4px;font-weight:400}
+@media(max-width:760px){.paper a{grid-template-columns:1fr;gap:6px}.paper .j{text-align:left}}
+
+/* light symbols */
+.sym{position:relative;display:flex;align-items:center;min-height:100svh;background:var(--soft);overflow:hidden;isolation:isolate}
+.sym .tx{width:min(560px,calc(100% - var(--gut) * 2));margin-left:max(var(--gut),calc((100vw - 1440px)/2 + var(--gut)));padding:clamp(28px,3.4vw,52px);border-radius:36px;background:rgba(255,255,255,.26);border:1px solid var(--gl-b);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);box-shadow:var(--gl-sh);display:grid;gap:22px;position:relative;z-index:1}
+.sym .ph{position:absolute;inset:0;z-index:-1;overflow:hidden;line-height:0}
+.sym .ph img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;transform:scale(var(--z,1.1))}
+.gridbox{display:flex;align-items:center;gap:28px;margin:10px 0 6px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:170px;flex:none}
+.g5 i{aspect-ratio:1;border-radius:4px;background:#D9DCE0;transition:background .4s,transform .4s var(--ease),box-shadow .4s}
+.g5 i.on{background:var(--c);transform:scale(1.1);box-shadow:0 0 18px var(--c)}
+.gridbox .sn{font-size:clamp(30px,3.2vw,44px);font-weight:300;letter-spacing:.02em;line-height:1.1;color:var(--ink)}
+.gridbox .sd{color:#3a3e44;margin-top:6px}
+.keys{display:flex;gap:8px;flex-wrap:wrap}
+.keys button{height:44px;padding:0 20px;border-radius:22px;border:1px solid #CDD0D4;background:#fff;font-size:14px;letter-spacing:.06em;font-weight:400;transition:background .3s,color .3s,transform .3s var(--ease)}
+.keys button:hover{transform:translateY(-3px)}
+.keys button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:900px){.sym{display:block;min-height:0;background:var(--soft)}.sym .ph{position:relative;inset:auto;aspect-ratio:4/3;z-index:0}.sym .tx{width:auto;margin:-48px var(--gut) 28px;padding:28px 22px;background:rgba(255,255,255,.7)}}
+
+/* app */
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin-top:clamp(40px,5vw,64px);align-items:start;padding-bottom:clamp(40px,6vw,80px)}
+.ph3{display:grid;gap:22px;justify-items:center;text-align:center;transform:translateY(calc(var(--off,0) * 1px + (var(--r,.5) - .5) * var(--sp,0) * 1px))}
+.ph3:nth-child(2){--off:64;--sp:-70}
+.ph3:nth-child(1){--sp:50}
+.ph3:nth-child(3){--sp:50}
+.ph3 img{width:min(100%,340px);animation:float 6s ease-in-out infinite;transition:transform .5s var(--ease)}
+.ph3:nth-child(2) img{animation-delay:-2s}.ph3:nth-child(3) img{animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.ph3:hover img{animation-play-state:paused;transform:scale(1.03)}
+@media(max-width:760px){
+  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(var(--gut) * -1);padding:0 var(--gut) 12px;scrollbar-width:none}
+  .phones::-webkit-scrollbar{display:none}
+  .ph3{flex:0 0 74%;scroll-snap-align:center;--off:0 !important;--sp:0 !important}
+}
+
+/* history */
+.hist{border-top:1px solid var(--ink)}
+.hist>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}
+.hist .yr{font-size:clamp(34px,4.6vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hist ul{display:grid;gap:10px}
+.hist li{display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:17px;line-height:1.65}
+.hist li b{font-weight:400;font-size:14px;color:var(--mute);padding-top:3px;font-variant-numeric:tabular-nums}
+.hist li.key span{color:var(--ink);font-weight:400}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink)}
+.flow div{padding:26px 24px 0 0}
+.flow div+div{padding-left:24px;border-left:1px solid var(--line)}
+.flow b{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:300;letter-spacing:-.03em;color:var(--ink);margin:8px 0 4px}
+@media(max-width:760px){.hist>div{grid-template-columns:1fr;gap:12px}.flow{grid-template-columns:1fr}.flow div,.flow div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+/* news */
+.news a{display:grid;grid-template-columns:110px 1fr 24px;gap:20px;padding:24px 0;border-top:1px solid var(--line);text-decoration:none;align-items:baseline;transition:padding .45s var(--ease),background .3s}
+.news a:last-child{border-bottom:1px solid var(--line)}
+.news a:hover{padding-left:14px;background:var(--soft)}
+.news .d{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.news .t{font-size:clamp(17px,1.7vw,22px);letter-spacing:-.025em;line-height:1.5;color:var(--ink);font-weight:400}
+.news .ar{color:var(--mute);transition:transform .4s var(--ease)}
+.news a:hover .ar{transform:translate(4px,-4px)}
+@media(max-width:760px){.news a{grid-template-columns:1fr 20px}.news .d{grid-column:1/-1}}
+
+/* faq / contact */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px 0;font-size:clamp(18px,1.7vw,21px);font-weight:400;color:var(--ink);letter-spacing:-.02em;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:14px;height:14px;flex:none;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat;transition:transform .45s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+details[open] .a{grid-template-rows:1fr}
+details .a>p{overflow:hidden;color:var(--body);max-width:38em}
+details[open] .a>p{padding-bottom:26px}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--ink)}
+.contact>div{padding:24px 24px 0 0;display:grid;gap:6px;align-content:start}
+.contact>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.contact .tel{font-size:clamp(32px,4vw,56px);font-weight:300;letter-spacing:-.03em;color:var(--ink);line-height:1.1;margin-top:6px}
+.contact a{color:var(--ink)}
+@media(max-width:760px){.contact{grid-template-columns:1fr}.contact>div,.contact>div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+footer{background:var(--ink);color:#fff;padding-block:64px}
+footer .row{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+footer img{height:22px;width:auto;filter:brightness(0) invert(1)}
+footer .fnav{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);overflow:visible}
+footer .fnav a{color:#fff;font-size:15px;font-weight:400;padding:4px 0}
+footer .fnav .up{margin-left:auto;color:#B9BDC3}
+footer .fnav a::after{display:none}
+footer p{color:#B9BDC3;font-size:14px;max-width:52em;margin-top:22px;line-height:1.8}
+footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
+@media(max-width:640px){footer .meta{text-align:left}}
+
+/* glass caption on photo bands, side image, closing band */
+.bleed .glc{position:absolute;left:var(--gut);bottom:clamp(20px,3.4vw,44px);width:min(480px,calc(100% - var(--gut) * 2));padding:clamp(20px,2.2vw,32px);border-radius:30px;background:var(--gl);border:1px solid var(--gl-b);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:var(--gl-sh);line-height:1.5;overflow:hidden;color:var(--ink)}
+.bleed .glc::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);pointer-events:none}
+.bleed .glc>*{position:relative}
+.bleed .glc b{display:block;font-size:clamp(38px,4.4vw,68px);font-weight:300;letter-spacing:-.05em;line-height:1}
+.bleed .glc span{display:block;margin-top:10px;font-size:15px;color:#2a2e34}
+@media(max-width:900px){.bleed .glc{position:static;width:auto;margin:0;border-radius:0;border:0;border-top:1px solid var(--line);background:#fff;backdrop-filter:none;box-shadow:none;padding:22px var(--gut) 28px}.bleed .glc::before{display:none}}
+.sideimg{margin-top:clamp(18px,2.4vw,32px);border-radius:28px;overflow:hidden;line-height:0;background:#EFEBE4}
+.sideimg img{width:100%;height:auto}
+@media(max-width:900px){.sideimg{max-width:420px}}
+.cta2{background:var(--cta,#2e2e2d);color:#fff;text-align:center;padding-top:clamp(80px,11vw,168px);overflow:hidden}
+.cta2 .h1{color:#fff;font-size:clamp(56px,9vw,150px)}
+.cta2 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cta2 .pill.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.cta2 .row{display:grid;gap:30px;justify-items:center;padding-inline:var(--gut)}
+.cta2 .pill{background:#fff;color:var(--ink);border-color:#fff}
+.cta2 .pic{margin-top:clamp(24px,4vw,56px);line-height:0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%);mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+.cta2 .pic img{width:100%;height:auto;transform:scale(var(--z,1.08))}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#F3F4F5;display:grid;place-items:center;animation:curtain 1.1s cubic-bezier(.76,0,.24,1) 1.25s forwards}
+#intro .in{display:grid;gap:22px;justify-items:center;animation:introIn .9s var(--ease) both}
+#intro img{width:clamp(150px,18vw,220px);height:auto}
+#intro i{display:block;width:120px;height:1px;background:rgba(20,23,27,.18);position:relative;overflow:hidden}
+#intro i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:introBar 1.1s var(--ease) .2s forwards}
+@keyframes introIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes introBar{to{transform:scaleX(1)}}
+@keyframes curtain{to{transform:translateY(-100%);visibility:hidden}}
+.hero .ln>span{animation-delay:calc(1.55s + var(--d,0) * .14s)}
+.hero .sub{animation-delay:2.1s}.hero .cta{animation-delay:2.3s}
+/* ===== idle + scroll motion: nothing sits still ===== */
+@keyframes bob{50%{translate:0 -14px;rotate:1.2deg}}
+@keyframes bobT{50%{translate:0 -16px}}
+@keyframes bob2{50%{translate:0 -9px}}
+@keyframes kb{from{scale:1;translate:0 0}to{scale:1.035;translate:-1% -.8%}}
+@keyframes kb2{from{scale:1.035;translate:1% .6%}to{scale:1;translate:0 0}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{0%{scale:.72;opacity:.8}100%{scale:1.3;opacity:0}}
+@keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+.hero .pic img{animation:kb 20s ease-in-out infinite alternate}
+.bleed .im{animation:kb 24s ease-in-out infinite alternate}
+.bleed:nth-child(even) .im{animation-name:kb2}
+.sym .ph img,.sideimg img,.cta2 .pic img{animation:kb 22s ease-in-out infinite alternate}
+.gcard{animation:bob2 7s ease-in-out infinite}
+.gcard:nth-child(2){animation-delay:-1.7s}.gcard:nth-child(3){animation-delay:-3.4s}.gcard:nth-child(4){animation-delay:-5.1s}
+.bleed .gstats>div{animation:bob2 7.5s ease-in-out infinite}
+.bleed .gstats>div:nth-child(2){animation-delay:-1.8s}.bleed .gstats>div:nth-child(3){animation-delay:-3.6s}.bleed .gstats>div:nth-child(4){animation-delay:-5.4s}
+.bleed .glc,.pinfo .gp,.vis .tx{animation:bob2 9s ease-in-out infinite}
+.gcard::after,.bleed .gstats>div::after,.glc::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+.gcard:nth-child(2)::after{animation-delay:1.1s}.gcard:nth-child(3)::after{animation-delay:2.2s}.gcard:nth-child(4)::after{animation-delay:3.3s}
+.stage::before{content:"";position:absolute;inset:9%;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--tint) 75%,#fff),rgba(255,255,255,.95),color-mix(in srgb,var(--tint) 45%,#fff),rgba(255,255,255,.95),color-mix(in srgb,var(--tint) 75%,#fff));filter:blur(36px);opacity:.8;animation:spin 16s linear infinite}
+.stage::after{content:"";position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1;margin:-33% 0 0 -33%;border-radius:50%;border:1px solid rgba(255,255,255,.95);animation:pulse 3.4s ease-out infinite}
+.stage img{z-index:1}
+.stage img.on{animation:bob 6.5s ease-in-out infinite}
+.vis .ph img{animation:bobT 8s ease-in-out infinite;rotate:calc((var(--r,.5) - .5) * 12deg)}
+.vbg i{display:none}
+.hs .track figure{transform:translateY(calc(var(--k,0) * 3.2svh + var(--fd,0) * var(--fd,0) * 3svh)) rotate(calc(var(--fd,0) * 2.2deg)) skewX(calc(var(--vel,0) * -6deg)) scale(calc(1 - var(--fd,0) * var(--fd,0) * .05));transition:box-shadow .5s;box-shadow:0 30px 60px rgba(30,34,40,.12)}
+.hs .track figure:nth-child(odd){--k:1}.hs .track figure:nth-child(even){--k:-1}
+@media(max-width:760px){.hs .track figure{transform:none!important}}
+.bleed::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.7),rgba(255,236,200,.28) 40%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .5s}
+.bleed:hover::after{opacity:1}
+.words .row{transform:translate3d(calc(var(--sx,0) * var(--dir,-1) * 1px),0,0) skewX(calc(var(--vel,0) * -8deg))}
+/* collage */
+.collage{padding-block:clamp(40px,6vw,90px) clamp(70px,10vw,140px);background:#fff;overflow:hidden}
+.collage .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,32px);align-items:start;padding-inline:var(--gut);max-width:1600px;margin-inline:auto}
+.collage figure{margin:0;overflow:hidden;border-radius:32px;line-height:0;background:#EEEFF0;transform:translateY(calc((var(--r,.5) - .5) * var(--sp,0) * 1px));box-shadow:0 34px 70px rgba(30,34,40,.14)}
+.collage figure img{width:100%;height:auto;transition:clip-path 1.5s var(--ease),transform 1.3s var(--ease)}
+.collage figure:hover img{transform:scale(1.045)}
+.collage .a{grid-column:1/8;--sp:-110}
+.collage .b{grid-column:8/13;margin-top:clamp(70px,14vw,230px);--sp:120}
+@media(max-width:760px){.collage .a,.collage .b{grid-column:1/-1;--sp:0;margin-top:0}.collage .b{margin-top:16px}.collage figure{border-radius:24px}}
+/* cursor lens */
+#cur{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:60;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s;opacity:0}
+#cur.on{opacity:1}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media(pointer:coarse){#cur{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  #intro{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero .ln>span{transform:none}.hero .sub,.hero .cta{opacity:1}
+  .rv{opacity:1;transform:none}.cb img{clip-path:none}.wd>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><div class="in"><img src="img/lumora-wordmark.png" alt="" width="196" height="36"><i></i></div></div>
+
+<header id="hd">
+  <div class="wrap bar">
+    <a href="#top" aria-label="LUMORA 처음으로"><img src="img/lumora-wordmark.png" alt="LUMORA" width="98" height="18"></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#company" class="opt">회사소개</a>
+      <a href="#products">제품소개</a>
+      <a href="#tech" class="opt">테크놀로지</a>
+      <a href="#news" class="opt">공지사항/뉴스</a>
+      <a href="#help">고객센터</a>
+      <a class="pill sm" href="https://color7.co.kr/shop/goods.php" target="_blank" rel="noopener">구매하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <div class="pic"><img src="img2/palm.jpg" alt="손바닥 위에서 푸른빛을 내는 LUMORA 기기" width="2400" height="1350"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="copy"><div class="wrap" style="width:100%"><div class="in">
+    <h1 class="h1"><span class="ln"><span style="--d:0">Daily</span></span><span class="ln"><span style="--d:1"><em class="s">light</em> care</span></span></h1>
+    <p class="sub">컬러세븐의 가시광선 제품군 LUMORA.<br>피부에 붙이고 20분.</p>
+    <div class="cta"><a class="pill" href="#products">제품소개</a><a class="pill ghost" href="#app">앱 보기</a></div>
+  </div></div></div>
+  <div class="hcards"><div class="wrap"><div class="g4">
+    <a class="gcard" href="#products" data-f="wsf" data-i="0"><div class="im"><img src="img/steel-pack.jpg" alt="" width="1344" height="756"></div><div class="lb">WSF Steel<i>→</i></div></a>
+    <a class="gcard" href="#products" data-f="wsf" data-i="1"><div class="im"><img src="img/mustard-pack.jpg" alt="" width="1344" height="756"></div><div class="lb">WSF Mustard<i>→</i></div></a>
+    <a class="gcard" href="#products" data-f="wsf" data-i="2"><div class="im"><img src="img/coral-pack.jpg" alt="" width="1344" height="756"></div><div class="lb">WSF Coral<i>→</i></div></a>
+    <a class="gcard" href="#products" data-f="vpod" data-i="0"><div class="im"><img src="img/vpod-pack.jpg" alt="" width="1344" height="756"></div><div class="lb">VPOD Rose gold<i>→</i></div></a>
+  </div></div></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="state" id="company">
+  <div class="wrap">
+    <span class="idx rv" style="margin-bottom:28px"><b>CEO</b>인사말</span>
+    <p class="big" id="bigp">㈜칼라세븐은 빛으로부터 멀어진 삶을 살고 있는 현대인들에게 비타민과 같은 빛을 제공하는 기업입니다.</p>
+    <div class="row">
+      <p class="cap rv">Light Is Our Life<br>And Active Vitamin<br><br>대표이사 박경준 / 김남균</p>
+      <div class="rv" style="--d:1"><p class="lead">또한 맑고 아름다운 빛을 제공함으로써 우리 모두가 건강하고 행복한 삶을 살아갈 수 있도록 도와주는 기업입니다. ㈜칼라세븐과 함께 삶을 건강하고, 기쁘고, 행복하게 만드시길 바랍니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="bleed cb" data-rev="c" data-zoom><div class="im"><img src="img2/towel.jpg" alt="수건 위에 놓인 네 가지 색 기기" width="2400" height="1350"></div>
+  <div class="tag"><span class="glass"><i style="background:#6FB1D8"></i>Steel</span><span class="glass"><i style="background:#EFB44F"></i>Mustard</span><span class="glass"><i style="background:#EC8159"></i>Coral</span><span class="glass"><i style="background:#EAE5E1;border:1px solid #d5cfca"></i>Cream</span></div>
+  <div class="gstats" id="stats">
+    <div><b data-n="2010" data-from="1990">0</b><span>3월, 법인 설립</span></div>
+    <div><b data-n="2" data-from="0">0</b><span>개 대학병원 임상시험</span></div>
+    <div><b data-n="8" data-from="0">0</b><span>개국 특허</span></div>
+    <div><b data-n="20" data-from="0">0<small>분</small></b><span>1회 사용 시간</span></div>
+  </div>
+</div>
+
+<div class="words" aria-hidden="true"><div class="row" style="--dir:-1" id="w1"><span>Steel</span><span class="c1">●</span><span class="o">Mustard</span><span class="c2">●</span><span>Coral</span><span class="c3">●</span><span class="o">Rose gold</span><span class="c4">●</span><span>Steel</span><span class="c1">●</span><span class="o">Mustard</span><span class="c2">●</span></div></div>
+
+<section class="sec prod" id="products" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="l rv"><span class="idx"><b>01</b>제품소개</span></div>
+      <div><h2 class="h2 sp" id="h-prod">우먼스트레스프리 · VPOD</h2></div>
+    </div>
+  </div>
+  <div class="shopfull">
+    <div class="pbg" id="pbg"></div>
+    <div class="stagewrap"><div class="stage" id="stage"><span class="glass" id="ptag">WSF · Steel</span></div></div>
+    <div class="pinfo"><div class="gp">
+      <div class="tabs" role="tablist" aria-label="제품군"><span class="thumb" id="thumb"></span>
+        <button class="tab" role="tab" id="tab-wsf" aria-selected="true" data-fam="wsf">WSF</button>
+        <button class="tab" role="tab" id="tab-vpod" aria-selected="false" data-fam="vpod">VPOD</button>
+      </div>
+      <p class="ko" id="pko">우먼스트레스프리</p>
+      <h3 class="nm" id="pname">Steel</h3>
+      <p class="desc" id="pdesc"></p>
+      <div class="autobar" id="autobar"><i></i></div>
+      <div class="sw" id="swatches" role="group" aria-label="색 선택"></div>
+      <div><a class="pill" href="https://color7.co.kr/shop/goods.php" target="_blank" rel="noopener">구매하기</a></div>
+    </div></div>
+  </div>
+</section>
+
+<div class="bleed cb" data-rev="l" data-zoom><div class="im"><img src="img2/wall.jpg" alt="LUMORA 패키지가 벽처럼 쌓인 모습과 가운데 세워진 네 가지 색 기기" width="2400" height="1350"></div></div>
+
+<section class="hs" id="gallery" aria-label="LUMORA 이미지">
+  <div class="pin">
+    <div class="track" id="track">
+      <figure><img src="img2/six.jpg" alt="원형으로 놓인 여섯 개의 기기" width="2400" height="1350"></figure>
+      <figure><img src="img2/stack.jpg" alt="쌓은 돌 사이에 놓인 로즈골드 기기" width="1788" height="2240"></figure>
+      <figure><img src="img2/pebbles.jpg" alt="조약돌 위에 놓인 세 개의 기기" width="1598" height="2400"></figure>
+      <figure><img src="img2/rainbow.jpg" alt="무지갯빛 반사가 비치는 LUMORA 기기" width="1254" height="1254"></figure>
+      <figure><img src="img2/package.jpg" alt="LUMORA 패키지와 기기" width="1790" height="2240"></figure>
+    </div>
+    <div class="count"><span id="hcnt">01 / 05</span><i></i></div>
+  </div>
+</section>
+
+<section class="vis" id="vision">
+  <div class="vbg" aria-hidden="true"></div>
+  <div class="ph" data-zoom data-par><img src="img2/trio.webp" alt="공중에 떠 있는 투명, 로즈골드, 화이트 기기" width="1158" height="1900"></div>
+  <div class="tx">
+    <span class="idx rv"><b>02</b>회사이념</span>
+    <h2 class="h2 sp">우리는 칼라 빛(가시광선)으로 질병을 치료할 수 있다는 믿음으로 일합니다</h2>
+    <p class="t rv" style="--d:1">저희의 신념을 이루기 위하여 2010년 3월에 (주)칼라세븐이라는 회사를 창립하였고, 동양의학과 서양의학의 융합을 바탕으로 기초생명과학자들과 동물실험 및 환자 임상시험을 진행하고 있습니다. 또한 효능이 뛰어나며 안전하고, 언제 어디서나 누구나 사용할 수 있도록 간단하며, 사용자 친화적인 디자인으로 최고의 제품을 만들기 위해 디자이너와 설계자들이 함께 연구하고 있습니다.</p>
+    <p class="t rv" style="--d:2">저희는 현재 약물로서 치료가 잘 안되고 있는 천식, 불임, 뇌졸중, 치매, 협심증, 손목터널증후군, 목 및 어깨 통증, 생리통 등을 치료하거나 예방을 할 수 있는 새로운 개념의 의료기기를 연구개발하고 있으며, 미래의학의 선구자가 되도록 노력하고 있습니다.</p>
+  </div>
+</section>
+
+<div class="bleed cb" data-rev="r" data-zoom><div class="im"><img src="img2/petri.jpg" alt="투명한 접시 안에서 푸른빛을 내는 LUMORA 기기를 든 손" width="2400" height="1350"></div>
+  <div class="glc"><span style="margin:0 0 14px;font-size:14px;color:var(--mute)">PAMS Technology</span><b>Color DNA</b><span>Photo-Activated Modulation of Smooth Muscle</span></div>
+</div>
+
+<section class="sec" id="tech">
+  <div class="wrap">
+    <div class="split">
+      <div class="l rv"><span class="idx"><b>03</b>테크놀로지</span><h2 class="h2">PAMS</h2></div>
+      <div>
+        <div class="why">
+          <div class="rv"><b>WHY 01</b><p class="t">Photo-Activated Modulation of Smooth Muscle</p></div>
+          <div class="rv"><b>WHY 02</b><p class="t">Color DNA를 피부위에 접착하고 일정한 시간 동안(20분) 가시광선을 조사함</p></div>
+          <div class="rv"><b>WHY 03</b><p class="t">피부 위에 자극점과 연결된 장기나 조직세포가 빛에 의한 자극을 받으면 생화학적 변화가 발생</p></div>
+        </div>
+        <div class="chain" id="chain">
+          <ol>
+            <li><b>01</b><span>세포에서 Nitric Oxide의 생성이 증가함</span></li>
+            <li><b>02</b><span>세포에서 cGMP의 농도가 증가함</span></li>
+            <li><b>03</b><span>인체 조직의 평활근(Smooth Muscle)이 이완됨</span></li>
+            <li><b>04</b><span>인체조직내의 혈류량이 증가함</span></li>
+            <li><b>05</b><span>인체조직에 산소공급과 영양공급이 활발해짐</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="split proc">
+      <div class="l rv"><span class="idx"><b>03-1</b>생리통 치료 원리</span><h3 class="h3">우먼스트레스프리의 치료 원리</h3></div>
+      <ol class="tl" id="tl">
+        <li><b>01</b><span>배꼽아래 2점에 부착된 피부접착식 광선프로브에서 방출되는 가시광선을 일정한 시간동안(20분~30분) 조사한다.</span></li>
+        <li><b>02</b><span>가시광선이 자궁조직에 도달하여 자궁조직에 있는 신경말단에서 NO(Nitric Oxide)을 분비시킨다.</span></li>
+        <li><b>03</b><span>분비된 NO 입자는 자궁조직의 평활근세포로 계속 확산된다.</span></li>
+        <li><b>04</b><span>자궁조직의 평활근세포에서 GC(guanylate cyclase)가 활성화되어 cGMP(cyclic guanosine monophosphate) 입자를 만들어 낸다.</span></li>
+        <li><b>05</b><span>이렇게 만들어진 cGMP 입자가 지속적으로 흘러나와 일정한 양에 도달하면 자궁조직의 평활근육을 이완시킨다.</span></li>
+        <li><b>06</b><span>평활근육이 이완되면 수축된 평활근육 사이에 좁아져 있던 혈관의 혈액순환이 증진된다.</span></li>
+        <li><b>07</b><span>혈액순환증진으로 인해 손상된 평활근세포에 산소나 영양공급이 원활하게 되어 세포의 대사 작용이 활발하게 됨으로서 생리통이 치료된다.</span></li>
+      </ol>
+    </div>
+
+    <div class="split" style="margin-top:clamp(64px,9vw,128px)">
+      <div class="l rv"><span class="idx"><b>03-2</b>연구 논문</span><h3 class="h3">연구 논문</h3></div>
+      <div class="paper rv">
+        <a href="https://color7.co.kr/technology/lab.php" target="_blank" rel="noopener"><span class="y">2016</span><span class="t"><span class="k">Dysmenorrhea (생리통)</span>Randomized controlled trial of the efficacy and safety of self-adhesive low-level light therapy (LLLT) in women with primary dysmenorrhea</span><span class="j">Int. J. Gynaecol Obstet</span></a>
+        <a href="https://color7.co.kr/technology/lab.php" target="_blank" rel="noopener"><span class="y">2012</span><span class="t"><span class="k">Dysmenorrhea (생리통)</span>Skin adhesive low-level light therapy for dysmenorrhea: a randomized, double-blind, placebo-controlled, pilot trial</span><span class="j">Arch. Gynecol Obstet</span></a>
+        <a href="https://color7.co.kr/technology/lab.php" target="_blank" rel="noopener"><span class="y">2017</span><span class="t"><span class="k">Stroke (뇌졸중)</span>Low-level light emitting diode therapy promotes long-term functional recovery after experimental stroke in mice</span><span class="j">J. Biophotonics</span></a>
+        <a href="https://color7.co.kr/technology/lab.php" target="_blank" rel="noopener"><span class="y">2017</span><span class="t"><span class="k">Wearable Device</span>Smartphone-Driven Low-Power Light-Emitting Device</span><span class="j">J. Healthc Eng</span></a>
+        <a href="https://color7.co.kr/technology/lab.php" target="_blank" rel="noopener"><span class="y">2018</span><span class="t"><span class="k">Alzheimer’s disease (치매)</span>Photobiomodulation using a low-level light-emitting diode improves cognitive dysfunction in the 5XFAD Mouse Model of Alzheimer’s Disease</span><span class="j">J. Gerontol A Biol Sci Med Sci</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sym" id="light">
+  <div class="tx">
+    <span class="idx rv"><b>04</b>기호</span>
+    <h2 class="h2 sp">켜진 칸으로 읽는 상태</h2>
+    <p class="lead rv" style="--d:2;color:#2a2e34">기기 위의 6칸 점등 기호와 앱이 같은 기호를 씁니다. 기호만 보면 지금 상태를 알 수 있습니다.</p>
+    <div class="gridbox rv" style="--d:3"><div class="g5" id="g5" aria-hidden="true"></div><div><p class="sn" id="sname">SOURCE</p><p class="sd" id="sdesc">시작 · 연결</p></div></div>
+    <div class="keys rv" id="keys" role="group" aria-label="기호 선택" style="--d:4"></div>
+  </div>
+  <div class="ph" data-zoom><img src="img2/lantern.jpg" alt="손끝에 걸린 채 빛나는 LUMORA 기기" width="2400" height="1350"></div>
+</section>
+
+<section class="sec" id="app" style="padding-bottom:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <div class="split">
+      <div class="l rv"><span class="idx"><b>05</b>앱</span></div>
+      <div><h2 class="h2 sp">오늘의 care, 기록, 재주문</h2><p class="lead rv" style="margin-top:20px;color:var(--mute)">타이머로 시작하고, 요일별 사용 기록을 보고, 소모품이 줄면 바로 주문합니다.</p></div>
+    </div>
+    <div class="phones" data-par>
+      <div class="ph3 rv"><img src="img/phone1.png" alt="타이머 화면" width="376" height="794"><div><h3 class="h3">Care</h3><p class="cap">타이머 · 진행 상태</p></div></div>
+      <div class="ph3 rv" style="--d:1"><img src="img/phone2.png" alt="사용 기록 화면" width="376" height="794"><div><h3 class="h3">Log</h3><p class="cap">요일 · 월간 사용 기록</p></div></div>
+      <div class="ph3 rv" style="--d:2"><img src="img/phone3.png" alt="재주문 화면" width="376" height="794"><div><h3 class="h3">Reorder</h3><p class="cap">소모품 재주문 · 배송 단계</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="collage" aria-label="LUMORA 이미지">
+  <div class="g">
+    <figure class="a cb" data-rev="l" data-par><img src="img2/wood.jpg" alt="나무 책상 위 충전 패드에 놓인 로즈골드 VPOD" width="2400" height="1350" loading="lazy"></figure>
+    <figure class="b cb" data-rev="b" data-par><img src="img2/ball.jpg" alt="돌 위에 올려진 LUMORA 기기" width="2400" height="1350" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec" id="history" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="split">
+      <div class="l rv"><span class="idx"><b>06</b>회사연혁</span><h2 class="h2 sp">2010년 3월에서 지금까지</h2></div>
+      <div>
+        <div class="hist">
+          <div class="rv"><span class="yr">2019</span><ul><li class="key"><b>08</b><span>세이브먼스 한국 출시 (생리통 패치)</span></li><li><b>07</b><span>투자 유치 15억 (하나금융투자 등)</span></li><li><b>03</b><span>박경준, 김남균 공동대표 취임</span></li><li><b>01</b><span>Qi Pad 한국 출시 (발바닥 패치)</span></li></ul></div>
+          <div class="rv"><span class="yr">2018</span><ul><li class="key"><b>01</b><span>유럽 특허 등록 (광 에너지를 이용한 휴대용 요실금 및 생리통 치료기)</span></li><li><b>11</b><span>독일 MEDICA 2018 참가</span></li><li><b>03</b><span>조달청 벤처나라 혁신조달상품 지정</span></li></ul></div>
+          <div class="rv"><span class="yr">2016</span><ul><li class="key"><b>08</b><span>브라질 식약처(ANVISA) 허가</span></li><li><b>09</b><span>산업통상자원부 산업혁신기술개발사업 연구비 수주, 총 사업비 34억원</span></li><li><b>04</b><span>중소기업진흥공단 Hit 500 제품 선정</span></li></ul></div>
+          <div class="rv"><span class="yr">2015</span><ul><li class="key"><b>07</b><span>“생리통 치료용” 의료기기로 유럽 CE 인증 획득</span></li><li><b>06</b><span>브라질 SurgicalLine사 수출 및 식약처 허가 계약 체결</span></li></ul></div>
+          <div class="rv"><span class="yr">2013</span><ul><li class="key"><b>03</b><span>Color DNA WSF 한국 출시</span></li></ul></div>
+          <div class="rv"><span class="yr">2012</span><ul><li class="key"><b>10</b><span>한국 식약청 생리통치료기 허가 (세계 최초 임상시험으로 효능을 검증한 생리통 “치료기”)</span></li><li><b>06</b><span>Color DNA WSF 제품 양산체제 준비</span></li></ul></div>
+          <div class="rv"><span class="yr">2011</span><ul><li class="key"><b>07</b><span>유럽 의료기 CE-MDD 및 ISO-13485 및 ISO-9001 인증 취득 (영국 SGS)</span></li><li><b>10</b><span>한국 식약청 임상시험계획허가 (2개 대학병원 생리통환자대상 임상시험)</span></li></ul></div>
+          <div class="rv"><span class="yr">2010</span><ul><li class="key"><b>03</b><span>법인설립 (주식회사 칼라세븐, 자본금 5억원)</span></li><li><b>09</b><span>생리통 치료기 Color DNA WSF 시제품 개발</span></li></ul></div>
+        </div>
+        <div class="flow">
+          <div class="rv"><span class="cap">Company</span><b>Color Seven</b><p class="cap">Light Is Our Life And Active Vitamin</p></div>
+          <div class="rv" style="--d:1"><span class="cap">Product line</span><b>LUMORA</b><p class="cap">Daily light care</p></div>
+          <div class="rv" style="--d:2"><span class="cap">Products</span><b>WSF · VPOD</b><p class="cap">Wearable PAMS device</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="words" aria-hidden="true" style="background:var(--soft);padding-top:clamp(40px,6vw,80px)"><div class="row" style="--dir:1;margin-left:-60%" id="w2"><span class="o">Light</span><span class="c3">●</span><span>Is Our Life</span><span class="c2">●</span><span class="o">And Active</span><span class="c1">●</span><span>Vitamin</span><span class="c4">●</span><span class="o">Light</span><span class="c3">●</span><span>Is Our Life</span></div></div>
+
+<section class="sec" id="news">
+  <div class="wrap">
+    <div class="split">
+      <div class="l rv"><span class="idx"><b>07</b>공지사항/뉴스</span><h2 class="h2 sp">행사/뉴스</h2><div class="sideimg rv z"><img src="img2/wallp.jpg" alt="LUMORA 패키지 월과 세워진 기기" width="1770" height="2304" loading="lazy"></div></div>
+      <div class="news">
+        <a class="rv" href="https://color7.co.kr/board/news.php?at=view&idx=2090" target="_blank" rel="noopener"><span class="d">2023.09.05</span><span class="t">[조선일보] 수술 없이 요실금·생리통 치료, 한국서 처음 나온 기술</span><span class="ar">↗</span></a>
+        <a class="rv" href="https://color7.co.kr/board/news.php?at=view&idx=2089" target="_blank" rel="noopener"><span class="d">2023.09.05</span><span class="t">[조선일보] 특허 10개 취득, 한국산 월경통 치료기기</span><span class="ar">↗</span></a>
+        <a class="rv" href="https://color7.co.kr/board/news.php?at=view&idx=2088" target="_blank" rel="noopener"><span class="d">2023.09.05</span><span class="t">[조선일보] 8개국 특허, 수술 안 하고 요실금 치료하는 법</span><span class="ar">↗</span></a>
+        <a class="rv" href="https://color7.co.kr/board/news.php?at=view&idx=1983" target="_blank" rel="noopener"><span class="d">2022.12.21</span><span class="t">완주군, 우수혁신 의료기 지원 협약 체결</span><span class="ar">↗</span></a>
+        <a class="rv" href="https://color7.co.kr/board/news.php?at=view&idx=1981" target="_blank" rel="noopener"><span class="d">2022.09.01</span><span class="t">[바이오위클리] 빛 쪼여 인지장애 개선…광 전자약</span><span class="ar">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="help" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="l rv"><span class="idx"><b>08</b>고객센터</span><h2 class="h2 sp">자주 묻는 질문</h2></div>
+      <div class="rv">
+        <details><summary>우먼스트레스프리는 오프라인에서도 구매 가능한가요?</summary><div class="a"><p>저희 칼라세븐에서는 우먼스트레스프리를 기존 온라인 채널에서 오프라인 채널로 판매점을 확장중이며, 오프라인 약국에서도 저희 제품 구매 가능하십니다. 자세한 것은 공지사항의 판매 약국 리스트를 참조하여 주십시오. 감사합니다.</p></div></details>
+        <details><summary>사용방법은 간단한가요?</summary><div class="a"><p>예, 사용방법은 간단합니다. 서있는 자세로 배꼽에서 자신의 손가락 2개 폭만큼 아래에 광선프로브 1개를, 또 부착된 광선프로브에서 자신의 손가락 2개 폭만큼 아래에 나머지 광선프로브 1개를 3M의료용 양면테이프를 이용하여 부착하고 스위치를 누르기만 하면 됩니다.</p></div></details>
+        <details><summary>우먼스트레스프리를 일상생활 중에 움직이면서 사용해도 되나요?</summary><div class="a"><p>우먼스트레스프리를 사용하면서 일상생활이 가능한 것이 장점입니다. TV를 시청하거나 운동할 때나 또는 컴퓨터를 할 때도, 그리고 작고 가벼워서 가지고 다니면서 사용하셔도 됩니다.</p></div></details>
+        <details><summary>생리 중에 사용해도 되나요?</summary><div class="a"><p>저희 제품이 근육을 이완시켜서 혈액 흐름과 세포 기능을 복구시키는 원리이다 보니, 다른 이상이 있는 건 아니지만 생리기간이 1~2일 길어질 수가 있으니 생리 중에는 사용하지 않는 것이 좋습니다.</p></div></details>
+        <details><summary>생리통 치료 후에도 우먼스트레스프리를 계속 사용해도 되나요?</summary><div class="a"><p>우먼스트레스프리는 자궁의 평활 근육을 이완시켜 자궁조직에서 혈액순환을 증진시키는 원리로 치료하는 기기이기 때문에 생리통 치료 후에도 자궁의 지속적인 건강관리를 위해서 주 1회~2회 사용하면 좋습니다.</p></div></details>
+        <details><summary>우먼스트레스프리는 생리통 치료효과와 안전성이 충분히 검증된 제품인가요?</summary><div class="a"><p>예, 그렇습니다. 우먼스트레스프리는 국내 2개 대학병원에서 생리통환자 임상시험을 통하여 치료효과와 안전성이 충분히 검증되었고, 그 결과 식약처로부터 생리통 치료기기로 허가를 받은 제품입니다.</p></div></details>
+      </div>
+    </div>
+    <div class="contact">
+      <div class="rv"><span class="cap">대표상담번호</span><a class="tel" href="tel:1577-5691">1577-5691</a><p class="cap">고객센터 운영시간 Mon-Fri 09:00~18:00<br>Lunch 12:00~13:00</p></div>
+      <div class="rv" style="--d:1"><span class="cap">E-mail</span><a href="mailto:sales@color7.co.kr" class="h3">sales@color7.co.kr</a><a class="cap" href="https://color7.co.kr" target="_blank" rel="noopener">color7.co.kr ↗</a></div>
+      <div class="rv" style="--d:2"><span class="cap">오시는 길</span><p>서울시 서초구 반포대로 4길 62<br>(서초동, 거암빌딩 신관 4층)</p><p class="cap">(주)칼라세븐 기술연구소 · 전북 전주시 덕진구 덕진동1가 공과대학1호관 3층 353~356</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta2" id="cta">
+  <div class="row">
+    <span class="cap" style="color:rgba(255,255,255,.62)">Color Seven · LUMORA</span>
+    <h2 class="h1"><em class="s">Daily</em> light care</h2>
+    <div class="ctas"><a class="pill" href="https://color7.co.kr/shop/goods.php" target="_blank" rel="noopener">구매하기</a><a class="pill ghost" href="tel:1577-5691">1577-5691</a></div>
+  </div>
+  <div class="pic" data-zoom><img src="img2/darksix.jpg" alt="어두운 배경 위에 원형으로 놓인 여섯 개의 기기" width="2400" height="1350" loading="lazy"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <img src="img/lumora-wordmark.png" alt="LUMORA" width="109" height="20">
+      <div class="meta">주식회사 칼라세븐<br>Tel. 1577-5691 · E-mail. sales@color7.co.kr</div>
+    </div>
+    <nav class="fnav" aria-label="푸터 메뉴"><a href="#company">회사소개</a><a href="#products">제품소개</a><a href="#tech">테크놀로지</a><a href="#news">공지사항/뉴스</a><a href="#help">고객센터</a><a href="#top" class="up">맨 위로 ↑</a></nav>
+    <p>우편번호 (06719) 서울시 서초구 반포대로 4길 62 (서초동, 거암빌딩 신관 4층)<br>사업자등록번호 220-87-95946 / 통신판매업신고 제2012-서울서초-1831호 / 업무진행자 채석모<br>COPYRIGHT(C) 2014 CONTENT COLOR7 all right reserved</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(pointer:fine)').matches;
+  if(RM||!('IntersectionObserver' in window)){document.documentElement.classList.add('noanim');var it=$('intro');if(it)it.style.display='none'}
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+
+  /* marquee */
+  var words=[['Light Is Our Life','#6FB1D8'],['And Active Vitamin','#EFB44F'],['Daily light care','#EC8159'],['20 min','#E0B3A8']];
+  var h='';for(var k=0;k<2;k++){words.forEach(function(w){h+='<span style="--c:'+w[1]+'">'+w[0]+'</span>'})}
+  $('mq').innerHTML=h+h;
+
+  /* split headings into masked words */
+  [].forEach.call(document.querySelectorAll('.sp'),function(el){
+    var i=0,out=document.createDocumentFragment();
+    [].slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;
+          if(/^\s+$/.test(t)){out.appendChild(document.createTextNode(' '));return}
+          var w=document.createElement('span');w.className='wd';var s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=t;w.appendChild(s);out.appendChild(w);
+        });
+      }else{out.appendChild(n.cloneNode(true))}
+    });
+    el.innerHTML='';el.appendChild(out);
+  });
+
+  /* statement words */
+  var bp=$('bigp'),txt=bp.textContent;
+  bp.innerHTML=txt.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  var W=[].slice.call(bp.querySelectorAll('.w'));
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  [].forEach.call(document.querySelectorAll('.rv,.cb,.sp'),function(el){io.observe(el)});
+
+  /* count up */
+  var counted=false;
+  function count(){
+    if(counted)return;counted=true;
+    [].forEach.call(document.querySelectorAll('#stats b'),function(b){
+      var n=+b.dataset.n,f=+b.dataset.from,small=b.querySelector('small'),t0=null;
+      if(RM){b.firstChild.nodeValue=n;return}
+      function step(t){if(!t0)t0=t;var p=clamp((t-t0)/1700,0,1),e=1-Math.pow(1-p,4);b.firstChild.nodeValue=Math.round(f+(n-f)*e);if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    });
+  }
+  new IntersectionObserver(function(es){if(es[0].isIntersecting)count()},{threshold:.3}).observe($('stats'));
+
+  /* scroll driven */
+  var hd=$('hd'),hero=$('hero'),lastY=0,pars=[].slice.call(document.querySelectorAll('[data-par]')),zooms=[].slice.call(document.querySelectorAll('[data-zoom]')),
+      chainLi=[].slice.call(document.querySelectorAll('#chain li')),chain=$('chain'),
+      tl=$('tl'),tlLi=[].slice.call(tl.children),hs=$('gallery'),track=$('track'),hcnt=$('hcnt'),w1=$('w1'),w2=$('w2'),ticking=false,hsDist=0;
+  function measure(){
+    if(window.innerWidth>760){
+      hsDist=Math.max(0,track.scrollWidth-window.innerWidth);
+      hs.style.height=(hsDist+window.innerHeight)+'px';
+    }else{hs.style.height='auto';hsDist=0}
+  }
+  var prevY=window.scrollY,vel=0,figs=[].slice.call(track.children);
+  function frame(){
+    ticking=false;
+    var y=window.scrollY,vh=window.innerHeight,H=document.documentElement.scrollHeight;
+    vel=vel*.82+clamp((y-prevY)/50,-1,1)*.18;prevY=y;
+    document.documentElement.style.setProperty('--vel',RM?0:vel.toFixed(3));
+    if(Math.abs(vel)>.01&&!RM)req();
+    document.documentElement.style.setProperty('--pg',(y/(H-vh)).toFixed(4));
+    hd.classList.toggle('solid',y>40);
+    var ct=$('cta').getBoundingClientRect();hd.classList.toggle('dk',ct.top<56&&ct.bottom>56||document.querySelector('footer').getBoundingClientRect().top<40);
+    hd.classList.toggle('hide',y>lastY+4&&y>300);
+    if(y<lastY-4||y<300)hd.classList.remove('hide');
+    lastY=y;
+    if(!RM){
+      hero.style.setProperty('--sy',y);hero.style.setProperty('--hp',Math.min(1,y/vh));
+      pars.forEach(function(el){var r=el.getBoundingClientRect();el.style.setProperty('--r',clamp((vh-r.top)/(vh+r.height),0,1).toFixed(3))});
+      /* zoom-out: starts 12% in, lands at 1.0 when the frame is centred */
+      zooms.forEach(function(el){var r=el.getBoundingClientRect(),c=(r.top+r.height/2)/vh,d=Math.min(1,Math.abs(c-.5)*1.6);el.style.setProperty('--z',(1.03+.1*d).toFixed(4));el.style.setProperty('--ty',(-Math.max(-1,Math.min(1,(c-.5)*1.6))*4.5).toFixed(2)+'%')});
+      document.documentElement.style.setProperty('--sx',(y*.35).toFixed(1));
+      /* horizontal gallery */
+      if(hsDist>0){
+        var r=hs.getBoundingClientRect(),p=clamp(-r.top/(hs.offsetHeight-vh),0,1);
+        track.style.transform='translate3d('+(-p*hsDist).toFixed(1)+'px,0,0)';
+        hs.style.setProperty('--hp2',p.toFixed(3));
+        var vw=window.innerWidth;figs.forEach(function(f){var fr=f.getBoundingClientRect();f.style.setProperty('--fd',clamp(((fr.left+fr.width/2)-vw/2)/(vw*.7),-1.3,1.3).toFixed(3))});
+        hcnt.textContent='0'+(1+Math.min(4,Math.floor(p*5)))+' / 05';
+      }
+    }
+    var br=bp.getBoundingClientRect(),p1=clamp((vh*.85-br.top)/(br.height+vh*.35),0,1);
+    W.forEach(function(w,i){w.classList.toggle('on',RM||i<p1*W.length*1.15)});
+    var cr=chain.getBoundingClientRect(),cp=clamp((vh*.85-cr.top)/(cr.height+vh*.25),0,1);
+    chainLi.forEach(function(li,i){li.classList.toggle('on',RM||cp>(i+.4)/chainLi.length)});
+    var tr=tl.getBoundingClientRect(),tp=clamp((vh*.7-tr.top)/tr.height,0,1);
+    tl.style.setProperty('--tp',RM?1:tp.toFixed(3));
+    tlLi.forEach(function(li,i){li.classList.toggle('on',RM||tp>=(i+.15)/tlLi.length)});
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',function(){measure();req()});
+  window.addEventListener('load',function(){measure();req()});
+  measure();frame();
+
+  /* pointer: hero parallax + glow, product tilt, magnetic buttons */
+  if(fine&&!RM){
+    [].forEach.call(document.querySelectorAll('.bleed,.collage figure'),function(b){
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--gx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');b.style.setProperty('--gy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+    });
+    var lens=$('cur'),cx=-100,cy=-100,tx2=-100,ty2=-100,run=false;
+    window.addEventListener('pointermove',function(e){tx2=e.clientX;ty2=e.clientY;lens.classList.add('on');if(!run){run=true;loop()}});
+    document.addEventListener('pointerover',function(e){lens.classList.toggle('big',!!e.target.closest('a,button,.gcard,.bleed,figure,.sideimg,.stagewrap'))});
+    document.addEventListener('pointerleave',function(){lens.classList.remove('on')});
+    function loop(){cx+=(tx2-cx)*.2;cy+=(ty2-cy)*.2;lens.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';if(Math.abs(tx2-cx)+Math.abs(ty2-cy)>.3)requestAnimationFrame(loop);else run=false}
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      hero.style.setProperty('--mx',(x-.5).toFixed(3));hero.style.setProperty('--my',(y-.5).toFixed(3));
+      hero.style.setProperty('--gx',(x*100).toFixed(1)+'%');hero.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    });
+    var st=$('stage'),sw=st.parentNode;
+    sw.addEventListener('pointermove',function(e){var r=sw.getBoundingClientRect();st.style.setProperty('--tx',(((e.clientX-r.left)/r.width-.5)*10).toFixed(2));st.style.setProperty('--ty',(-((e.clientY-r.top)/r.height-.5)*10).toFixed(2))});
+    sw.addEventListener('pointerleave',function(){st.style.setProperty('--tx',0);st.style.setProperty('--ty',0)});
+    [].forEach.call(document.querySelectorAll('.pill'),function(b){
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px)'});
+      b.addEventListener('pointerleave',function(){b.style.transform=''});
+    });
+  }
+
+  /* products: colour list, tint, autoplay */
+  var P={
+    wsf:{fam:'WSF',ko:'우먼스트레스프리',items:[
+      {name:'Steel',c:'#6FB1D8',img:'img2/blue.webp'},
+      {name:'Mustard',c:'#EFB44F',img:'img2/yellow.webp'},
+      {name:'Coral',c:'#EC8159',img:'img2/coral.webp'}],
+      desc:'생리 일주일 전부터 하루 20분씩 일주일간 사용하면 자궁조직 평활근의 이완을 통하여 생리통 증상에 따라서 3개월 이내에 생리통이 치료가 됩니다. 개인차에 따라 하루 1~2회 일주일간 사용하며 그 이상 사용하셔도 됩니다. 만약 생리불순일 경우, 구매 즉시 사용하시고 생리가 시작되면 치료를 멈추시면 됩니다.'},
+    vpod:{fam:'VPOD',ko:'VPOD',items:[
+      {name:'Rose gold',c:'#E0B3A8',img:'img2/rose.webp',pair:1}],
+      desc:'Light Is Our Life And Active Vitamin'}
+  };
+  var order=[['wsf',0],['wsf',1],['wsf',2],['vpod',0]];
+  var fam='wsf',cur=0,auto=!RM,timer=null,stage=$('stage'),imgs={},bgs={},prodSec=$('products'),ab=$('autobar');
+  Object.keys(P).forEach(function(f){P[f].items.forEach(function(it,i){
+    var a=document.createElement('img');a.src=it.img;a.alt=P[f].fam+' '+it.name;a.width=1100;a.height=1100;if(it.pair)a.className='pair';stage.appendChild(a);imgs[f+i]=a;
+    var bg=document.createElement('i');bg.style.setProperty('--c',it.c);$('pbg').appendChild(bg);bgs[f+i]=bg;
+  })});
+  function thumb(){var t=document.querySelector('.tab[aria-selected="true"]'),th=$('thumb');th.style.width=t.offsetWidth+'px';th.style.transform='translateX('+(t.offsetLeft-4)+'px)'}
+  function render(){
+    var f=P[fam],it=f.items[cur];
+    Object.keys(imgs).forEach(function(k){imgs[k].classList.toggle('on',k===fam+cur)});
+    Object.keys(bgs).forEach(function(k){bgs[k].classList.toggle('on',k===fam+cur)});
+    $('ptag').textContent=f.fam+' · '+it.name;
+    $('pko').textContent=f.ko;$('pname').textContent=it.name;$('pdesc').textContent=f.desc;
+    prodSec.style.setProperty('--tint',it.c);
+    $('swatches').innerHTML='';
+    f.items.forEach(function(x,i){
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===cur?'true':'false');
+      b.innerHTML='<i style="background:'+x.c+'"></i>'+x.name;
+      b.addEventListener('click',function(){stop();cur=i;render()});$('swatches').appendChild(b);
+    });
+    [].forEach.call(document.querySelectorAll('.tab'),function(t){t.setAttribute('aria-selected',t.dataset.fam===fam?'true':'false')});
+    thumb();
+    ab.classList.remove('run');void ab.offsetWidth;if(auto)ab.classList.add('run');
+  }
+  function stop(){auto=false;clearInterval(timer);ab.style.display='none'}
+  function tick(){var i=0;order.forEach(function(o,k){if(o[0]===fam&&o[1]===cur)i=k});var n=order[(i+1)%order.length];fam=n[0];cur=n[1];render()}
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){t.addEventListener('click',function(){stop();fam=t.dataset.fam;cur=0;render()})});
+  render();
+  [].forEach.call(document.querySelectorAll('.gcard'),function(c){c.addEventListener('click',function(){stop();fam=c.dataset.f;cur=+c.dataset.i;render()})});
+  window.addEventListener('load',thumb);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(thumb);
+  if(auto){
+    var vis=false;
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.25}).observe($('stage'));
+    timer=setInterval(function(){if(auto&&vis)tick()},3600);
+  }
+
+  /* light symbols, cells are [x,y] */
+  var S=[
+    {n:'SOURCE',d:'시작 · 연결',c:'#6FB1D8',cells:[[1,2],[2,0],[2,1],[2,2],[2,3],[3,2]]},
+    {n:'BEAM',d:'진행 중',c:'#EC8159',cells:[[2,0],[2,1],[2,2],[2,3],[2,4]]},
+    {n:'FIELD',d:'기록 쌓임',c:'#EFB44F',cells:[[0,2],[1,1],[1,3],[2,0],[2,4],[3,1],[3,3],[4,2]]},
+    {n:'PAUSE',d:'휴식 · 완료',c:'#CBBFB8',cells:[[1,0],[1,1],[1,2],[1,3],[1,4],[3,0],[3,1],[3,2],[3,3],[3,4]]}
+  ];
+  var g=$('g5'),keys=$('keys'),idx=0,user=false,t2=null;
+  for(var i=0;i<25;i++){g.appendChild(document.createElement('i'))}
+  function show(i){
+    idx=i;var s=S[i];g.style.setProperty('--c',s.c);
+    for(var k=0;k<25;k++){g.children[k].classList.remove('on')}
+    s.cells.forEach(function(p,j){var c=g.children[p[1]*5+p[0]];c.style.transitionDelay=(RM?0:j*45)+'ms';c.classList.add('on')});
+    $('sname').textContent=s.n;$('sdesc').textContent=s.d;
+    [].forEach.call(keys.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+  }
+  S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.n;b.addEventListener('click',function(){user=true;clearInterval(t2);show(i)});keys.appendChild(b)});
+  show(0);
+  if(!RM){t2=setInterval(function(){if(!user){show((idx+1)%S.length)}},2600)}
+})();
+</script>
+</body>
+</html>
