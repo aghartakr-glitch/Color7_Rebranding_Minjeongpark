@@ -756,11 +756,25 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .sgrp .fin{border:1px solid rgba(20,23,27,.12);background:rgba(255,255,255,.75);border-radius:99px;padding:9px 15px;font-size:12.5px;color:var(--ink);flex:none;white-space:nowrap}
 .sw{width:60px;height:32px}
 .sw::after{width:26px;height:26px}
-.sw::before{content:"끔";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--mute);transition:opacity .3s}
+.sw::before{content:"OFF";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--mute);transition:opacity .3s}
 .sw.on{background:var(--c)}
 .sw.on::after{transform:translateX(28px)}
-.sw.on::before{content:"켬";right:auto;left:11px;color:#fff}
+.sw.on::before{content:"ON";right:auto;left:11px;color:#fff}
 .sw::after{box-shadow:0 2px 6px rgba(20,23,27,.18)}
+
+/* ===== system v1: ink only for the primary action ===== */
+.seg button.on,#seg button.on,.lseg button.on,.fl button.on{background:#fff;color:var(--ink);border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 #fff}
+.toast{background:rgba(255,255,255,.86);color:var(--ink);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(20,23,27,.14)}
+.step button.k{background:#D99A8B;color:#fff}
+.found.on .st{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--k,var(--c))}
+.radar .core{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.7));box-shadow:0 10px 26px color-mix(in srgb,var(--c) 30%,transparent),inset 0 1px 0 #fff}
+.radar .core .sg{--off:rgba(20,23,27,.1)}
+.state .sg,.stline .sg{background:rgba(255,255,255,.85);--off:rgba(20,23,27,.1);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(20,23,27,.06)}
+.tg.s-done{background:rgba(79,174,122,.16);color:#2B7F52}
+.tring i.on{background:var(--c)}
+.lvi i.on{background:var(--c)}
+.hb button.ach span:not(.tr)::after{background:var(--c)}
+.rpill{flex-wrap:nowrap;white-space:nowrap}.rpill small,.rpill b{white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
@@ -776,34 +790,34 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
     <section class="view active" id="v-care" data-i="0">
       <div class="cpage">
         <div class="head rise" style="--i:0"><h1>Today's <em>care</em></h1>
-          <button class="fin" id="fin" type="button" aria-label="완료 시연 (데모)" title="완료 시연"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+          <button class="fin" id="fin" type="button" aria-label="Complete (demo)" title="Complete demo"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
         <div class="crow rise" style="--i:1">
           <div class="dwrap">
-            <button class="dsel" id="dsel" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="기기 선택"><i id="dsdot"></i><b id="dsn">WSF</b><small id="dsp">하복부</small><svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
+            <button class="dsel" id="dsel" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Device"><i id="dsdot"></i><b id="dsn">WSF</b><small id="dsp">Abdomen</small><svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
             <div class="dpop" id="dpop" role="listbox" hidden>
-              <button type="button" role="option" data-p="WSF"><b>WSF</b><small>하복부</small></button>
-              <button type="button" role="option" data-p="VPOD"><b>VPOD</b><small>발바닥 · 좌 우</small></button>
+              <button type="button" role="option" data-p="WSF"><b>WSF</b><small>Abdomen</small></button>
+              <button type="button" role="option" data-p="VPOD"><b>VPOD</b><small>Soles · L R</small></button>
             </div>
           </div>
-          <div class="swg"><div class="sws" id="sws" role="radiogroup" aria-label="기기 색 (시연용)"></div></div>
+          <div class="swg"><div class="sws" id="sws" role="radiogroup" aria-label="Device color (demo)"></div></div>
         </div>
         <div class="bcard rise running" id="ringbox" style="--i:2">
-          <div class="bt"><span class="lab" id="bwhere">하복부</span><span class="bst"><span class="lbars" id="lbars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab" id="tsl">진행 중</span></span></div>
-          <div class="bmap" id="bmap" role="img" aria-label="빛이 퍼지는 범위"><canvas id="bcv"></canvas></div>
-          <div class="bb"><div class="bl"><span class="lab" id="tl">남은 시간</span><span class="lab" id="tss"></span></div><div class="num" id="tm" aria-live="off">11:42</div></div>
+          <div class="bt"><span class="lab" id="bwhere">Abdomen</span><span class="bst"><span class="lbars" id="lbars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab" id="tsl">Active</span></span></div>
+          <div class="bmap" id="bmap" role="img" aria-label="Glow range"><canvas id="bcv"></canvas></div>
+          <div class="bb"><div class="bl"><span class="lab" id="tl">Time left</span><span class="lab" id="tss"></span></div><div class="num" id="tm" aria-live="off">11:42</div></div>
         </div>
         <div class="ctl rise" style="--i:3">
-          <button class="pbtn" id="cta" type="button" aria-label="일시정지"><span id="ctai"></span></button>
-          <button class="rbtn" id="rst" type="button" aria-label="처음부터 다시"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button>
-          <div class="lsg"><span class="ll">강도<b id="lv" hidden>2</b></span><div class="seg" id="seg"><button type="button" aria-label="강도 1">1</button><button type="button" aria-label="강도 2">2</button><button type="button" aria-label="강도 3">3</button></div></div>
+          <button class="pbtn" id="cta" type="button" aria-label="Pause"><span id="ctai"></span></button>
+          <button class="rbtn" id="rst" type="button" aria-label="Restart"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button>
+          <div class="lsg"><span class="ll">Level<b id="lv" hidden>2</b></span><div class="seg" id="seg"><button type="button" aria-label="Level 1">1</button><button type="button" aria-label="Level 2">2</button><button type="button" aria-label="Level 3">3</button></div></div>
         </div>
       </div>
       <div class="cmore" id="cmore">
-        <h2 class="sech rv first" id="more"><span>오늘의 상태</span><i class="demo">예시 데이터</i><svg class="chev" viewBox="0 0 10 6" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></h2>
+        <h2 class="sech rv first" id="more"><span>Today's status</span><i class="demo">Demo data</i><svg class="chev" viewBox="0 0 10 6" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></h2>
         <div class="mod m1 rv" id="m1"></div>
         <div class="mod m2 rv" id="m2"></div>
         <div class="mod m3 rv" id="m3"></div>
-        <h2 class="sech rv">추천 행동</h2>
+        <h2 class="sech rv">Suggestions</h2>
         <div class="mod m4 rv" id="m4"></div>
         <p class="disc rv">기록을 바탕으로 한 참고 정보예요. 진단이나 치료 판단이 아니에요.</p>
       </div>
@@ -811,49 +825,49 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 
     <!-- CONNECT -->
     <section class="view" id="v-scan" data-i="1">
-      <div class="head rise" style="--i:0"><div><h1>Find <em>device</em></h1><p class="sub" id="fsub">주변 기기 2개를 찾았어요</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
-      <div class="radar rise" style="--i:1"><i class="blob"></i><div class="tk" id="rtk"></div><i class="st" style="width:100%;height:100%"></i><i class="st" style="width:68%;height:68%"></i><i class="st" style="width:36%;height:36%"></i><i class="rg"></i><i class="rg" style="animation-delay:1.3s"></i><i class="rg" style="animation-delay:2.6s"></i><i class="sweep"></i><div class="core"><div class="sg" id="sg2"></div></div><div class="rpill glass" id="rpill"><b>92</b><small>% 신호</small></div></div>
+      <div class="head rise" style="--i:0"><div><h1>Find <em>device</em></h1><p class="sub" id="fsub">2 devices nearby</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
+      <div class="radar rise" style="--i:1"><i class="blob"></i><div class="tk" id="rtk"></div><i class="st" style="width:100%;height:100%"></i><i class="st" style="width:68%;height:68%"></i><i class="st" style="width:36%;height:36%"></i><i class="rg"></i><i class="rg" style="animation-delay:1.3s"></i><i class="rg" style="animation-delay:2.6s"></i><i class="sweep"></i><div class="core"><div class="sg" id="sg2"></div></div><div class="rpill glass" id="rpill"><b>92</b><small>% signal</small></div></div>
       <div class="rise" style="--i:2" id="found"></div>
     </section>
 
     <!-- LOG -->
     <section class="view" id="v-log" data-i="2">
-      <div class="head rise" style="--i:0"><div><h1>Your <em>log</em></h1><p class="sub">12월 3일 – 9일</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
-      <div class="stat glass rise" style="--i:1" id="lstat" role="status" aria-live="polite"><i class="sdot" id="sdot"></i><div><b id="lsl">진행 중</b><small id="lss"></small></div></div>
+      <div class="head rise" style="--i:0"><div><h1>Your <em>log</em></h1><p class="sub">Dec 3 – 9</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
+      <div class="stat glass rise" style="--i:1" id="lstat" role="status" aria-live="polite"><i class="sdot" id="sdot"></i><div><b id="lsl">Active</b><small id="lss"></small></div></div>
       <div class="lhero glass rise" style="--i:2" id="lhero"><i class="c1"></i><i class="c2"></i>
-        <div class="lh-top"><span class="lab">이번 주</span></div>
-        <div class="lh-big"><b id="st2">0</b><small>분 · 목표 140분</small></div>
-        <div class="lh-row"><div><span class="lab">오늘</span><span class="lh-n"><b id="st1">0</b><small>분</small></span></div><div><span class="lab">연속</span><span class="lh-n"><b id="streak">6</b><small>일</small></span></div><span class="sdots" id="sdots"></span></div>
+        <div class="lh-top"><span class="lab">This week</span></div>
+        <div class="lh-big"><b id="st2">0</b><small>min · goal 140</small></div>
+        <div class="lh-row"><div><span class="lab">Today</span><span class="lh-n"><b id="st1">0</b><small>min</small></span></div><div><span class="lab">Streak</span><span class="lh-n"><b id="streak">6</b><small>days</small></span></div><span class="sdots" id="sdots"></span></div>
       </div>
-      <div class="lseg glass rise" style="--i:3" id="lseg"><button class="on">타임라인</button><button>주간</button><button>월간</button><button>인사이트</button></div>
-      <div class="lp on rise" style="--i:4" id="lp-tl"><div class="fl" id="fl"><button class="on" data-f="all">전체</button><button data-f="done">완료</button><button data-f="stop">중단</button></div><div id="tlist"></div><button class="csv" id="csv">CSV 내보내기</button></div>
-      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap ko" id="mlab">오늘</span><b><span id="mval">99</span><small>분</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap ko">주간 목표</span><b id="gtxt"></b></div><div class="tring" id="tring"><b id="tpct">0<small>%</small></b></div><div class="goal" style="display:none"><i id="gfill"></i></div></div></div>
-      <div class="lp" id="lp-mo"><div class="card glass"><div class="row"><span class="cap ko">2026년 12월</span><b><span id="dcount">8</span><small>/ 9일</small></b></div><div class="cal" id="cal"></div><div class="tip" id="tip2"></div></div></div>
+      <div class="lseg glass rise" style="--i:3" id="lseg"><button class="on">Timeline</button><button>Week</button><button>Month</button><button>Insights</button></div>
+      <div class="lp on rise" style="--i:4" id="lp-tl"><div class="fl" id="fl"><button class="on" data-f="all">All</button><button data-f="done">Done</button><button data-f="stop">Stopped</button></div><div id="tlist"></div><button class="csv" id="csv">Export CSV</button></div>
+      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap ko" id="mlab">Today</span><b><span id="mval">99</span><small>min</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap ko">Weekly goal</span><b id="gtxt"></b></div><div class="tring" id="tring"><b id="tpct">0<small>%</small></b></div><div class="goal" style="display:none"><i id="gfill"></i></div></div></div>
+      <div class="lp" id="lp-mo"><div class="card glass"><div class="row"><span class="cap ko">Dec 2026</span><b><span id="dcount">8</span><small>/ 9 days</small></b></div><div class="cal" id="cal"></div><div class="tip" id="tip2"></div></div></div>
       <div class="lp" id="lp-in"></div>
     </section>
 
     <!-- SHOP -->
     <section class="view" id="v-shop" data-i="3">
       <div class="head rise" style="--i:0"><div><h1>Quick <em>reorder</em></h1><p class="sub">VPOD · Rose gold</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
-      <div class="stock glass rise" style="--i:1"><div class="sn2"><b id="pods">2</b><small>개 남음</small></div><div class="cl" id="cl"></div></div>
-      <div class="prod glass rise" style="--i:2"><div class="im"><img src="img2/rose.webp" alt=""></div><div><h3>VPOD 포드 세트</h3><p>로즈골드 · 6개입</p><div class="step"><button id="qm" aria-label="minus"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="qty">1</b><button class="k" id="qp" aria-label="plus"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></div></div></div>
-      <div class="track glass rise" style="--i:3"><span class="cap ko">배송 현황</span><div class="trk-l" id="trk"><div class="fill" id="tfill"></div></div></div>
-      <button class="cta rise" style="--i:4;margin-top:16px" id="reorder"><span>다시 주문</span><b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
-      <a class="store" href="https://color7.co.kr/shop/goods.php" target="_blank" rel="noopener">스토어 열기 ↗</a>
+      <div class="stock glass rise" style="--i:1"><div class="sn2"><b id="pods">2</b><small>left</small></div><div class="cl" id="cl"></div></div>
+      <div class="prod glass rise" style="--i:2"><div class="im"><img src="img2/rose.webp" alt=""></div><div><h3>VPOD pod set</h3><p>Rose gold · 6 pcs</p><div class="step"><button id="qm" aria-label="minus"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="qty">1</b><button class="k" id="qp" aria-label="plus"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></div></div></div>
+      <div class="track glass rise" style="--i:3"><span class="cap ko">Delivery</span><div class="trk-l" id="trk"><div class="fill" id="tfill"></div></div></div>
+      <button class="cta rise" style="--i:4;margin-top:16px" id="reorder"><span>Reorder</span><b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
+      <a class="store" href="https://color7.co.kr/shop/goods.php" target="_blank" rel="noopener">Open store ↗</a>
     </section>
 
     <!-- ME -->
     <section class="view" id="v-me" data-i="4">
-      <div class="head rise" style="--i:0"><div><h1>My <em>account</em></h1><p class="sub">계정과 알림</p></div></div>
-      <div class="mecard glass rise" style="--i:1"><i class="o1"></i><i class="o2"></i><div class="pic">M</div><div class="mi"><h2>Minjeong</h2><p>LUMORA 사용자</p></div><div class="ms"><b id="mstreak">6</b><small>일 연속</small></div></div>
-      <div class="sgrp glass rise" style="--i:2"><span class="gl">알림</span>
-        <div class="set"><div><span>케어 알림</span><small>매일 21:00</small></div><button class="sw on" data-sw aria-label="케어 알림"></button></div>
-        <div class="set"><div><span>소모품 알림</span><small>3개 남았을 때</small></div><button class="sw on" data-sw aria-label="소모품 알림"></button></div>
-        <div class="set"><div><span>자동 종료</span><small>20분이 되면 끝내요</small></div><button class="sw on" data-sw aria-label="자동 종료"></button></div>
+      <div class="head rise" style="--i:0"><div><h1>My <em>account</em></h1><p class="sub">Account & alerts</p></div></div>
+      <div class="mecard glass rise" style="--i:1"><i class="o1"></i><i class="o2"></i><div class="pic">M</div><div class="mi"><h2>Minjeong</h2><p>LUMORA member</p></div><div class="ms"><b id="mstreak">6</b><small>day streak</small></div></div>
+      <div class="sgrp glass rise" style="--i:2"><span class="gl">Notifications</span>
+        <div class="set"><div><span>Care reminder</span><small>Daily 21:00</small></div><button class="sw on" data-sw aria-label="Care reminder"></button></div>
+        <div class="set"><div><span>Refill reminder</span><small>When 3 left</small></div><button class="sw on" data-sw aria-label="Refill reminder"></button></div>
+        <div class="set"><div><span>Auto stop</span><small>20분이 되면 끝내요</small></div><button class="sw on" data-sw aria-label="Auto stop"></button></div>
       </div>
-      <div class="sgrp glass rise" style="--i:3"><span class="gl">화면·데이터</span>
-        <div class="set"><div><span>움직임 줄이기</span><small>입자·배경 움직임 끄기</small></div><button class="sw" id="calm" aria-label="움직임 줄이기" aria-pressed="false"></button></div>
-        <div class="set"><div><span>데모 기록</span><small>쌓인 기록을 지우고 예시로 되돌려요 · 새로고침해도 초기화돼요</small></div><button class="fin" id="reseed" type="button">되돌리기</button></div>
+      <div class="sgrp glass rise" style="--i:3"><span class="gl">Display & data</span>
+        <div class="set"><div><span>Reduce motion</span><small>Particles & background motion off</small></div><button class="sw" id="calm" aria-label="Reduce motion" aria-pressed="false"></button></div>
+        <div class="set"><div><span>Demo data</span><small>쌓인 기록을 지우고 예시로 되돌려요 · 새로고침해도 초기화돼요</small></div><button class="fin" id="reseed" type="button">Reset</button></div>
       </div>
       <div class="links rise" style="--i:6"><a href="index.html">← LUMORA site</a><a href="https://color7.co.kr" target="_blank" rel="noopener">Color Seven ↗</a></div>
     </section>
@@ -866,7 +880,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
       <button data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button>
     </nav>
     <div class="cd" id="cd"></div>
-    <div class="sheet glass" id="sheet" role="dialog" aria-label="컨디션 체크인"><b>오늘 컨디션은 어때요?</b><small>케어 직후 느낌을 한 번 남겨요</small><div class="faces" id="faces"></div><button class="skip" id="skip" type="button">건너뛰기</button></div>
+    <div class="sheet glass" id="sheet" role="dialog" aria-label="Check-in"><b>오늘 컨디션은 어때요?</b><small>케어 직후 느낌을 한 번 남겨요</small><div class="faces" id="faces"></div><button class="skip" id="skip" type="button">Skip</button></div>
     <div class="toast" id="toast"></div>
   </div>
   <div class="hint">탭과 버튼을 눌러보세요</div>
@@ -889,7 +903,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
            pause:{c:'#B9AAA2',n:'PAUSE',cells:[[1,0],[1,1],[1,2],[1,3],[1,4],[3,0],[3,1],[3,2],[3,3],[3,4]]}};
   var S={dev:'coral',prod:'WSF',state:'beam',total:1200,rem:872,lvl:2,running:true,qty:1,view:0,sel:6,connected:'coral',panel:0,flt:'all'};
   var BEAMC='#EC8159';
-  var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDK=['일','월','화','수','목','금','토'];
+  var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   var TODAY=new Date(2026,11,9);               /* demo "today" is fixed so the calendar stays valid */
 
   function grid(el){el.innerHTML='';for(var i=0;i<25;i++){el.appendChild(document.createElement('i'))}}
@@ -964,9 +978,9 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
   /* ================= status (what the app tells about the user) ================= */
   function status(){
     var tm=dayMins(dkey(TODAY));
-    if(S.state==='source')return{sk:DEV[S.dev].c,l:'연결 중',s:'기기를 찾고 있어요'};
-    if(S.state==='beam')return{sk:DEV[S.dev].c,l:'진행 중',s:fmt(S.rem)+' 남음',live:1};
-    if(S.state==='pause'&&S.rem>0)return{sk:'rgba(20,23,27,.4)',l:'일시정지',s:fmt(S.rem)+' 남음'};
+    if(S.state==='source')return{sk:DEV[S.dev].c,l:'Connecting',s:'기기를 찾고 있어요'};
+    if(S.state==='beam')return{sk:DEV[S.dev].c,l:'Active',s:fmt(S.rem)+' left',live:1};
+    if(S.state==='pause'&&S.rem>0)return{sk:'rgba(20,23,27,.4)',l:'Pause',s:fmt(S.rem)+' left'};
     if(S.state==='field'||tm>=20)return{sk:'#14171B',l:'오늘 케어 완료',s:'오늘 '+tm+'분'};
     if(tm>0)return{sk:DEV[S.dev].c,l:'오늘 '+tm+'분 진행',s:'이어서 할 수 있어요'};
     if(dayMins(dkey(dayAgo(1)))===0)return{sk:'#9AA0A6',l:'어제 쉬었어요',s:'오늘 다시 시작해요'};
@@ -975,7 +989,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
   var growing=false;
   function updateStatus(){
     var st=status(),w=weekArr(),wt=w.reduce(function(a,b){return a+b},0),sk=streak();
-    $('tsl').textContent=st.l;$('tss').textContent='오늘 '+dayMins(dkey(TODAY))+'분 · 목표 20분';
+    $('tsl').textContent=st.l;$('tss').textContent='Today '+dayMins(dkey(TODAY))+' min · goal 20';
     var ls=$('lstat');ls.style.setProperty('--sk',st.sk);$('sdot').classList.toggle('live',!!st.live);
     $('lsl').textContent=st.l;$('lss').textContent=st.s;
     $('st1').textContent=dayMins(dkey(TODAY));$('st2').textContent=wt;if(!growing)$('streak').textContent=sk;
@@ -1004,13 +1018,13 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     var q=ratio>1?'목표를 채웠어요 · +'+(tmn-20)+'분':ratio>=1?'오늘 목표를 채웠어요':tmn>0?'목표까지 '+(20-tmn)+'분':'오늘은 아직 쉬는 중이에요';
     $('m1').className='mod m1 rv'+($('m1').classList.contains('in')?' in':'');
     $('m1').innerHTML='<svg class="pc" viewBox="0 0 140 140" aria-hidden="true"><circle class="o" cx="70" cy="70" r="50"/><circle class="i" cx="70" cy="70" r="50" style="--s:'+sc.toFixed(3)+'"/><text x="70" y="75" text-anchor="middle" class="pct">'+Math.round(ratio*100)+'%</text></svg>'
-      +'<div class="tx"><span class="lab">오늘</span><div class="big2"><span class="cn" data-n="'+tmn+'">0</span><small>/ 20분</small></div><div class="q">'+q+'</div><div class="s">이번 주 '+wt+'분 · '+st+'일 연속</div></div>';
+      +'<div class="tx"><span class="lab">Today</span><div class="big2"><span class="cn" data-n="'+tmn+'">0</span><small>/ 20 min</small></div><div class="q">'+q+'</div><div class="s">이번 주 '+wt+'분 · '+st+' day streak</div></div>';
     /* m2 week */
     var mx=Math.max(20,Math.max.apply(null,w)),h='';
-    w.forEach(function(v,i){var d=dayAgo(6-i);h+='<button type="button" data-i="'+i+'" class="'+(i===CSEL?'sel':'')+(v===0?' zero':'')+(v>=20?' ach':'')+'" aria-label="'+WDK[d.getDay()]+'요일 '+v+'분"><span class="tr"><small class="bv">'+v+'</small><i style="--h:'+Math.max(8,v/mx*86)+'%;--n:'+i+'"></i></span><span>'+WDK[d.getDay()]+'</span></button>'});
+    w.forEach(function(v,i){var d=dayAgo(6-i);h+='<button type="button" data-i="'+i+'" class="'+(i===CSEL?'sel':'')+(v===0?' zero':'')+(v>=20?' ach':'')+'" aria-label="'+WDK[d.getDay()]+' '+v+'분"><span class="tr"><small class="bv">'+v+'</small><i style="--h:'+Math.max(8,v/mx*86)+'%;--n:'+i+'"></i></span><span>'+WDK[d.getDay()]+'</span></button>'});
     var d0=dayAgo(6-CSEL);
-    $('m2').innerHTML='<div class="mh"><span class="lab">이번 주<b class="lgd">●</b>20분 달성</span><span class="lab" id="m2r">'+WDK[d0.getDay()]+'요일 · '+w[CSEL]+'분</span></div><div class="hb">'+h+'</div><div class="wk"><div class="big2"><span class="cn" data-n="'+wt+'">0</span><small>/ '+GOAL+'분</small></div><span class="lab">목표의 '+Math.round(clamp(wt/GOAL*100,0,999))+'%</span></div>';
-    all('#m2 .hb button').forEach(function(b){b.addEventListener('click',function(){CSEL=+b.dataset.i;all('#m2 .hb button').forEach(function(x){x.classList.toggle('sel',x===b)});var dd=dayAgo(6-CSEL);$('m2r').textContent=WDK[dd.getDay()]+'요일 · '+w[CSEL]+'분'})});
+    $('m2').innerHTML='<div class="mh"><span class="lab">This week<b class="lgd">●</b>20 min goal</span><span class="lab" id="m2r">'+WDK[d0.getDay()]+' · '+w[CSEL]+' min</span></div><div class="hb">'+h+'</div><div class="wk"><div class="big2"><span class="cn" data-n="'+wt+'">0</span><small>/ '+GOAL+'분</small></div><span class="lab">목표의 '+Math.round(clamp(wt/GOAL*100,0,999))+'%</span></div>';
+    all('#m2 .hb button').forEach(function(b){b.addEventListener('click',function(){CSEL=+b.dataset.i;all('#m2 .hb button').forEach(function(x){x.classList.toggle('sel',x===b)});var dd=dayAgo(6-CSEL);$('m2r').textContent=WDK[dd.getDay()]+' · '+w[CSEL]+' min'})});
     /* m3 condition (check-in 1-5) */
     var cs=sessions().filter(function(x){return x.ci>0&&!x.live}).sort(function(a,b){return a.t0-b.t0}),last=cs.slice(-7),v=cs.map(function(x){return x.ci}),a3=avg(v.slice(-3)),p3=v.length>3?avg(v.slice(-6,-3)):null;
     if(!cs.length){$('m3').innerHTML='<div class="mh"><span class="lab">'+pr+' 컨디션</span></div><div class="q" style="margin-top:10px;font-size:14px">케어 뒤 체크인을 남기면 변화를 볼 수 있어요</div>'}
@@ -1051,9 +1065,9 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   var FOOT='M50 70C78 68 92 82 92 106C92 132 74 146 72 168C70 190 80 206 78 222C76 242 62 248 50 248C38 248 22 242 20 222C18 202 22 182 18 160C14 138 8 126 8 104C8 82 24 70 50 70Z';
   var FTOES=[[76,50,12],[53,40,8.5],[33,46,7.5],[18,56,6.5],[8,68,5.6]];
   var GEO={
-    WSF:{where:'하복부',label:'하복부',vw:200,vh:176,S:4.8,R:96,rmin:[10,26,46],patches:[[100,104]],
+    WSF:{where:'Abdomen',label:'Abdomen',vw:200,vh:176,S:4.8,R:96,rmin:[10,26,46],patches:[[100,104]],
       path:'M52 0L148 0C150 24 166 50 172 84C176 112 172 140 164 168C150 176 120 170 100 150C80 170 50 176 36 168C28 140 24 112 28 84C34 50 50 24 52 0Z',fade:[34,0],navel:[100,40]},
-    VPOD:{where:'용천혈 · 좌 우',label:'발바닥',vw:212,vh:252,S:4.6,R:128,rmin:[10,26,46],feet:true,patches:[[56,104],[156,104]]}
+    VPOD:{where:'용천혈 · 좌 우',label:'Soles',vw:212,vh:252,S:4.6,R:128,rmin:[10,26,46],feet:true,patches:[[56,104],[156,104]]}
   };
   var dots=[],A={rc:0,p:0,run:0,t:0,sc:1,burst:0,kick:0,last:0,raf:0,w:0,h:0,dpr:1,k:1,ox:0,oy:0};
   var hitCtx=document.createElement('canvas').getContext('2d');
@@ -1187,21 +1201,21 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     all('#lbars i').forEach(function(x,j){x.classList.toggle('on',j<l)});var lb=$('lbars');lb.classList.remove('kick');void lb.offsetWidth;lb.classList.add('kick');if(!quiet)A.kick=1;
     document.documentElement.style.setProperty('--gs',(.6+l*.25).toFixed(2));
     var bg=$('bgw');bg.classList.remove('flash');void bg.offsetWidth;bg.classList.add('flash');
-    if(!quiet&&old!==l){toast('강도 '+l+' · '+['은은하게','균형 있게','선명하게'][l-1]);logEv('LEVEL',{m:liveMin(),val:old+'->'+l});hap(l*10)}
+    if(!quiet&&old!==l){toast('강도 '+l+' · '+['Soft','Balanced','Vivid'][l-1]);logEv('LEVEL',{m:liveMin(),val:old+'->'+l});hap(l*10)}
   }
 
   /* care */
   grid($('sg2'));
-  var CTA={beam:['일시정지','<svg class="ico" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'],
-           pause:['이어서 하기','<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'],
-           source:['연결 중…','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0" opacity=".6"/></svg>'],
-           field:['새 케어 시작','<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>']};
+  var CTA={beam:['Pause','<svg class="ico" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'],
+           pause:['Resume','<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'],
+           source:['Connecting…','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0" opacity=".6"/></svg>'],
+           field:['New care','<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>']};
   function setState(s,keep){
     S.state=s;S.running=(s==='beam');
     paint($('sg2'),S.connected?'source':'pause',DEV[S.dev].c);
     $('cta').setAttribute('aria-label',CTA[s][0]);$('ctai').innerHTML=CTA[s][1];
     $('ringbox').classList.toggle('running',S.running);$('dv').dataset.run=S.running?1:0;
-    $('tl').textContent=s==='field'?'기록됨':'남은 시간';
+    $('tl').textContent=s==='field'?'Saved':'Time left';
     $('rst').disabled=(s==='source'||s==='field');
     if(s==='field'&&!keep)celebrate();
     updateStatus();
@@ -1243,7 +1257,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   setInterval(function(){if(S.state==='beam'&&S.rem>0){S.rem--;drawTime();if(S.rem===0)finish()}},1000);
 
   /* check-in sheet */
-  var FACES=['힘듦','별로','보통','좋음','최고'];
+  var FACES=['Rough','Meh','보통','Good','Great'];
   (function(){var f=$('faces');FACES.forEach(function(t,i){
     var b=document.createElement('button');b.type='button';
     b.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.5" stroke-width="1.2"/><circle cx="14.5" cy="17" r=".9" fill="currentColor" stroke="none"/><circle cx="25.5" cy="17" r=".9" fill="currentColor" stroke="none"/><path d="M13.5 26.5Q20 '+(26.5+(i-2)*4.6)+' 26.5 26.5"/></svg><span>'+t+'</span>';
@@ -1260,7 +1274,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   function evText(e){
     switch(e.type){
       case'START':return'세기 '+e.lvl+' · '+e.val;
-      case'PAUSE':return e.val+' 남음';
+      case'PAUSE':return e.val+' left';
       case'RESUME':return'';
       case'LEVEL':return'세기 '+e.val.replace('->',' → ');
       case'COMPLETE':return'+'+e.m+'분';
@@ -1277,24 +1291,24 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     if(!ss.length){box.innerHTML='<div class="empty">조건에 맞는 기록이 없어요</div>';return}
     var h='',cd='';
     ss.forEach(function(s){
-      if(s.day!==cd){cd=s.day;var dd=new Date(s.t0),dm=dayMins(s.day);h+='<div class="dh"><b>'+(dd.getMonth()+1)+'월 '+dd.getDate()+'일 · '+WDK[dd.getDay()]+'</b><span><i class="dm"><i style="width:'+clamp(dm/20*100,0,100)+'%"></i></i>'+dm+'분</span></div>'}
-      var tg=s.live?['s-live',S.state==='pause'?'일시정지':'진행 중']:s.done?['s-done','완료']:['s-stop','중단'];
+      if(s.day!==cd){cd=s.day;var dd=new Date(s.t0),dm=dayMins(s.day);h+='<div class="dh"><b>'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dd.getMonth()]+' '+dd.getDate()+' · '+WDK[dd.getDay()]+'</b><span><i class="dm"><i style="width:'+clamp(dm/20*100,0,100)+'%"></i></i>'+dm+'분</span></div>'}
+      var tg=s.live?['s-live',S.state==='pause'?'Pause':'Active']:s.done?['s-done','Done']:['s-stop','Stopped'];
       var nt=s.ev.filter(function(e){return e.type==='PAUSE'}).map(function(e){return '<u style="left:'+clamp(e.m/20*100,0,100)+'%"></u>'}).join('');
-      h+='<div class="ses glass'+(OPEN[s.sid]?' open':'')+'" style="--k:'+DEV[s.color].c+'" data-sid="'+s.sid+'"><button type="button"><i class="k" style="--k:'+DEV[s.color].c+'"></i><div class="mid"><h4>'+hm(s.t0)+' – '+(s.live?'지금':hm(s.t1))+'</h4><p>'+s.dev+' · '+DEV[s.color].n+' '+lvi(s.lvl)+'</p><div class="mb" style="--k:'+DEV[s.color].c+'"><i style="width:'+clamp(s.m/20*100,0,100)+'%"></i>'+nt+'</div></div><span class="side">'+(s.ci?face(s.ci):'')+'<span class="sm"><b>'+s.m+'</b><small>분</small></span><span class="tg '+tg[0]+'">'+tg[1]+'</span></span></button><div class="evs">'+evLines(s)+'<input class="memo" data-sid="'+s.sid+'" placeholder="메모 추가 (Enter)" maxlength="60"></div></div>';
+      h+='<div class="ses glass'+(OPEN[s.sid]?' open':'')+'" style="--k:'+DEV[s.color].c+'" data-sid="'+s.sid+'"><button type="button"><i class="k" style="--k:'+DEV[s.color].c+'"></i><div class="mid"><h4>'+hm(s.t0)+' – '+(s.live?'지금':hm(s.t1))+'</h4><p>'+s.dev+' · '+DEV[s.color].n+' '+lvi(s.lvl)+'</p><div class="mb" style="--k:'+DEV[s.color].c+'"><i style="width:'+clamp(s.m/20*100,0,100)+'%"></i>'+nt+'</div></div><span class="side">'+(s.ci?face(s.ci):'')+'<span class="sm"><b>'+s.m+'</b><small>min</small></span><span class="tg '+tg[0]+'">'+tg[1]+'</span></span></button><div class="evs">'+evLines(s)+'<input class="memo" data-sid="'+s.sid+'" placeholder="Add note (Enter)" maxlength="60"></div></div>';
     });
     box.innerHTML=h;
   }
   $('tlist').addEventListener('click',function(e){var b=e.target.closest('.ses>button');if(!b)return;var p=b.parentNode,id=p.dataset.sid;OPEN[id]=!OPEN[id];p.classList.toggle('open',OPEN[id])});
   $('tlist').addEventListener('keydown',function(e){
     if(e.key!=='Enter'||!e.target.classList.contains('memo')||!e.target.value.trim())return;
-    var sid=e.target.dataset.sid,o=optsOf(sid);push('NOTE',sid,tnow(),{dev:o.dev,color:o.color,lvl:o.lvl,m:0,val:e.target.value.trim(),memo:e.target.value.trim()});save();OPEN[sid]=true;toast('메모 저장');renderTL();
+    var sid=e.target.dataset.sid,o=optsOf(sid);push('NOTE',sid,tnow(),{dev:o.dev,color:o.color,lvl:o.lvl,m:0,val:e.target.value.trim(),memo:e.target.value.trim()});save();OPEN[sid]=true;toast('Note saved');renderTL();
   });
   all('#fl button').forEach(function(b){b.addEventListener('click',function(){S.flt=b.dataset.f;all('#fl button').forEach(function(x){x.classList.toggle('on',x===b)});renderTL()})});
   $('csv').addEventListener('click',function(){
     if(embed)return;
     var rows=[['id','time','type','session','device','color','level','minutes','value','memo']].concat(E.map(function(e){return [e.id,new Date(e.t).toISOString().replace('Z',''),e.type,e.sid,e.dev,e.color,e.lvl,e.m,e.val,e.memo]}));
     var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='lumora-log.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('CSV 내보내기');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='lumora-log.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Export CSV');
   });
 
   function renderBars(){
@@ -1308,7 +1322,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   function selBar(){
     var w=weekArr();all('#bars .bar').forEach(function(b,i){b.classList.toggle('sel',i===S.sel)});
     var d=dayAgo(6-S.sel);
-    $('mlab').textContent=S.sel===6?'오늘':WDK[d.getDay()]+'요일';
+    $('mlab').textContent=S.sel===6?'Today':WDK[d.getDay()]+' ';
     $('mval').textContent=w[S.sel];
     $('tip').textContent='이번 주 합계 '+w.reduce(function(a,b){return a+b},0)+'분';
   }
@@ -1324,7 +1338,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
         else if(m>0){var qv=clamp(35+m/20*65,35,100);b.className='d'+(qv<60?' lt':'');b.style.setProperty('--q',Math.round(qv))}
         else b.className='m'}
       b.addEventListener('click',function(){all('#cal button').forEach(function(x){x.classList.remove('s')});b.classList.add('s');
-        $('tip2').textContent=d<=9?('12월 '+d+'일 · '+(m>0?m+'분'+(d===9?' (진행 중)':''):'케어 없음')):'12월 '+d+'일'});
+        $('tip2').textContent=d<=9?('Dec '+d+' · '+(m>0?m+'분'+(d===9?' (진행 중)':''):'No care')):'Dec '+d});
       c.appendChild(b)})(d)}
     $('dcount').textContent=used;
   }
@@ -1343,8 +1357,8 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
       var g='',pa='',dots='',lb='';
       for(var v=1;v<=5;v++)g+='<line class="g" x1="14" x2="186" y1="'+Y(v)+'" y2="'+Y(v)+'"/>';
       pts.forEach(function(s,i){pa+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(s.ci);dots+='<circle class="'+(i===pts.length-1?'l':'')+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(s.ci)+'" r="'+(i===pts.length-1?4:3)+'"/>';lb+='<text x="'+X(i).toFixed(1)+'" y="74" text-anchor="middle">'+new Date(s.t0).getDate()+'</text>'});
-      h+='<div class="ins glass ci"><div class="hd"><span class="cap ko">컨디션 체크인</span><b>'+avg.toFixed(1)+'<small>/ 5</small></b></div><svg class="chart" viewBox="0 0 200 80">'+g+'<path d="'+pa+'"/>'+dots+lb+'</svg></div>';
-    }else h+='<div class="ins glass ci"><span class="cap ko">컨디션 체크인 · 3회 이상 필요</span></div>';
+      h+='<div class="ins glass ci"><div class="hd"><span class="cap ko">Check-in</span><b>'+avg.toFixed(1)+'<small>/ 5</small></b></div><svg class="chart" viewBox="0 0 200 80">'+g+'<path d="'+pa+'"/>'+dots+lb+'</svg></div>';
+    }else h+='<div class="ins glass ci"><span class="cap ko">Check-in · needs 3+ entries</span></div>';
     /* petal chart: minutes per weekday */
     var wd=[0,0,0,0,0,0,0];ss.forEach(function(x){wd[new Date(x.t0).getDay()]+=x.m});
     var order=[1,2,3,4,5,6,0],mx=Math.max.apply(null,wd)||1,mi=wd.indexOf(Math.max.apply(null,wd)),tot=wd.reduce(function(a,b){return a+b},0);
@@ -1359,7 +1373,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
       if(wd[d]>0)pt+='<text class="vl" x="'+vp[0]+'" y="'+(+vp[1]+4)+'" text-anchor="middle">'+wd[d]+'</text>';
       pt+='<text class="wl" x="'+lp[0]+'" y="'+(+lp[1]+4)+'" text-anchor="middle">'+WDK[d]+'</text>';
     });
-    h+='<div class="ins glass o1"><div class="hd"><span class="cap ko">요일별 누적</span><b>'+wd[mi]+'<small>분 · '+WDK[mi]+'요일</small></b></div><svg class="petal" viewBox="0 0 240 240" aria-label="요일별 누적 꽃잎 차트">'+pt+'<text class="ct" x="120" y="124" text-anchor="middle">'+tot+'</text><text class="cs" x="120" y="138" text-anchor="middle">분</text></svg></div>';
+    h+='<div class="ins glass o1"><div class="hd"><span class="cap ko">By weekday</span><b>'+wd[mi]+'<small>min · '+WDK[mi]+'</small></b></div><svg class="petal" viewBox="0 0 240 240" aria-label="By weekday petal chart">'+pt+'<text class="ct" x="120" y="124" text-anchor="middle">'+tot+'</text><text class="cs" x="120" y="138" text-anchor="middle">min</text></svg></div>';
     /* clock dial: when sessions happen */
     var ck='',bk={},hc=new Array(24).fill(0);
     for(var q=0;q<96;q++){var ag=q*3.75+180,cls=q%24===0?'q':q%4===0?'h':'',r2=cls==='q'?84:cls==='h'?90:93,p1=pol(r2,ag).split(' '),p2=pol(98,ag).split(' ');ck+='<line class="tk '+cls+'" x1="'+(p1[0]-10)+'" y1="'+(p1[1]-10)+'" x2="'+(p2[0]-10)+'" y2="'+(p2[1]-10)+'"/>'}
@@ -1367,14 +1381,14 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     ss.forEach(function(x,i){var d=new Date(x.t0),hr=d.getHours()+d.getMinutes()/60,hb=Math.floor(hr);hc[hb]++;var k=bk[hb]=(bk[hb]||0)+1,rr=73-(k-1)*7,p=pol(Math.max(rr,54),hr*15+180).split(' ');
       ck+='<circle class="dd" style="--n:'+Math.min(i,40)+'" cx="'+(p[0]-10)+'" cy="'+(p[1]-10)+'" r="'+(3+clamp(x.m/20,0,1)*3.5).toFixed(1)+'"/>'});
     var ph=hc.indexOf(Math.max.apply(null,hc)),phs=(ph>12?'오후 '+(ph-12):ph===12?'낮 12':'오전 '+ph)+'시';
-    h+='<div class="ins glass o2"><div class="hd"><span class="cap ko">시간대</span><span class="cap ko">점 크기 = 사용 분</span></div><svg class="clock" viewBox="0 0 220 220" aria-label="하루 시간대별 사용"><circle cx="110" cy="110" r="102" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.8)"/>'+ck+'<text class="ct" x="110" y="112" text-anchor="middle">'+phs+'</text><text x="110" y="128" text-anchor="middle">가장 많은 시간대</text></svg></div>';
+    h+='<div class="ins glass o2"><div class="hd"><span class="cap ko">Time of day</span><span class="cap ko">Dot size = minutes</span></div><svg class="clock" viewBox="0 0 220 220" aria-label="Usage by time of day"><circle cx="110" cy="110" r="102" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.8)"/>'+ck+'<text class="ct" x="110" y="112" text-anchor="middle">'+phs+'</text><text x="110" y="128" text-anchor="middle">가장 많은 시간대</text></svg></div>';
     /* product share + completion */
     var pm={WSF:0,VPOD:0};ss.forEach(function(x){pm[x.dev]=(pm[x.dev]||0)+x.m});
     var pt2=(pm.WSF+pm.VPOD)||1,pw=Math.round(pm.WSF/pt2*100),pv=100-pw;
     var dn=ss.filter(function(x){return x.done}).length,st=ss.filter(function(x){return !x.done&&!x.live}).length,all2=Math.max(dn+st,1),pct=Math.round(dn/all2*100);
     var rs=Math.max(8,80*Math.sqrt(st/all2)),cx2=100-(80-rs)*.7,cy2=100+(80-rs)*.7;
-    h+='<div class="ig o3"><div class="ins glass"><span class="cap ko">제품별 사용</span><div class="pbars"><div><span class="pb"><i style="--p:'+pw+';--n:0"></i></span><strong class="pn">'+pw+'<small>%</small></strong><span>WSF</span></div><div><span class="pb"><i style="--p:'+pv+';--n:1"></i></span><strong class="pn">'+pv+'<small>%</small></strong><span>VPOD</span></div></div></div>'
-      +'<div class="ins glass"><span class="cap ko">완주율</span><svg class="bc" viewBox="0 0 200 200" aria-label="완주율"><circle class="big" cx="100" cy="100" r="80"/>'+(st>0?'<circle class="sml" cx="'+cx2.toFixed(1)+'" cy="'+cy2.toFixed(1)+'" r="'+rs.toFixed(1)+'"/>':'')+'</svg><b class="pc2">'+pct+'<small>%</small></b><p>완료 '+dn+' · 중단 '+st+'</p></div></div>';
+    h+='<div class="ig o3"><div class="ins glass"><span class="cap ko">By product</span><div class="pbars"><div><span class="pb"><i style="--p:'+pw+';--n:0"></i></span><strong class="pn">'+pw+'<small>%</small></strong><span>WSF</span></div><div><span class="pb"><i style="--p:'+pv+';--n:1"></i></span><strong class="pn">'+pv+'<small>%</small></strong><span>VPOD</span></div></div></div>'
+      +'<div class="ins glass"><span class="cap ko">Completion</span><svg class="bc" viewBox="0 0 200 200" aria-label="Completion"><circle class="big" cx="100" cy="100" r="80"/>'+(st>0?'<circle class="sml" cx="'+cx2.toFixed(1)+'" cy="'+cy2.toFixed(1)+'" r="'+rs.toFixed(1)+'"/>':'')+'</svg><b class="pc2">'+pct+'<small>%</small></b><p>완료 '+dn+' · 중단 '+st+'</p></div></div>';
     box.innerHTML=h;
   }
   function showPanel(i){
@@ -1393,7 +1407,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   function growLog(){var v=$('v-log');v.classList.remove('grow');void v.offsetWidth;v.classList.add('grow');growing=true;$('streak').textContent='0';countTo($('streak'),streak(),900);setTimeout(function(){growing=false},1000)}
 
   /* shop */
-  var STEPS=[['주문 완료','12월 9일'],['포장','12월 10일'],['배송 중','12월 11일'],['배송 완료','12월 12일']];
+  var STEPS=[['Ordered','Dec 9'],['Packed','Dec 10'],['Shipping','Dec 11'],['Delivered','Dec 12']];
   var cur=1;
   (function(){var c=$('cl'),i;for(i=0;i<6;i++){var d=document.createElement('i');d.className=i<2?'f':'e';d.style.setProperty('--k',i);c.appendChild(d)}})();
   (function(){var t=$('trk');STEPS.forEach(function(s,i){var d=document.createElement('div');d.className='ds';d.innerHTML='<i>'+(i+1)+'</i><span>'+s[0]+'</span><small>'+s[1]+'</small>';t.appendChild(d)})})();
@@ -1402,19 +1416,19 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   var stepT=null;function runTrack(from){clearInterval(stepT);setStep(from);stepT=setInterval(function(){if(cur<3)setStep(cur+1);else{clearInterval(stepT);if((embed==='shop'||embed==='stage')&&S.view===3){setTimeout(function(){if(S.view===3)runTrack(0)},1800)}}},1700)}
   $('qm').addEventListener('click',function(){S.qty=Math.max(1,S.qty-1);$('qty').textContent=S.qty});
   $('qp').addEventListener('click',function(){S.qty=Math.min(9,S.qty+1);$('qty').textContent=S.qty});
-  $('reorder').addEventListener('click',function(){toast('주문 완료 · 세트 '+S.qty+'개 (시연)');runTrack(0)});
+  $('reorder').addEventListener('click',function(){toast('Ordered · '+S.qty+' set (demo)');runTrack(0)});
 
   /* connect */
   (function(){var t=$('rtk'),i;for(i=0;i<72;i++){var e=document.createElement('i');e.style.setProperty('--k',i);t.appendChild(e)}})();
   function setSig(n){var lit=Math.round(n/100*72);all('#rtk i').forEach(function(e,i){e.classList.toggle('on',i<lit)});$('rpill').firstChild.textContent=n}
   function renderFound(){
     var f=$('found');f.innerHTML='';
-    [['coral','WSF · '+DEV.coral.n,'신호 강함 · 92%',92],['rose','VPOD · Rose gold','가까이 있음 · 76%',76]].forEach(function(a){
+    [['coral','WSF · '+DEV.coral.n,'Strong signal · 92%',92],['rose','VPOD · Rose gold','Nearby · 76%',76]].forEach(function(a){
       var d=DEV[a[0]],b=document.createElement('button');b.className='found glass'+(S.connected===a[0]?' on':'');b.style.setProperty('--k',d.c);if(S.connected===a[0])setSig(a[3]);
-      b.innerHTML='<div class="im"><img src="'+d.img+'" alt=""></div><div><h4>'+a[1]+'</h4><p>'+a[2]+'</p></div><span class="st">'+(S.connected===a[0]?'연결됨':'연결')+'</span>';
+      b.innerHTML='<div class="im"><img src="'+d.img+'" alt=""></div><div><h4>'+a[1]+'</h4><p>'+a[2]+'</p></div><span class="st">'+(S.connected===a[0]?'Connected':'Connect')+'</span>';
       b.addEventListener('click',function(){
-        if(S.connected===a[0])return;b.classList.add('busy');b.querySelector('.st').textContent='연결 중…';
-        setTimeout(function(){S.connected=a[0];logEv('CONNECT',{m:liveMin(),val:d.p+' '+d.n});setProd(d.p);setDev(a[0]);toast(d.p+' 연결됨');renderFound()},1300)});
+        if(S.connected===a[0])return;b.classList.add('busy');b.querySelector('.st').textContent='Connecting…';
+        setTimeout(function(){S.connected=a[0];logEv('CONNECT',{m:liveMin(),val:d.p+' '+d.n});setProd(d.p);setDev(a[0]);toast(d.p+' connected');renderFound()},1300)});
       f.appendChild(b)});
   }
 
