@@ -276,6 +276,68 @@ html.calm .parts{display:none}
 html.calm .dev,html.calm .glow,html.calm .pul,html.calm .cta::after{animation:none!important}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
+
+/* ===== v3: type scale + infographic log ===== */
+body{letter-spacing:-.012em}
+.cap{font-size:11px;letter-spacing:.16em}
+.cap.ko{font-size:12px;letter-spacing:.02em;text-transform:none;font-weight:400}
+.num,.mini b,.ins b,.big b,.time b{font-variant-numeric:tabular-nums lining-nums}
+.mini{grid-template-columns:1fr 1fr 1fr}
+.mini div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;text-align:center}
+.mr{position:relative;width:58px;height:58px}
+.mr svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mr circle{fill:none;stroke-width:3.4}
+.mr .t{stroke:rgba(20,23,27,.08)}
+.mr .p{stroke:var(--c);stroke-linecap:round;stroke-dasharray:97.4;stroke-dashoffset:97.4;transition:stroke-dashoffset .9s var(--ease)}
+.mr b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;margin:0}
+.mini small{font-size:11.5px}
+.sdots{display:flex;gap:4px;height:58px;align-items:center}
+.sdots i{width:6px;border-radius:99px;background:rgba(20,23,27,.1);height:var(--h,10px);transition:background .4s}
+.sdots i.on{background:var(--c)}
+.mini .sn{font-size:20px;font-weight:300;line-height:1;margin-top:-4px}
+.dh span{display:flex;align-items:center;gap:8px}
+.dm{width:44px;height:5px;border-radius:99px;background:rgba(20,23,27,.08);overflow:hidden;display:inline-block}
+.dm i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.mb{position:relative;height:5px;border-radius:99px;background:rgba(20,23,27,.08);margin-top:7px;width:100%}
+.mb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--k)}
+.mb u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 0 .5px rgba(20,23,27,.25)}
+.ses .mid{flex:1;min-width:0}
+.ses .mid p{display:flex;align-items:center;gap:7px}
+.lvi{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+.lvi i{width:3px;border-radius:1px;background:rgba(20,23,27,.16)}
+.lvi i:nth-child(1){height:5px}.lvi i:nth-child(2){height:8px}.lvi i:nth-child(3){height:11px}
+.lvi i.on{background:var(--ink)}
+.fi{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;flex:none}
+.ses .side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.ins{padding:16px 18px 18px}
+.ins .hd{display:flex;justify-content:space-between;align-items:baseline}
+.ins .hd b{margin:0;font-size:26px}
+.chart{width:100%;height:92px;margin-top:10px;overflow:visible}
+.chart .g{stroke:rgba(20,23,27,.07);stroke-width:1}
+.chart path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chart circle{fill:#fff;stroke:var(--c);stroke-width:2}
+.chart circle.l{fill:var(--c)}
+.chart text{font-size:8.5px;fill:rgba(20,23,27,.45);font-family:var(--f)}
+.tod{position:relative;height:30px;margin-top:14px;border-radius:99px;background:rgba(20,23,27,.06)}
+.tod i{position:absolute;top:50%;border-radius:50%;background:var(--c);opacity:.78;transform:translate(-50%,-50%);width:var(--z);height:var(--z)}
+.todl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mute);margin-top:6px;padding:0 2px}
+.wdc{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:92px;margin-top:12px}
+.wdc div{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:100%}
+.wdc i{align-self:end;width:100%;max-width:26px;border-radius:99px;background:color-mix(in srgb,var(--c) 42%,#fff);height:var(--h);min-height:6px}
+.wdc .mx i{background:var(--ink)}
+.wdc span{font-size:11px;color:var(--mute)}.wdc .mx span{color:var(--ink)}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;flex:none}
+.ig .ins{margin-top:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 10px 14px}
+.dn{position:relative;width:96px;height:96px;margin:10px 0 8px}
+.dn svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dn circle{fill:none}
+.dn .t{stroke:rgba(20,23,27,.07);stroke-width:4}
+.dn b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0;font-weight:300}
+.dn b small{font-size:11px;margin:0}
+.ig .lg{font-size:11.5px;color:var(--mute);display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ig .lg em{font-style:normal;display:inline-flex;align-items:center;gap:4px}
+.ig .lg em::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
+
 /* SHOP */
 .prod{display:flex;gap:14px;align-items:center;padding:14px;margin-top:16px}
 .prod .im{width:84px;height:84px;border-radius:20px;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
@@ -382,10 +444,10 @@ html.calm .dev,html.calm .glow,html.calm .pul,html.calm .cta::after{animation:no
     <section class="view" id="v-log" data-i="2">
       <div class="head rise" style="--i:0"><div><h1>Your <em>log</em></h1><p class="sub">Dec 3 – Dec 9</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
       <div class="stat glass rise" style="--i:1" id="lstat" role="status" aria-live="polite"><i class="sdot" id="sdot"></i><div><b id="lsl">진행 중</b><small id="lss"></small></div></div>
-      <div class="mini rise" style="--i:2"><div><b id="st1">0</b><small>오늘 · 분</small></div><div><b id="st2">0</b><small>이번 주 · 분</small></div><div><b id="streak">6</b><small>일 연속</small></div></div>
+      <div class="mini rise" style="--i:2"><div><span class="mr"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="p" id="rg1" cx="18" cy="18" r="15.5"/></svg><b id="st1">0</b></span><small>오늘 · 분</small></div><div><span class="mr"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="p" id="rg2" cx="18" cy="18" r="15.5"/></svg><b id="st2">0</b></span><small>이번 주 · 분</small></div><div><span class="sdots" id="sdots"></span><b class="sn" id="streak">6</b><small>일 연속</small></div></div>
       <div class="lseg glass rise" style="--i:3" id="lseg"><button class="on">타임라인</button><button>주간</button><button>월간</button><button>인사이트</button></div>
       <div class="lp on rise" style="--i:4" id="lp-tl"><div class="fl" id="fl"><button class="on" data-f="all">전체</button><button data-f="done">완료</button><button data-f="stop">중단</button></div><div id="tlist"></div><button class="csv" id="csv">CSV 내보내기</button></div>
-      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap" id="mlab">Minutes</span><b><span id="mval">99</span><small>min</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap">Weekly goal</span><b id="gtxt"></b></div><div class="goal"><i id="gfill"></i></div></div></div>
+      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap" id="mlab">Minutes</span><b><span id="mval">99</span><small>min</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap ko">주간 목표</span><b id="gtxt"></b></div><div class="goal"><i id="gfill"></i></div></div></div>
       <div class="lp" id="lp-mo"><div class="card glass"><div class="row"><span class="cap">Dec 2026</span><b><span id="dcount">8</span><small>/ 9 days</small></b></div><div class="cal" id="cal"></div><div class="tip" id="tip2"></div></div></div>
       <div class="lp" id="lp-in"></div>
     </section>
@@ -539,7 +601,11 @@ html.calm .dev,html.calm .glow,html.calm .pul,html.calm .cta::after{animation:no
     var ls=$('lstat');ls.style.setProperty('--sk',st.sk);$('sdot').classList.toggle('live',!!st.live);
     $('lsl').textContent=st.l;$('lss').textContent=st.s;
     $('st1').textContent=dayMins(dkey(TODAY));$('st2').textContent=wt;if(!growing)$('streak').textContent=sk;
-    $('mstreak').textContent=sk;$('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
+    $('mstreak').textContent=sk;
+    var C=97.4;$('rg1').style.strokeDashoffset=(C*(1-clamp(dayMins(dkey(TODAY))/20,0,1))).toFixed(1);$('rg2').style.strokeDashoffset=(C*(1-clamp(wt/GOAL,0,1))).toFixed(1);
+    var sd=$('sdots');if(!sd.children.length){for(var z=0;z<7;z++){sd.appendChild(document.createElement('i'))}}
+    all('i',sd).forEach(function(x,z){var on=w[z]>0;x.classList.toggle('on',on);x.style.setProperty('--h',on?(14+clamp(w[z]/20,0,1)*30)+'px':'10px')});
+$('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     $('gtxt').textContent='이번 주 '+wt+' / '+GOAL+'분 · '+Math.round(clamp(wt/GOAL*100,0,100))+'%';
   }
 
@@ -634,6 +700,8 @@ html.calm .dev,html.calm .glow,html.calm .pul,html.calm .cta::after{animation:no
     });f.appendChild(b)})})();
   $('skip').addEventListener('click',function(){$('sheet').classList.remove('show')});
 
+  function face(i,cls){return '<svg class="'+(cls||'fi')+'" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.5" stroke-width="1.2"/><circle cx="14.5" cy="17" r=".9" fill="currentColor" stroke="none"/><circle cx="25.5" cy="17" r=".9" fill="currentColor" stroke="none"/><path d="M13.5 26.5Q20 '+(26.5+(i-3)*4.6)+' 26.5 26.5"/></svg>'}
+  function lvi(l){return '<span class="lvi"><i'+(l>=1?' class="on"':'')+'></i><i'+(l>=2?' class="on"':'')+'></i><i'+(l>=3?' class="on"':'')+'></i></span>'}
   /* ================= log ================= */
   var OPEN={},DAYS=[];
   function evText(e){
@@ -656,9 +724,10 @@ html.calm .dev,html.calm .glow,html.calm .pul,html.calm .cta::after{animation:no
     if(!ss.length){box.innerHTML='<div class="empty">조건에 맞는 기록이 없어요</div>';return}
     var h='',cd='';
     ss.forEach(function(s){
-      if(s.day!==cd){cd=s.day;var dd=new Date(s.t0);h+='<div class="dh"><b>Dec '+dd.getDate()+'</b><span>'+WD[dd.getDay()]+' · '+dayMins(s.day)+' min</span></div>'}
-      var tg=s.live?['s-live',S.state==='pause'?'일시정지':'진행 중']:s.done?['s-done','완료 '+s.m+'분']:['s-stop','중단 '+s.m+'분'];
-      h+='<div class="ses glass'+(OPEN[s.sid]?' open':'')+'" data-sid="'+s.sid+'"><button type="button"><i class="k" style="--k:'+DEV[s.color].c+'"></i><div><h4>'+hm(s.t0)+' – '+(s.live?'now':hm(s.t1))+'</h4><p>'+s.dev+' · '+DEV[s.color].n+' · level '+s.lvl+(s.ci?' · 컨디션 '+s.ci+'/5':'')+'</p></div><span class="tg '+tg[0]+'">'+tg[1]+'</span></button><div class="evs">'+evLines(s)+'<input class="memo" data-sid="'+s.sid+'" placeholder="메모 추가 (Enter)" maxlength="60"></div></div>';
+      if(s.day!==cd){cd=s.day;var dd=new Date(s.t0),dm=dayMins(s.day);h+='<div class="dh"><b>Dec '+dd.getDate()+' · '+WDK[dd.getDay()]+'</b><span><i class="dm"><i style="width:'+clamp(dm/20*100,0,100)+'%"></i></i>'+dm+'분</span></div>'}
+      var tg=s.live?['s-live',S.state==='pause'?'일시정지':'진행 중']:s.done?['s-done','완료']:['s-stop','중단'];
+      var nt=s.ev.filter(function(e){return e.type==='PAUSE'}).map(function(e){return '<u style="left:'+clamp(e.m/20*100,0,100)+'%"></u>'}).join('');
+      h+='<div class="ses glass'+(OPEN[s.sid]?' open':'')+'" data-sid="'+s.sid+'"><button type="button"><i class="k" style="--k:'+DEV[s.color].c+'"></i><div class="mid"><h4>'+hm(s.t0)+' – '+(s.live?'now':hm(s.t1))+'</h4><p>'+s.dev+' · '+DEV[s.color].n+' '+lvi(s.lvl)+'</p><div class="mb" style="--k:'+DEV[s.color].c+'"><i style="width:'+clamp(s.m/20*100,0,100)+'%"></i>'+nt+'</div></div><span class="side">'+(s.ci?face(s.ci):'')+'<span class="tg '+tg[0]+'">'+tg[1]+' '+s.m+'분</span></span></button><div class="evs">'+evLines(s)+'<input class="memo" data-sid="'+s.sid+'" placeholder="메모 추가 (Enter)" maxlength="60"></div></div>';
     });
     box.innerHTML=h;
   }
@@ -706,33 +775,35 @@ html.calm .dev,html.calm .glow,html.calm .pul,html.calm .cta::after{animation:no
       c.appendChild(b)})(d)}
     $('dcount').textContent=used;
   }
+  function donut(segs,col){
+    var C=97.39,tot=segs.reduce(function(a,x){return a+x.v},0)||1,off=0,h='<svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/>';
+    segs.forEach(function(x){var l=x.v/tot*C;if(l>0)h+='<circle cx="18" cy="18" r="15.5" stroke="'+x.c+'" stroke-width="4" stroke-dasharray="'+l.toFixed(2)+' '+(C-l).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'"/>';off+=l});
+    return h+'</svg>';
+  }
   function renderInsights(){
-    var box=$('lp-in'),ss=sessions(),n=ss.length;
-    if(n<3){box.innerHTML='<div class="ins glass"><span class="cap">Insight</span><p>기록이 3회 이상 쌓이면 추세와 패턴이 보여요.</p></div>';return}
-    var h='',ci=ss.filter(function(s){return s.ci}).sort(function(a,b){return a.t0-b.t0}),w=weekArr(),wt=w.reduce(function(a,b){return a+b},0);
-    /* 1 check-in trend */
+    var box=$('lp-in'),ss=sessions().sort(function(a,b){return a.t0-b.t0}),n=ss.length;
+    if(n<3){box.innerHTML='<div class="ins glass"><span class="cap ko">기록이 3회 이상 쌓이면 그래프가 채워져요</span></div>';return}
+    var h='',ci=ss.filter(function(s){return s.ci}),w=weekArr(),wt=w.reduce(function(a,b){return a+b},0);
+    /* check-in dot chart */
     if(ci.length>=3){
-      var avg=ci.reduce(function(a,s){return a+s.ci},0)/ci.length,last=ci.slice(-3),la=last.reduce(function(a,s){return a+s.ci},0)/3,pts=ci.slice(-7);
-      var path=pts.map(function(s,i){return (i?'L':'M')+(i/(Math.max(pts.length-1,1))*180).toFixed(1)+' '+(42-(s.ci-1)/4*38).toFixed(1)}).join('');
-      var lx=180,ly=(42-(pts[pts.length-1].ci-1)/4*38).toFixed(1);
-      h+='<div class="ins glass"><span class="cap">컨디션 체크인</span><b>'+avg.toFixed(1)+'<small>/ 5 평균 · 최근 3회 '+la.toFixed(1)+'</small></b><svg class="sp" viewBox="0 0 180 46" preserveAspectRatio="none"><path d="'+path+'"/><circle cx="'+lx+'" cy="'+ly+'" r="3"/></svg><p>체크인 '+ci.length+'회를 기준으로 한 기록이에요.</p></div>';
-    }else h+='<div class="ins glass"><span class="cap">컨디션 체크인</span><p>케어 후 체크인이 3회 이상 쌓이면 추세가 보여요.</p></div>';
-    /* 2 time of day */
-    var bk={'아침':0,'낮':0,'저녁':0,'밤':0};
-    ss.forEach(function(s){var hr=new Date(s.t0).getHours();bk[hr>=5&&hr<12?'아침':hr>=12&&hr<17?'낮':hr>=17&&hr<22?'저녁':'밤']++});
-    var top=Object.keys(bk).sort(function(a,b){return bk[b]-bk[a]})[0];
-    h+='<div class="ins glass"><span class="cap">자주 쓰는 시간대</span><b>'+top+'<small>'+n+'회 중 '+bk[top]+'회</small></b></div>';
-    /* 3 weekday */
+      var pts=ci.slice(-7),avg=ci.reduce(function(a,s){return a+s.ci},0)/ci.length,X=function(i){return 14+i/Math.max(pts.length-1,1)*172},Y=function(v){return 8+(5-v)/4*50};
+      var g='',pa='',dots='',lb='';
+      for(var v=1;v<=5;v++)g+='<line class="g" x1="14" x2="186" y1="'+Y(v)+'" y2="'+Y(v)+'"/>';
+      pts.forEach(function(s,i){pa+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(s.ci);dots+='<circle class="'+(i===pts.length-1?'l':'')+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(s.ci)+'" r="'+(i===pts.length-1?4:3)+'"/>';lb+='<text x="'+X(i).toFixed(1)+'" y="74" text-anchor="middle">'+new Date(s.t0).getDate()+'</text>'});
+      h+='<div class="ins glass"><div class="hd"><span class="cap ko">컨디션 체크인</span><b>'+avg.toFixed(1)+'<small>/ 5</small></b></div><svg class="chart" viewBox="0 0 200 80">'+g+'<path d="'+pa+'"/>'+dots+lb+'</svg></div>';
+    }else h+='<div class="ins glass"><span class="cap ko">컨디션 체크인 · 3회 이상 필요</span></div>';
+    /* time of day strip */
+    var dts=ss.map(function(s){var d=new Date(s.t0),hr=d.getHours()+d.getMinutes()/60;return '<i style="left:'+(hr/24*100).toFixed(1)+'%;--z:'+(8+clamp(s.m/20,0,1)*10).toFixed(0)+'px"></i>'}).join('');
+    h+='<div class="ins glass"><div class="hd"><span class="cap ko">시간대</span><span class="cap ko">점 크기 = 사용 분</span></div><div class="tod">'+dts+'</div><div class="todl"><span>0시</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>';
+    /* weekday columns */
     var wd=[0,0,0,0,0,0,0];ss.forEach(function(s){wd[new Date(s.t0).getDay()]+=s.m});
-    var bi=wd.indexOf(Math.max.apply(null,wd));
-    h+='<div class="ins glass"><span class="cap">가장 많이 쓴 요일</span><b>'+WDK[bi]+'요일<small>누적 '+wd[bi]+'분</small></b></div>';
-    /* 4 pauses and stops */
-    var stops=ss.filter(function(s){return !s.done&&!s.live}),ps=ss.reduce(function(a,s){return a+s.pauses},0),lv={};
-    stops.forEach(function(s){lv[s.lvl]=(lv[s.lvl]||0)+1});
-    var lvt=Object.keys(lv).map(function(k){return 'level '+k+' '+lv[k]+'회'}).join(' · ');
-    h+='<div class="ins glass"><span class="cap">중단 · 일시정지</span><b>'+stops.length+'<small>회 중단 · 일시정지 '+ps+'회</small></b>'+(stops.length?'<p>중단한 세기: '+lvt+'</p>':'<p>모든 세션을 끝까지 마쳤어요.</p>')+'</div>';
-    /* 5 week goal */
-    h+='<div class="ins glass"><span class="cap">이번 주 목표</span><b>'+wt+'<small>/ '+GOAL+'분 · '+streak()+'일 연속</small></b></div>';
+    var mx=Math.max.apply(null,wd)||1,mi=wd.indexOf(Math.max.apply(null,wd));
+    h+='<div class="ins glass"><div class="hd"><span class="cap ko">요일별 누적</span><b>'+WDK[mi]+'<small>'+wd[mi]+'분</small></b></div><div class="wdc">'+wd.map(function(v,i){return '<div'+(i===mi?' class="mx"':'')+'><i style="--h:'+(v/mx*100).toFixed(0)+'%"></i><span>'+WDK[i]+'</span></div>'}).join('')+'</div></div>';
+    /* donut + goal ring */
+    var dn=ss.filter(function(s){return s.done}).length,st=ss.filter(function(s){return !s.done&&!s.live}).length,ps=ss.reduce(function(a,s){return a+s.pauses},0);
+    var pct=Math.round(dn/Math.max(dn+st,1)*100);
+    h+='<div class="ig"><div class="ins glass"><span class="cap ko">완주율</span><div class="dn">'+donut([{v:dn,c:'#4FAE7A'},{v:st,c:'#EC8159'}])+'<b>'+pct+'<small>%</small></b></div><div class="lg"><em style="--k:#4FAE7A">완료 '+dn+'</em><em style="--k:#EC8159">중단 '+st+'</em><em style="--k:#E0A33A">정지 '+ps+'</em></div></div>';
+    h+='<div class="ins glass"><span class="cap ko">주간 목표</span><div class="dn">'+donut([{v:Math.min(wt,GOAL),c:'var(--c)'},{v:Math.max(GOAL-wt,0),c:'transparent'}])+'<b>'+Math.round(clamp(wt/GOAL*100,0,100))+'<small>%</small></b></div><div class="lg"><em style="--k:var(--c)">'+wt+' / '+GOAL+'분</em></div></div></div>';
     box.innerHTML=h;
   }
   function showPanel(i){
