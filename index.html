@@ -24,6 +24,10 @@
   --gut:clamp(20px,4.4vw,64px);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
+@property --wash{syntax:'<color>';inherits:true;initial-value:#6FB1D8}
+:root{--wash:#6FB1D8;transition:--wash 1.6s ease}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(54vmax 46vmax at 94% 4%,color-mix(in srgb,var(--wash) 30%,transparent),transparent 70%),radial-gradient(48vmax 42vmax at 0% 100%,color-mix(in srgb,var(--wash) 20%,transparent),transparent 70%)}
+main,footer{position:relative;z-index:1}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--paper);color:var(--body);font:300 17px/1.8 var(--f);font-feature-settings:'kern','liga';text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color-scheme:light;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
@@ -327,6 +331,36 @@ nav a:not(.pill):hover::after{transform:scaleX(1)}
 @media(max-width:900px){.sym{display:block;min-height:0;background:var(--soft)}.sym .ph{position:relative;inset:auto;aspect-ratio:4/3;z-index:0}.sym .tx{width:auto;margin:-48px var(--gut) 28px;padding:28px 22px;background:rgba(255,255,255,.7)}}
 
 /* app */
+
+/* scroll-linked app stage */
+.astage{position:relative;height:320vh;margin-top:clamp(24px,4vw,48px)}
+.asticky{position:sticky;top:76px;height:calc(100dvh - 76px);min-height:520px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,6vw,110px);padding-inline:clamp(0px,4vw,60px)}
+.asteps{display:grid;gap:clamp(10px,2vh,22px);max-width:480px;justify-self:end;width:100%}
+.asteps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:baseline;width:100%;padding:18px 22px 20px;border-radius:28px;border:1px solid transparent;position:relative;overflow:hidden;opacity:.42;transition:opacity .5s var(--ease),background .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease)}
+.asteps button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.asteps b{grid-row:1/3;font-weight:500;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;align-self:start;padding-top:8px}
+.asteps .t{font-size:clamp(26px,2.6vw,38px);line-height:1.2;letter-spacing:-.04em;color:var(--ink);font-weight:300}
+.asteps .c{font-size:14px;color:var(--mute);line-height:1.6}
+.asteps i{position:absolute;left:22px;right:22px;bottom:0;height:2px;background:rgba(20,23,27,.08);border-radius:2px;opacity:0;transition:opacity .4s}
+.asteps i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left;border-radius:2px}
+.asteps button[aria-current=true]{opacity:1;background:var(--gl);border-color:var(--gl-b);box-shadow:var(--gl-sh);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);transform:translateX(-8px)}
+.asteps button[aria-current=true] i{opacity:1}
+.aphone{justify-self:start}
+.aphone .pframe{width:clamp(220px,calc((100dvh - 190px) * .462),360px);animation:none}
+.aphone .pframe:hover{transform:none}
+@media(max-width:900px){
+  .astage{height:300vh}
+  .asticky{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-content:center;gap:14px;padding-inline:0;min-height:480px}
+  .aphone{grid-row:1;justify-self:center}
+  .aphone .pframe{width:clamp(180px,calc((100dvh - 76px - 190px) * .462),320px)}
+  .asteps{grid-row:2;display:flex;gap:8px;justify-self:center;justify-content:center;max-width:none;width:auto}
+  .asteps li{flex:0 0 auto}
+  .asteps button{display:block;padding:10px 18px 14px;border-radius:99px;text-align:center}
+  .asteps b,.asteps .c{display:none}
+  .asteps .t{font-size:16px;letter-spacing:-.01em;font-weight:400}
+  .asteps i{left:16px;right:16px}
+  .asteps button[aria-current=true]{transform:none}
+}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin-top:clamp(40px,5vw,64px);align-items:start;padding-bottom:clamp(40px,6vw,80px)}
 .ph3{display:grid;gap:22px;justify-items:center;text-align:center;transform:translateY(calc(var(--off,0) * 1px + (var(--r,.5) - .5) * var(--sp,0) * 1px))}
 .ph3:nth-child(2){--off:64;--sp:-70}
@@ -422,16 +456,20 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
 .cta2 .pic img{width:100%;height:auto;transform:scale(var(--z,1.08))}
 
 /* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#F3F4F5;display:grid;place-items:center;animation:curtain 1.1s cubic-bezier(.76,0,.24,1) 1.25s forwards}
+#intro{position:fixed;inset:0;z-index:100;background:#F3F4F5;display:grid;place-items:center;animation:curtain 1.1s cubic-bezier(.76,0,.24,1) 1.95s forwards}
 #intro .in{display:grid;gap:22px;justify-items:center;animation:introIn .9s var(--ease) both}
 #intro img{width:clamp(150px,18vw,220px);height:auto}
-#intro i{display:block;width:120px;height:1px;background:rgba(20,23,27,.18);position:relative;overflow:hidden}
-#intro i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:introBar 1.1s var(--ease) .2s forwards}
+#intro .bar{display:block;width:120px;height:1px;background:rgba(20,23,27,.18);position:relative;overflow:hidden}
+#intro .bar::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:introBar 1.6s var(--ease) .2s forwards}
+#intro .isg{display:grid;grid-template-columns:repeat(5,14px);gap:8px;margin-bottom:6px}
+#intro .isg span{width:14px;height:14px;border-radius:5px;background:var(--c);opacity:.1;transform:scale(.5);animation:isOn .55s var(--ease) var(--t) forwards,isDim .7s ease 1.5s forwards}
+@keyframes isOn{to{opacity:1;transform:scale(1)}}
+@keyframes isDim{to{opacity:.28;transform:scale(.86)}}
 @keyframes introIn{from{opacity:0;transform:translateY(14px)}}
 @keyframes introBar{to{transform:scaleX(1)}}
 @keyframes curtain{to{transform:translateY(-100%);visibility:hidden}}
-.hero .ln>span{animation-delay:calc(1.55s + var(--d,0) * .14s)}
-.hero .sub{animation-delay:2.1s}.hero .cta{animation-delay:2.3s}
+.hero .ln>span{animation-delay:calc(2.25s + var(--d,0) * .14s)}
+.hero .sub{animation-delay:2.8s}.hero .cta{animation-delay:3s}
 /* ===== idle + scroll motion: nothing sits still ===== */
 @keyframes bob{50%{translate:0 -14px;rotate:1.2deg}}
 @keyframes bobT{50%{translate:0 -16px}}
@@ -498,7 +536,7 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
 <body>
 <div class="progress" id="pg"></div>
 <div id="cur" aria-hidden="true"></div>
-<div id="intro" aria-hidden="true"><div class="in"><img src="img/lumora-wordmark.png" alt="" width="196" height="36"><i></i></div></div>
+<div id="intro" aria-hidden="true"><div class="in"><div class="isg"><span style="--c:#6FB1D8;--t:0.580s"></span><span style="--c:#EC8159;--t:0.650s"></span><span style="--c:#6FB1D8;--t:0.720s"></span><span style="--c:#EC8159;--t:0.615s"></span><span style="--c:#6FB1D8;--t:0.685s"></span><span style="--c:#EFB44F;--t:0.685s"></span><span style="--c:#E0B3A8;--t:0.380s"></span><span style="--c:#EFB44F;--t:0.450s"></span><span style="--c:#E0B3A8;--t:0.520s"></span><span style="--c:#EFB44F;--t:0.615s"></span><span style="--c:#EC8159;--t:0.615s"></span><span style="--c:#6FB1D8;--t:0.485s"></span><span style="--c:#EC8159;--t:0.180s"></span><span style="--c:#6FB1D8;--t:0.450s"></span><span style="--c:#EC8159;--t:0.720s"></span><span style="--c:#E0B3A8;--t:0.720s"></span><span style="--c:#EFB44F;--t:0.415s"></span><span style="--c:#E0B3A8;--t:0.485s"></span><span style="--c:#EFB44F;--t:0.380s"></span><span style="--c:#E0B3A8;--t:0.650s"></span><span style="--c:#6FB1D8;--t:0.650s"></span><span style="--c:#EC8159;--t:0.720s"></span><span style="--c:#6FB1D8;--t:0.615s"></span><span style="--c:#EC8159;--t:0.685s"></span><span style="--c:#6FB1D8;--t:0.580s"></span></div><img src="img/lumora-wordmark.png" alt="" width="196" height="36"><b class="bar"></b></div></div>
 
 <header id="hd">
   <div class="wrap bar">
@@ -682,12 +720,17 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
       <div class="l rv"><span class="idx"><b>05</b>앱</span></div>
       <div><h2 class="h2 sp">오늘의 care, 기록, 재주문</h2><p class="lead rv" style="margin-top:20px;color:var(--mute)">타이머로 시작하고, 요일별 사용 기록을 보고, 소모품이 줄면 바로 주문합니다.</p><a class="pill rv" href="app.html" style="margin-top:26px;--d:2">Go to app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-    <div class="phones" data-par>
-      <div class="ph3 rv"><a class="pframe" href="app.html?screen=care" aria-label="앱에서 Care 화면 열기"><iframe src="app.html?embed=care" title="Care 화면 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a><div><h3 class="h3">Care</h3><p class="cap">타이머 · 진행 상태</p></div></div>
-      <div class="ph3 rv" style="--d:1"><a class="pframe" href="app.html?screen=log" aria-label="앱에서 Log 화면 열기"><iframe src="app.html?embed=log" title="Log 화면 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a><div><h3 class="h3">Log</h3><p class="cap">요일 · 월간 사용 기록</p></div></div>
-      <div class="ph3 rv" style="--d:2"><a class="pframe" href="app.html?screen=shop" aria-label="앱에서 Shop 화면 열기"><iframe src="app.html?embed=shop" title="Reorder 화면 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a><div><h3 class="h3">Reorder</h3><p class="cap">소모품 재주문 · 배송 단계</p></div></div>
+    <div class="astage" id="astage">
+      <div class="asticky">
+        <ol class="asteps" id="asteps">
+          <li style="--p:0"><button type="button" data-i="0" data-v="0" aria-current="true"><b>01</b><span class="t">Care</span><span class="c">타이머 · 진행 상태</span><i></i></button></li>
+          <li style="--p:0"><button type="button" data-i="1" data-v="2"><b>02</b><span class="t">Log</span><span class="c">요일 · 월간 사용 기록</span><i></i></button></li>
+          <li style="--p:0"><button type="button" data-i="2" data-v="3"><b>03</b><span class="t">Reorder</span><span class="c">소모품 재주문 · 배송 단계</span><i></i></button></li>
+        </ol>
+        <div class="aphone"><a class="pframe" id="apf" href="app.html?screen=care" aria-label="앱에서 이 화면 열기"><iframe id="aif" src="app.html?embed=stage" title="LUMORA 앱 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a></div>
+      </div>
     </div>
-    <p class="appnote rv">화면은 자동 재생 중입니다. 직접 눌러보려면 <a href="app.html">Go to app</a>으로 이동하세요.</p>
+    <p class="appnote rv">스크롤하면 화면이 바뀝니다. 직접 눌러보려면 <a href="app.html">Go to app</a>으로 이동하세요.</p>
   </div>
 </section>
 
@@ -991,6 +1034,55 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
     var fr=[].slice.call(document.querySelectorAll('.pframe'));
     function fit(){fr.forEach(function(f){f.style.setProperty('--s',(f.getBoundingClientRect().width/390).toFixed(4))})}
     fit();window.addEventListener('resize',fit);if('ResizeObserver' in window){var ro=new ResizeObserver(fit);fr.forEach(function(f){ro.observe(f)})}
+  })();
+
+
+  /* scroll-linked app: the sticky phone follows scroll progress through Care, Log, Reorder */
+  (function(){
+    var track=$('astage'),ifr=$('aif'),pf=$('apf'),steps=[].slice.call(document.querySelectorAll('#asteps button')),lis=[].slice.call(document.querySelectorAll('#asteps li'));
+    if(!track||!ifr)return;
+    var cur=-1,loaded=false,ticking2=false,link=['care','log','shop'];
+    function post(v){try{ifr.contentWindow.postMessage({lumora:'go',i:v},location.origin)}catch(e){}}
+    ifr.addEventListener('load',function(){loaded=true;if(cur>=0)post(+steps[cur].dataset.v)});
+    function setStep(i){
+      if(i===cur)return;cur=i;document.documentElement.dataset.astep=i;window.dispatchEvent(new Event('lumora-step'));
+      steps.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
+      pf.href='app.html?screen='+link[i];
+      if(loaded)post(+steps[i].dataset.v);
+    }
+    function upd(){
+      ticking2=false;
+      var r=track.getBoundingClientRect(),vh=window.innerHeight,range=track.offsetHeight-(vh-76);
+      var p=Math.max(0,Math.min(1,-(r.top-76)/Math.max(1,range)));
+      var i=Math.min(2,Math.floor(p*3));setStep(i);
+      lis.forEach(function(li,k){li.style.setProperty('--p',Math.max(0,Math.min(1,p*3-k)).toFixed(3))});
+    }
+    function ask(){if(!ticking2){ticking2=true;requestAnimationFrame(upd)}}
+    window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);
+    steps.forEach(function(b,k){b.addEventListener('click',function(){
+      var r=track.getBoundingClientRect(),vh=window.innerHeight,range=track.offsetHeight-(vh-76);
+      var y=window.scrollY+r.top-76+range*((k+.5)/3);
+      window.scrollTo({top:y,behavior:'smooth'});
+    })});
+    setStep(0);upd();
+  })();
+
+  /* section wash: the page background tint follows the device colours as you scroll */
+  (function(){
+    var C={steel:'#6FB1D8',mustard:'#EFB44F',coral:'#EC8159',rose:'#E0B3A8'};
+    var M={hero:'steel',company:'mustard',products:'coral',gallery:'rose',vision:'steel',tech:'mustard',light:'coral',history:'rose',news:'steel',help:'mustard',cta:'coral'};
+    var APP=['coral','mustard','rose'];
+    var secs=[].slice.call(document.querySelectorAll('main > section[id]')),root=document.documentElement,last='',tk=false;
+    function upd(){
+      tk=false;var m=window.innerHeight*.5,hit=null;
+      for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect();if(r.top<=m&&r.bottom>m){hit=secs[i];break}}
+      if(!hit)return;
+      var k=hit.id==='app'?APP[+(root.dataset.astep||0)]:M[hit.id];
+      if(k&&k!==last){last=k;root.style.setProperty('--wash',C[k])}
+    }
+    function ask(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+    window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);window.addEventListener('lumora-step',ask);
+    upd();
   })();
 
   /* light symbols, cells are [x,y] */
