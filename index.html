@@ -291,6 +291,39 @@ nav a:not(.pill):hover::after{transform:scaleX(1)}
 .keys button{height:44px;padding:0 20px;border-radius:22px;border:1px solid #CDD0D4;background:#fff;font-size:14px;letter-spacing:.06em;font-weight:400;transition:background .3s,color .3s,transform .3s var(--ease)}
 .keys button:hover{transform:translateY(-3px)}
 .keys button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* symbols: large dark device panel + four always-moving keys */
+.sg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;--off:rgba(255,255,255,.13)}
+.sg i{aspect-ratio:1;border-radius:4px;background:var(--off);transition:background .35s}
+.sg i.on{background:var(--c);box-shadow:0 0 14px var(--c),0 0 32px color-mix(in srgb,var(--c) 55%,transparent)}
+.sg[data-s=source] i.on{animation:sgRip 1.8s ease-in-out infinite;animation-delay:calc(var(--j) * .14s)}
+.sg[data-s=beam] i.on{animation:sgBeam 1.5s ease-in-out infinite;animation-delay:calc(var(--y) * .2s)}
+.sg[data-s=field] i.on{animation:sgTw 2.2s ease-in-out infinite;animation-delay:calc(var(--j) * .23s)}
+.sg[data-s=pause] i.on{animation:sgBr 3s ease-in-out infinite;animation-delay:calc(var(--x) * .25s)}
+@keyframes sgRip{0%,100%{transform:scale(.78);opacity:.5}45%{transform:scale(1.16);opacity:1}}
+@keyframes sgBeam{0%,100%{opacity:.22;transform:scale(.86)}35%{opacity:1;transform:scale(1.14)}}
+@keyframes sgTw{0%,100%{opacity:.4;transform:scale(.84)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes sgBr{0%,100%{opacity:.5;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.symboard{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px;margin:14px 0 14px}
+.sdev{flex:none;width:clamp(170px,17vw,210px);padding:18px;border-radius:30px;background:#14171B;box-shadow:0 26px 60px rgba(20,23,27,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.symboard .sn{font-size:clamp(30px,3.2vw,44px);font-weight:300;letter-spacing:.03em;line-height:1.1;color:var(--ink)}
+.symboard .sd{color:#3a3e44;margin-top:6px;font-weight:400}
+.smean{flex:1 1 200px;min-width:0}
+.smean dl{margin:14px 0 0;display:grid;gap:8px}
+.smean dl>div{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:14px;line-height:1.5}
+.smean dt{color:var(--mute);font-weight:400}.smean dd{margin:0;color:#2a2e34}
+.sprog{height:2px;background:rgba(20,23,27,.12);border-radius:2px;overflow:hidden;margin:2px 0 14px}
+.sprog i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.sprog i.run{animation:sprog 3.4s linear forwards}
+@keyframes sprog{to{transform:scaleX(1)}}
+.skeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.skeys button{display:grid;justify-items:center;gap:8px;padding:12px 6px 11px;border-radius:20px;border:1px solid #CDD0D4;background:rgba(255,255,255,.72);font-size:12px;letter-spacing:.08em;font-weight:400;transition:background .3s,color .3s,transform .3s var(--ease),border-color .3s}
+.skeys button .sg{width:42px;padding:6px;border-radius:9px;background:#14171B;gap:2px}
+.skeys button small{font-size:11px;letter-spacing:0;color:var(--mute);font-weight:300;transition:color .3s}
+.skeys button:hover{transform:translateY(-3px)}
+.skeys button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.skeys button[aria-pressed="true"] small{color:rgba(255,255,255,.7)}
+@media(max-width:520px){.skeys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.sym{display:block;min-height:0;background:var(--soft)}.sym .ph{position:relative;inset:auto;aspect-ratio:4/3;z-index:0}.sym .tx{width:auto;margin:-48px var(--gut) 28px;padding:28px 22px;background:rgba(255,255,255,.7)}}
 
 /* app */
@@ -302,6 +335,13 @@ nav a:not(.pill):hover::after{transform:scaleX(1)}
 .ph3 img{width:min(100%,340px);animation:float 6s ease-in-out infinite;transition:transform .5s var(--ease)}
 .ph3:nth-child(2) img{animation-delay:-2s}.ph3:nth-child(3) img{animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-14px)}}
+.pframe{display:block;position:relative;width:min(100%,340px);aspect-ratio:390/844;filter:drop-shadow(0 30px 40px rgba(20,23,27,.18));animation:float 6s ease-in-out infinite;transition:transform .5s var(--ease);text-decoration:none}
+.pframe iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;background:transparent;transform-origin:0 0;transform:scale(var(--s,.87));pointer-events:none;color-scheme:light}
+.ph3:nth-child(2) .pframe{animation-delay:-2s}.ph3:nth-child(3) .pframe{animation-delay:-4s}
+.ph3:hover .pframe{animation-play-state:paused;transform:scale(1.03)}
+.appnote{text-align:center;font-size:14px;color:var(--mute);margin:0 0 8px}
+.appnote a{color:var(--ink)}
+
 .ph3:hover img{animation-play-state:paused;transform:scale(1.03)}
 @media(max-width:760px){
   .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(var(--gut) * -1);padding:0 var(--gut) 12px;scrollbar-width:none}
@@ -625,8 +665,13 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
     <span class="idx rv"><b>04</b>기호</span>
     <h2 class="h2 sp">켜진 칸으로 읽는 상태</h2>
     <p class="lead rv" style="--d:2;color:#2a2e34">기기 위의 6칸 점등 기호와 앱이 같은 기호를 씁니다. 기호만 보면 지금 상태를 알 수 있습니다.</p>
-    <div class="gridbox rv" style="--d:3"><div class="g5" id="g5" aria-hidden="true"></div><div><p class="sn" id="sname">SOURCE</p><p class="sd" id="sdesc">시작 · 연결</p></div></div>
-    <div class="keys rv" id="keys" role="group" aria-label="기호 선택" style="--d:4"></div>
+    <div class="symboard rv" style="--d:3">
+      <div class="sdev"><div class="sg" id="g5" aria-hidden="true"></div></div>
+      <div class="smean"><p class="sn" id="sname">SOURCE</p><p class="sd" id="sdesc">시작 · 기기 연결</p>
+        <dl><div><dt>기기</dt><dd id="sdevtx"></dd></div><div><dt>앱</dt><dd id="sapptx"></dd></div></dl></div>
+    </div>
+    <div class="sprog rv" style="--d:4"><i id="sprog"></i></div>
+    <div class="skeys rv" id="keys" role="group" aria-label="기호 선택" style="--d:4"></div>
   </div>
   <div class="ph" data-zoom><img src="img2/lantern.jpg" alt="손끝에 걸린 채 빛나는 LUMORA 기기" width="2400" height="1350"></div>
 </section>
@@ -635,13 +680,14 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
   <div class="wrap">
     <div class="split">
       <div class="l rv"><span class="idx"><b>05</b>앱</span></div>
-      <div><h2 class="h2 sp">오늘의 care, 기록, 재주문</h2><p class="lead rv" style="margin-top:20px;color:var(--mute)">타이머로 시작하고, 요일별 사용 기록을 보고, 소모품이 줄면 바로 주문합니다.</p></div>
+      <div><h2 class="h2 sp">오늘의 care, 기록, 재주문</h2><p class="lead rv" style="margin-top:20px;color:var(--mute)">타이머로 시작하고, 요일별 사용 기록을 보고, 소모품이 줄면 바로 주문합니다.</p><a class="pill rv" href="app.html" style="margin-top:26px;--d:2">Go to app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="phones" data-par>
-      <div class="ph3 rv"><img src="img/phone1.png" alt="타이머 화면" width="376" height="794"><div><h3 class="h3">Care</h3><p class="cap">타이머 · 진행 상태</p></div></div>
-      <div class="ph3 rv" style="--d:1"><img src="img/phone2.png" alt="사용 기록 화면" width="376" height="794"><div><h3 class="h3">Log</h3><p class="cap">요일 · 월간 사용 기록</p></div></div>
-      <div class="ph3 rv" style="--d:2"><img src="img/phone3.png" alt="재주문 화면" width="376" height="794"><div><h3 class="h3">Reorder</h3><p class="cap">소모품 재주문 · 배송 단계</p></div></div>
+      <div class="ph3 rv"><a class="pframe" href="app.html?screen=care" aria-label="앱에서 Care 화면 열기"><iframe src="app.html?embed=care" title="Care 화면 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a><div><h3 class="h3">Care</h3><p class="cap">타이머 · 진행 상태</p></div></div>
+      <div class="ph3 rv" style="--d:1"><a class="pframe" href="app.html?screen=log" aria-label="앱에서 Log 화면 열기"><iframe src="app.html?embed=log" title="Log 화면 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a><div><h3 class="h3">Log</h3><p class="cap">요일 · 월간 사용 기록</p></div></div>
+      <div class="ph3 rv" style="--d:2"><a class="pframe" href="app.html?screen=shop" aria-label="앱에서 Shop 화면 열기"><iframe src="app.html?embed=shop" title="Reorder 화면 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a><div><h3 class="h3">Reorder</h3><p class="cap">소모품 재주문 · 배송 단계</p></div></div>
     </div>
+    <p class="appnote rv">화면은 자동 재생 중입니다. 직접 눌러보려면 <a href="app.html">Go to app</a>으로 이동하세요.</p>
   </div>
 </section>
 
@@ -940,25 +986,43 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
     timer=setInterval(function(){if(auto&&vis)tick()},3600);
   }
 
+  /* phone previews: scale the 390px app to the card width */
+  (function(){
+    var fr=[].slice.call(document.querySelectorAll('.pframe'));
+    function fit(){fr.forEach(function(f){f.style.setProperty('--s',(f.getBoundingClientRect().width/390).toFixed(4))})}
+    fit();window.addEventListener('resize',fit);if('ResizeObserver' in window){var ro=new ResizeObserver(fit);fr.forEach(function(f){ro.observe(f)})}
+  })();
+
   /* light symbols, cells are [x,y] */
   var S=[
-    {n:'SOURCE',d:'시작 · 연결',c:'#6FB1D8',cells:[[1,2],[2,0],[2,1],[2,2],[2,3],[3,2]]},
-    {n:'BEAM',d:'진행 중',c:'#EC8159',cells:[[2,0],[2,1],[2,2],[2,3],[2,4]]},
-    {n:'FIELD',d:'기록 쌓임',c:'#EFB44F',cells:[[0,2],[1,1],[1,3],[2,0],[2,4],[3,1],[3,3],[4,2]]},
-    {n:'PAUSE',d:'휴식 · 완료',c:'#CBBFB8',cells:[[1,0],[1,1],[1,2],[1,3],[1,4],[3,0],[3,1],[3,2],[3,3],[3,4]]}
+    {k:'source',n:'SOURCE',d:'시작 · 기기 연결',s:'연결',c:'#6FB1D8',dev:'6칸이 파랑으로 켜지며 중심에서 퍼짐',app:'기기 연결 중 표시',cells:[[1,2],[2,0],[2,1],[2,2],[2,3],[3,2]]},
+    {k:'beam',n:'BEAM',d:'진행 · 빛 케어 중',s:'진행',c:'#EC8159',dev:'세로 한 줄이 위에서 아래로 흐름',app:'20분 타이머 진행 표시',cells:[[2,0],[2,1],[2,2],[2,3],[2,4]]},
+    {k:'field',n:'FIELD',d:'확장 · 기록 쌓임',s:'기록',c:'#EFB44F',dev:'칸이 바깥으로 퍼지며 반짝임',app:'오늘 사용이 기록에 쌓임',cells:[[0,2],[1,1],[1,3],[2,0],[2,4],[3,1],[3,3],[4,2]]},
+    {k:'pause',n:'PAUSE',d:'휴식 · 케어 완료',s:'완료',c:'#CBBFB8',dev:'두 줄이 천천히 숨 쉬듯 켜짐',app:'케어 완료 · 다음 케어 알림',cells:[[1,0],[1,1],[1,2],[1,3],[1,4],[3,0],[3,1],[3,2],[3,3],[3,4]]}
   ];
-  var g=$('g5'),keys=$('keys'),idx=0,user=false,t2=null;
-  for(var i=0;i<25;i++){g.appendChild(document.createElement('i'))}
-  function show(i){
-    idx=i;var s=S[i];g.style.setProperty('--c',s.c);
-    for(var k=0;k<25;k++){g.children[k].classList.remove('on')}
-    s.cells.forEach(function(p,j){var c=g.children[p[1]*5+p[0]];c.style.transitionDelay=(RM?0:j*45)+'ms';c.classList.add('on')});
-    $('sname').textContent=s.n;$('sdesc').textContent=s.d;
-    [].forEach.call(keys.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+  function paintSym(el,s){
+    if(!el.children.length){for(var i=0;i<25;i++){el.appendChild(document.createElement('i'))}}
+    el.dataset.s=s.k;el.style.setProperty('--c',s.c);
+    for(var k=0;k<25;k++){el.children[k].classList.remove('on')}
+    s.cells.forEach(function(p,j){var c=el.children[p[1]*5+p[0]];c.style.setProperty('--j',j);c.style.setProperty('--x',p[0]);c.style.setProperty('--y',p[1]);c.classList.add('on')});
   }
-  S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.n;b.addEventListener('click',function(){user=true;clearInterval(t2);show(i)});keys.appendChild(b)});
+  var g=$('g5'),keys=$('keys'),idx=0,user=false,t2=null,bar=$('sprog');
+  function restartBar(){bar.classList.remove('run');void bar.offsetWidth;if(!user)bar.classList.add('run')}
+  function show(i){
+    idx=i;var s=S[i];paintSym(g,s);
+    $('sname').textContent=s.n;$('sdesc').textContent=s.d;$('sdevtx').textContent=s.dev;$('sapptx').textContent=s.app;
+    [].forEach.call(keys.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+    restartBar();
+  }
+  S.forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';
+    b.innerHTML='<div class="sg"></div><span>'+s.n+'</span><small>'+s.s+'</small>';
+    paintSym(b.firstChild,s);
+    b.addEventListener('click',function(){user=true;clearInterval(t2);bar.classList.remove('run');show(i)});
+    keys.appendChild(b);
+  });
   show(0);
-  if(!RM){t2=setInterval(function(){if(!user){show((idx+1)%S.length)}},2600)}
+  t2=setInterval(function(){if(!user){show((idx+1)%S.length)}},3400);
 })();
 </script>
 </body>
