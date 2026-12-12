@@ -785,6 +785,8 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .lvi i.on{background:var(--c)}
 .hb button.ach span:not(.tr)::after{background:var(--c)}
 .rpill{flex-wrap:nowrap;white-space:nowrap}.rpill small,.rpill b{white-space:nowrap;flex:none}
+.clock .ct .ap{font-size:var(--fs-cap);fill:var(--mute);letter-spacing:.04em}
+.petal .pt{stroke-width:4}
 </style>
 </head>
 <body>
@@ -1377,7 +1379,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     order.forEach(function(d,i){
       var a=i*360/7,hw=21,r0=32,r1=r0+14+wd[d]/mx*42,ismx=d===mi;
       var dd='M'+pol(r0,a-hw)+'L'+pol(r1,a-hw*.78)+'A'+r1+' '+r1+' 0 0 1 '+pol(r1,a+hw*.78)+'L'+pol(r0,a+hw)+'A'+r0+' '+r0+' 0 0 0 '+pol(r0,a-hw)+'Z';
-      var col=ismx?'var(--c)':'rgba(20,23,27,.11)';
+      var col=ismx?'var(--c)':'color-mix(in srgb,var(--c) 22%,#fff)';
       pt+='<path class="pt" style="--n:'+i+';fill:'+col+';stroke:'+col+'" d="'+dd+'"/>';
       var vp=pol(r1-12,a).split(' '),lp=pol(100,a).split(' ');
       if(wd[d]>0)pt+='<text class="vl" x="'+vp[0]+'" y="'+(+vp[1]+4)+'" text-anchor="middle">'+wd[d]+'</text>';
@@ -1390,8 +1392,8 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     [[0,'0'],[6,'6'],[12,'12'],[18,'18']].forEach(function(t){var ap=pol(70,t[0]*15+180).split(' ');ck+='<text x="'+(ap[0]-10)+'" y="'+(+ap[1]-10+3.5)+'" text-anchor="middle">'+t[1]+'</text>'});
     ss.forEach(function(x,i){var d=new Date(x.t0),hr=d.getHours()+d.getMinutes()/60,hb=Math.floor(hr);hc[hb]++;var k=bk[hb]=(bk[hb]||0)+1,rr=73-(k-1)*7,p=pol(Math.max(rr,54),hr*15+180).split(' ');
       ck+='<circle class="dd" style="--n:'+Math.min(i,40)+'" cx="'+(p[0]-10)+'" cy="'+(p[1]-10)+'" r="'+(3+clamp(x.m/20,0,1)*3.5).toFixed(1)+'"/>'});
-    var ph=hc.indexOf(Math.max.apply(null,hc)),phs=(ph>12?'오후 '+(ph-12):ph===12?'낮 12':'오전 '+ph)+'시';
-    h+='<div class="ins glass o2"><div class="hd"><span class="cap ko">Time of day</span><span class="cap ko">Dot size = minutes</span></div><svg class="clock" viewBox="0 0 220 220" aria-label="Usage by time of day"><circle cx="110" cy="110" r="102" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.8)"/>'+ck+'<text class="ct" x="110" y="112" text-anchor="middle">'+phs+'</text><text x="110" y="128" text-anchor="middle">가장 많은 시간대</text></svg></div>';
+    var ph=hc.indexOf(Math.max.apply(null,hc)),phs=(ph<10?'0':'')+ph+':00<tspan class="ap" dx="3">'+(ph>=12?'PM':'AM')+'</tspan>';
+    h+='<div class="ins glass o2"><div class="hd"><span class="cap ko">Time of day</span><span class="cap ko">Dot size = minutes</span></div><svg class="clock" viewBox="0 0 220 220" aria-label="Usage by time of day"><circle cx="110" cy="110" r="102" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.8)"/>'+ck+'<text class="ct" x="110" y="112" text-anchor="middle">'+phs+'</text><text x="110" y="128" text-anchor="middle">Peak hour</text></svg></div>';
     /* product share + completion */
     var pm={WSF:0,VPOD:0};ss.forEach(function(x){pm[x.dev]=(pm[x.dev]||0)+x.m});
     var pt2=(pm.WSF+pm.VPOD)||1,pw=Math.round(pm.WSF/pt2*100),pv=100-pw;
