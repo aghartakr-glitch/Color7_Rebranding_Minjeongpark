@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUMORA · 칼라세븐</title>
 <meta name="description" content="칼라세븐의 가시광선 제품군 LUMORA. 피부에 붙이고 20분, Daily light care.">
-<script>(function(){try{var q=new URLSearchParams(location.search).get('motion');if(q==='on')localStorage.setItem('lumora-motion','on');if(q==='off')localStorage.removeItem('lumora-motion');if(localStorage.getItem('lumora-motion')==='on')document.documentElement.classList.add('motion-on')}catch(e){if(/[?&]motion=on/.test(location.search))document.documentElement.classList.add('motion-on')}})()</script>
+<script>(function(){var h=document.documentElement,off=false;try{var q=new URLSearchParams(location.search).get('motion');if(q==='off')localStorage.setItem('lumora-motion','off');if(q==='on')localStorage.removeItem('lumora-motion');off=localStorage.getItem('lumora-motion')==='off'}catch(e){off=/[?&]motion=off/.test(location.search)}if(!off)h.classList.add('motion-on')})()</script>
 <meta name="theme-color" content="#F3F4F5">
 <meta property="og:title" content="LUMORA · 칼라세븐"><meta property="og:description" content="Daily light care. 피부에 붙이고 20분.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314171B'/%3E%3Crect x='6' y='6' width='9' height='9' rx='3' fill='%236FB1D8'/%3E%3Crect x='17' y='6' width='9' height='9' rx='3' fill='%23EFB44F'/%3E%3Crect x='6' y='17' width='9' height='9' rx='3' fill='%23EC8159'/%3E%3Crect x='17' y='17' width='9' height='9' rx='3' fill='%23E0B3A8'/%3E%3C/svg%3E">
@@ -740,13 +740,12 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 
 
-  /* motion toggle: lets the page animate even when the OS asks for reduced motion */
+  /* motion toggle: motion is on by default, even when the OS asks for reduced motion; this switch turns it off */
   (function(){var b=$('mtog');if(!b)return;
-    var osRM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!osRM)return;
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var on=document.documentElement.classList.contains('motion-on');
-    b.hidden=false;b.textContent=on?'Motion · on':'Motion · off (OS setting)';
-    b.addEventListener('click',function(){try{if(on)localStorage.removeItem('lumora-motion');else localStorage.setItem('lumora-motion','on')}catch(e){}location.reload()});
+    b.hidden=false;b.textContent=on?'Motion · on (tap to turn off)':'Motion · off (tap to turn on)';
+    b.addEventListener('click',function(){try{if(on)localStorage.setItem('lumora-motion','off');else localStorage.removeItem('lumora-motion')}catch(e){}location.reload()});
   })();
 
   /* marquee */
