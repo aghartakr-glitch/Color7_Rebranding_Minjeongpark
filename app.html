@@ -107,7 +107,7 @@ svg{display:block}
 .cpage{flex:none;height:100%;display:flex;flex-direction:column;margin-bottom:56px}
 .cpage .head{align-items:center}
 .cpage h1{font-size:30px}
-.fin{width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;align-self:auto;background:rgba(255,255,255,.72);border:1px solid rgba(20,23,27,.08);color:var(--ink);text-decoration:none}
+.head .fin{width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;align-self:auto;background:rgba(255,255,255,.72);border:1px solid rgba(20,23,27,.08);color:var(--ink);text-decoration:none}
 .crow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex:none;position:relative;z-index:5}
 .dwrap{position:relative}
 .dsel{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid rgba(20,23,27,.08);font-size:15px;font-weight:500;color:var(--ink)}
@@ -486,7 +486,7 @@ body{letter-spacing:-.012em}
 .toast{position:absolute;z-index:40;left:50%;top:60px;transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;white-space:nowrap;transition:.5s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-height:760px){.tstat{margin-top:6px;height:26px}.chips{margin-top:10px}.time b{font-size:54px}.big b{font-size:60px}.bars{height:116px}h1{font-size:32px}}
-@media(max-height:700px){:root{--ring:25dvh}.view{padding-top:46px!important}.chips{margin-top:10px}.ringbox{margin-top:10px}.time{margin-top:8px}.time b{font-size:46px}.state{margin-top:8px}.state .sg{width:38px;padding:6px}.dock{gap:8px;padding-top:10px}.lvl{padding:6px 10px 6px 16px}.cta{height:52px}.fin{display:none}.big{margin-top:12px}.big b{font-size:50px}.card{padding:14px 16px 12px;margin-top:10px}.bars{height:96px}.cal button{width:27px;height:27px}.prod{margin-top:10px}.track{margin-top:10px;padding:14px 16px}.ds{height:38px}}
+@media(max-height:700px){:root{--ring:25dvh}.view{padding-top:46px!important}.chips{margin-top:10px}.ringbox{margin-top:10px}.time{margin-top:8px}.time b{font-size:46px}.state{margin-top:8px}.state .sg{width:38px;padding:6px}.dock{gap:8px;padding-top:10px}.lvl{padding:6px 10px 6px 16px}.cta{height:52px}.big{margin-top:12px}.big b{font-size:50px}.card{padding:14px 16px 12px;margin-top:10px}.bars{height:96px}.cal button{width:27px;height:27px}.prod{margin-top:10px}.track{margin-top:10px;padding:14px 16px}.ds{height:38px}}
 /* ===== v4: type system =====
    sizes 11/12/14/16/20/28/36 · weights 300/400/500 · line-height 1.1 / 1.35 / 1.45 */
 :root{--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -669,7 +669,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
       <div class="set glass rise" style="--i:3"><div><span>Low-supply alert</span><small>When 3 pods are left</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
       <div class="set glass rise" style="--i:4"><div><span>Auto stop</span><small>Ends the session at 20 min</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
       <div class="set glass rise" style="--i:4"><div><span>Reduce motion</span><small>입자·배경 움직임 끄기</small></div><button class="sw" id="calm" aria-label="Reduce motion" aria-pressed="false"></button></div>
-      <div class="set glass rise" style="--i:5"><div><span>데모 기록</span><small>2주치 예시 기록으로 되돌리기</small></div><button class="fin" id="reseed" style="padding:6px 12px">Reset</button></div>
+      <div class="set glass rise" style="--i:5"><div><span>데모 기록</span><small>2주치 예시 기록으로 되돌리기</small></div><button class="fin" id="reseed" type="button">되돌리기</button></div>
       <div class="links rise" style="--i:6"><a href="index.html">← LUMORA site</a><a href="https://color7.co.kr" target="_blank" rel="noopener">Color Seven ↗</a></div>
     </section>
 
