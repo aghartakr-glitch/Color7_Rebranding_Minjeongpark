@@ -16,6 +16,7 @@
   --sh-1:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(20,23,27,.06);
   --sh-2:inset 0 1px 0 rgba(255,255,255,.9),0 14px 30px rgba(20,23,27,.1);
   --sh-3:0 18px 40px rgba(20,23,27,.16);
+  --h-ctl:44px;--h-primary:56px;
 }
 
 :root{--ink:#14171B;--mute:#50555C;--ring:min(264px,31dvh);--line:rgba(20,23,27,.1);--c:#EC8159;--tint:color-mix(in srgb,var(--c) 30%,#fff);--ease:cubic-bezier(.2,.7,.2,1);
@@ -184,10 +185,6 @@ svg{display:block}
 .ll{font-size:var(--fs-cap);color:var(--mute);font-weight:400;white-space:nowrap}
 .ll b[hidden]{display:none}
 .ll b{font-weight:500;color:var(--ink);margin-left:4px;display:inline-block;min-width:8px}
-#seg{flex:1;gap:5px;margin-left:4px}
-#seg button{flex:1;width:auto;min-width:0;height:40px;border-radius:99px;background:transparent;box-shadow:inset 0 0 0 1px rgba(20,23,27,.14);font-size:var(--fs-body);font-weight:400;color:var(--ink);transition:background .35s,box-shadow .35s,transform .3s var(--ease)}
-#seg button.on{background:var(--c);color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 2px var(--ink)}
-#seg button:active{transform:scale(.93)}
 .more{align-self:center;margin-top:4px;height:22px;display:flex;align-items:center;gap:5px;font-size:var(--fs-micro);color:var(--mute);flex:none;animation:nudge 2.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 .calm .more{animation:none}
@@ -345,8 +342,6 @@ svg{display:block}
 .mini b{font-weight:300;font-size:var(--fs-num-m);letter-spacing:-.02em;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
 .mini small{font-size:var(--fs-micro);color:var(--mute)}
 .lseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin-top:14px;border-radius:99px;flex:none}
-.lseg button{height:34px;border-radius:99px;font-size:var(--fs-small);color:var(--mute);transition:background .3s,color .3s}
-.lseg button.on{background:var(--ink);color:#fff}
 .lp{display:none;flex-direction:column;flex:none}
 .lp.on{display:flex;animation:lpIn .5s var(--ease) both}
 @keyframes lpIn{from{opacity:0;transform:translateY(10px)}}
@@ -539,7 +534,6 @@ h1 em{font-size:1.1em;letter-spacing:-.015em;line-height:1}
 .tstat{font-size:var(--fs-cap)}.tstat b{font-weight:500}.tstat span{font-weight:300;font-variant-numeric:tabular-nums}
 .stat b{font-weight:500}.stat small{font-size:var(--fs-sub)}
 .mini small{font-size:var(--fs-cap)}
-.lseg button{font-size:var(--fs-sub)}
 .fl button{font-size:var(--fs-cap);font-weight:500}
 .dh b{font-size:var(--fs-sub);font-weight:500}.dh span{font-size:var(--fs-cap)}
 .ses h4{font-size:var(--fs-body);font-weight:400;letter-spacing:-.02em}
@@ -649,9 +643,6 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .bar.sel i{background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,23,27,.5)}
 /* weekly goal tick ring */
 .tring{position:relative;width:156px;height:156px;margin:10px auto 2px}
-.tring i{position:absolute;left:50%;top:0;width:2px;height:12px;margin-left:-1px;border-radius:2px;background:rgba(20,23,27,.16);transform-origin:50% 78px;transform:rotate(calc(var(--k) * 6deg));transition:background .4s,height .4s;transition-delay:calc(var(--k) * 9ms)}
-.tring i.on{background:var(--ink);height:18px}
-.tring i.hd{background:var(--c);height:22px;width:3px;margin-left:-1.5px}
 .tring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:300;font-size:var(--fs-num-l);letter-spacing:-.03em;margin:0}
 .tring b small{font-size:var(--fs-sub);margin-left:2px;color:var(--mute)}
 /* calendar: dot density */
@@ -687,9 +678,6 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .view{overflow-x:clip}
 /* care controls: same glass theme as the other tabs (no black rings) */
 .sws button[aria-checked=true]{outline:none;transform:scale(1.14);box-shadow:0 0 0 2.5px #fff,0 0 0 4px color-mix(in srgb,var(--k) 55%,transparent),0 6px 14px rgba(20,23,27,.2)}
-#seg{gap:2px;padding:3px;margin-left:6px;border-radius:99px;background:rgba(20,23,27,.05)}
-#seg button{height:38px;background:transparent;box-shadow:none;color:var(--mute);font-weight:500}
-#seg button.on{background:var(--ink);color:#fff;box-shadow:0 4px 10px rgba(20,23,27,.18)}
 .ll{font-size:var(--fs-cap);padding-left:6px}
 .ll b{display:none}
 .lsg{padding:0 6px}
@@ -713,9 +701,6 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .radar{margin:18px auto 26px;--R:calc(min(250px,30dvh)/2 - 5px)}
 .radar .st:first-of-type{display:none}
 .radar .blob{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.55;filter:blur(16px);transition:background .8s}
-.radar .tk i{position:absolute;left:50%;top:50%;width:2.5px;height:9px;margin:-4.5px 0 0 -1.25px;border-radius:2px;background:rgba(20,23,27,.14);transform:rotate(calc(var(--k) * 5deg)) translateY(calc(var(--R) * -1));transition:background .5s;transition-delay:calc(var(--k) * 9ms)}
-.radar .tk i:nth-child(6n+1){height:15px;margin-top:-7.5px}
-.radar .tk i.on{background:var(--c)}
 .radar .rg,.radar .sweep{inset:15%}
 .radar .sweep{mask:radial-gradient(circle,transparent 26px,#000 27px);-webkit-mask:radial-gradient(circle,transparent 26px,#000 27px)}
 .rpill{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);display:flex;align-items:baseline;gap:2px;padding:6px 14px;border-radius:99px;white-space:nowrap}
@@ -773,7 +758,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .sw::after{box-shadow:0 2px 6px rgba(20,23,27,.18)}
 
 /* ===== system v1: ink only for the primary action ===== */
-.seg button.on,#seg button.on,.lseg button.on,.fl button.on{background:#fff;color:var(--ink);border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 #fff}
+.seg button.on,.fl button.on{background:#fff;color:var(--ink);border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 #fff}
 .toast{background:rgba(255,255,255,.86);color:var(--ink);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(20,23,27,.14)}
 .step button.k{background:#D99A8B;color:#fff}
 .found.on .st{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--k,var(--c))}
@@ -781,12 +766,32 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .radar .core .sg{--off:rgba(20,23,27,.1)}
 .state .sg,.stline .sg{background:rgba(255,255,255,.85);--off:rgba(20,23,27,.1);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(20,23,27,.06)}
 .tg.s-done{background:rgba(79,174,122,.16);color:#2B7F52}
-.tring i.on{background:var(--c)}
 .lvi i.on{background:var(--c)}
 .hb button.ach span:not(.tr)::after{background:var(--c)}
 .rpill{flex-wrap:nowrap;white-space:nowrap}.rpill small,.rpill b{white-space:nowrap;flex:none}
 .clock .ct .ap{font-size:var(--fs-cap);fill:var(--mute);letter-spacing:.04em}
 .petal .pt{stroke-width:4}
+
+/* ===== components v1: one segmented control, one tick dial, shared control heights ===== */
+.tring{--R:72px;--n:60}
+.radar .tk{--n:72}
+.tdial i{position:absolute;left:50%;top:50%;width:2.5px;height:10px;margin:-5px 0 0 -1.25px;border-radius:2px;background:rgba(20,23,27,.14);transform:rotate(calc(var(--k) * 360deg / var(--n))) translateY(calc(var(--R) * -1));transition:background .45s,height .4s;transition-delay:calc(var(--k) * 9ms)}
+.tdial i:nth-child(6n+1){height:15px;margin-top:-7.5px}
+.tdial i.on{background:var(--c)}
+.tdial i.hd{height:22px;margin-top:-11px;width:3px;margin-left:-1.5px;background:var(--c)}
+.lseg,#seg{padding:3px;gap:2px;border-radius:var(--r-pill)}
+.lseg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;flex:none}
+#seg{flex:1;display:flex;margin-left:6px;background:rgba(20,23,27,.05)}
+.lseg button,#seg button{height:38px;border-radius:var(--r-pill);background:transparent;box-shadow:none;color:var(--mute);font-size:var(--fs-sub);font-weight:500;transition:background .3s,color .3s,box-shadow .3s,transform .2s}
+#seg button{flex:1;min-width:0;width:auto}
+.lseg button.on,#seg button.on{background:#fff;color:var(--ink);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 #fff}
+#seg button:active{transform:scale(.93)}
+.av,.dsel,.rbtn{height:var(--h-ctl)}
+.av,.rbtn{width:var(--h-ctl)}
+.pbtn{width:var(--h-primary);height:var(--h-primary)}
+.lsg{height:var(--h-primary)}
+.cta{height:var(--h-primary)}
+@media(max-height:700px){.cta{height:52px}}
 </style>
 </head>
 <body>
@@ -838,7 +843,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
     <!-- CONNECT -->
     <section class="view" id="v-scan" data-i="1">
       <div class="head rise" style="--i:0"><div><h1>Find <em>device</em></h1><p class="sub" id="fsub">2 devices nearby</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
-      <div class="radar rise" style="--i:1"><i class="blob"></i><div class="tk" id="rtk"></div><i class="st" style="width:100%;height:100%"></i><i class="st" style="width:68%;height:68%"></i><i class="st" style="width:36%;height:36%"></i><i class="rg"></i><i class="rg" style="animation-delay:1.3s"></i><i class="rg" style="animation-delay:2.6s"></i><i class="sweep"></i><div class="core"><div class="sg" id="sg2"></div></div><div class="rpill glass" id="rpill"><b>92</b><small>% signal</small></div></div>
+      <div class="radar rise" style="--i:1"><i class="blob"></i><div class="tk tdial" id="rtk"></div><i class="st" style="width:100%;height:100%"></i><i class="st" style="width:68%;height:68%"></i><i class="st" style="width:36%;height:36%"></i><i class="rg"></i><i class="rg" style="animation-delay:1.3s"></i><i class="rg" style="animation-delay:2.6s"></i><i class="sweep"></i><div class="core"><div class="sg" id="sg2"></div></div><div class="rpill glass" id="rpill"><b>92</b><small>% signal</small></div></div>
       <div class="rise" style="--i:2" id="found"></div>
     </section>
 
@@ -853,7 +858,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
       </div>
       <div class="lseg glass rise" style="--i:3" id="lseg"><button class="on">Timeline</button><button>Week</button><button>Month</button><button>Insights</button></div>
       <div class="lp on rise" style="--i:4" id="lp-tl"><div class="fl" id="fl"><button class="on" data-f="all">All</button><button data-f="done">Done</button><button data-f="stop">Stopped</button></div><div id="tlist"></div><button class="csv" id="csv">Export CSV</button></div>
-      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap ko" id="mlab">Today</span><b><span id="mval">99</span><small>min</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap ko">Weekly goal</span><b id="gtxt"></b></div><div class="tring" id="tring"><b id="tpct">0<small>%</small></b></div><div class="goal" style="display:none"><i id="gfill"></i></div></div></div>
+      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap ko" id="mlab">Today</span><b><span id="mval">99</span><small>min</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap ko">Weekly goal</span><b id="gtxt"></b></div><div class="tring tdial" id="tring"><b id="tpct">0<small>%</small></b></div><div class="goal" style="display:none"><i id="gfill"></i></div></div></div>
       <div class="lp" id="lp-mo"><div class="card glass"><div class="row"><span class="cap ko">Dec 2026</span><b><span id="dcount">8</span><small>/ 9 days</small></b></div><div class="cal" id="cal"></div><div class="tip" id="tip2"></div></div></div>
       <div class="lp" id="lp-in"></div>
     </section>
