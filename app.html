@@ -471,20 +471,6 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .device[data-dev] .r .prg{stroke:var(--c);stroke-width:6;filter:none}
 .device[data-dev] .r .trk{stroke:color-mix(in srgb,var(--c) 20%,#fff);stroke-width:6;stroke-dasharray:none}
 .r .in2{display:none!important}
-/* lattice: the symbol grid as a faint field behind the ring */
-.bg b.lat{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,color-mix(in srgb,var(--c) 45%,#14171B) 1.2px,transparent 1.7px);background-size:26px 26px;background-position:center 18px;-webkit-mask-image:radial-gradient(ellipse 78% 34% at 50% 36%,#000 10%,transparent 100%);mask-image:radial-gradient(ellipse 78% 34% at 50% 36%,#000 10%,transparent 100%)}
-/* dock: level + action share one capsule */
-.dock{margin-top:auto;padding-top:12px;gap:0}
-.ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;height:76px;padding:10px 10px 10px 22px;border-radius:99px;flex:none}
-.ctl .lv{display:flex;flex-direction:column;gap:2px}
-.ctl .cap b{font-weight:500;color:var(--ink);margin-left:4px}
-.seg{display:flex;gap:4px;align-items:flex-end;height:34px}
-.seg button{width:26px;height:34px;border-radius:8px;background:none;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4px;font-size:0}
-.seg button i{display:block;width:16px;border-radius:5px;background:rgba(20,23,27,.14);transition:background .35s,transform .35s var(--ease)}
-.seg button:nth-child(1) i{height:10px}.seg button:nth-child(2) i{height:17px}.seg button:nth-child(3) i{height:24px}
-.seg button.on i{background:var(--c)}
-.ctl .cta{flex:1;max-width:200px;height:56px;padding:0 22px;justify-content:center;gap:10px;font-size:16px}
-.ctl .cta b{width:auto;height:auto;background:none;color:#fff;border-radius:0}
 /* status colours = ink / light colour only */
 .tg.s-done{background:var(--ink);color:#fff}
 .tg.s-stop{background:transparent;border:1px dashed rgba(20,23,27,.3);color:var(--mute)}
@@ -494,10 +480,31 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .evl .ty.PAUSE,.evl .ty.STOP{color:var(--mute)}
 /* shop: nothing may squash */
 .cta,.store,.found,.set,.links{flex:none}
-@media(max-height:780px){.dock{padding-top:8px}.ctl{height:70px}.ctl .cta{height:52px}.stline{margin-top:2px}}
 
 .head .fin{width:42px;height:42px;padding:0;border-radius:50%;justify-content:center;color:var(--ink);border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.seg button,.seg button.on{background:none;color:inherit}
+/* ===== v6: readable care screen ===== */
+:root{--ring:min(330px,calc(100vw - 56px),39dvh)}
+.ringbox{margin-top:10px}
+.dev{top:36%;width:calc(var(--ring) * .36);height:calc(var(--ring) * .36);margin:calc(var(--ring) * -.18) 0 0 calc(var(--ring) * -.18)}
+.pul{top:36%;width:calc(var(--ring) * .36);height:calc(var(--ring) * .36);margin:calc(var(--ring) * -.18) 0 0 calc(var(--ring) * -.18)}
+.glow{top:42%}
+.rt{position:absolute;left:0;right:0;top:57%;text-align:center;display:flex;justify-content:center;align-items:baseline;gap:5px;line-height:1}
+.rt b{font-weight:300;font-size:calc(var(--ring) * .2);letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums}
+.rt small{font-size:13px;color:var(--mute)}
+.stline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;font-size:14px;line-height:1}
+.stline .sg{width:26px;padding:4px;background:var(--ink);border-radius:7px;gap:1px;--off:rgba(255,255,255,.16);flex:none}
+.stline b{font-weight:500}.stline span{color:var(--mute);font-variant-numeric:tabular-nums}
+.dock{margin-top:auto;padding-top:12px;gap:8px}
+.lvl{padding:7px 8px 7px 20px}
+.seg button{width:40px;height:32px;font-size:13px;font-weight:500}
+.seg button.on{background:var(--ink);color:#fff}
+.lgi{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;color:var(--mute);font-style:normal}
+.lgi::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k);align-self:center}
+.lgi b{font-size:16px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.ig .lg{gap:12px}
+.head .fin{display:inline-flex!important}
+.dn b{font-size:32px}.dn b small{font-size:12px}
+
 </style>
 </head>
 <body>
@@ -506,7 +513,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
   <div class="device" id="dv">
     <div class="notch"></div>
     <div class="sbar"><span>9:41</span><span>5G ▮▮▮</span></div>
-    <div class="bg" id="bgw"><i></i><i></i><b class="amb a1"></b><b class="amb a2"></b><b class="amb a3"></b><b class="amb a4"></b><b class="lat"></b></div>
+    <div class="bg" id="bgw"><i></i><i></i><b class="amb a1"></b><b class="amb a2"></b><b class="amb a3"></b><b class="amb a4"></b></div>
     <div class="edge"></div>
 
     <!-- CARE -->
@@ -517,12 +524,12 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
         <div class="glow"></div><div class="parts" id="parts"></div><i class="pul"></i><i class="pul"></i><i class="pul"></i><i class="burst"></i><i class="burst b2"></i>
         <svg class="r" viewBox="0 0 264 264"><circle class="trk" cx="132" cy="132" r="124"/><circle class="in2" cx="132" cy="132" r="113"/><circle class="prg" id="prg" cx="132" cy="132" r="124" stroke-dasharray="779.1" stroke-dashoffset="779.1"/></svg>
         <div class="dev"><img id="devimg" src="img2/coral.webp" alt=""></div>
+      
+        <div class="rt"><b id="tm">14:32</b><small id="tl">남음</small></div>
       </div>
-      <div class="stline rise" style="--i:3" id="tstat"><i class="sdot"></i><b id="tsl">진행 중</b><span id="tss"></span></div>
-      <div class="time rise" style="--i:3"><b id="tm">14:32</b><small id="tl">남음</small></div>
-      <div class="state rise" style="--i:4"><div class="sg" id="cg"></div><div><div class="sn cap" id="csn">BEAM</div><div class="sd" id="csd">진행 중</div></div></div>
-      <div class="dock"><div class="ctl glass rise" style="--i:5"><div class="lv"><span class="cap">Edge glow <b id="lv">2</b></span><div class="seg" id="seg"><button type="button" aria-label="세기 1"><i></i></button><button type="button" class="on" aria-label="세기 2"><i></i></button><button type="button" aria-label="세기 3"><i></i></button></div></div>
-      <button class="cta" id="cta" type="button"><b id="ctai"></b><span id="ctat">일시정지</span></button></div></div>
+      <div class="stline rise" style="--i:3" id="tstat"><div class="sg" id="cg"></div><b id="tsl">진행 중</b><span id="tss"></span></div>
+      <div class="dock"><div class="lvl glass rise" style="--i:5"><span>Edge glow · 세기 <b id="lv">2</b></span><div class="seg" id="seg"><button type="button" aria-label="세기 1">1</button><button type="button" class="on" aria-label="세기 2">2</button><button type="button" aria-label="세기 3">3</button></div></div>
+      <button class="cta rise" style="--i:6" id="cta" type="button"><span id="ctat">일시정지</span><b id="ctai"></b></button></div>
     </section>
 
     <!-- CONNECT -->
@@ -688,7 +695,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
   var growing=false;
   function updateStatus(){
     var st=status(),w=weekArr(),wt=w.reduce(function(a,b){return a+b},0),sk=streak();
-    var ts=$('tstat');ts.style.setProperty('--sk',st.sk);ts.firstElementChild.classList.toggle('live',!!st.live);
+    var ts=$('tstat');ts.style.setProperty('--sk',st.sk);
     $('tsl').textContent=st.l;$('tss').textContent='오늘 '+dayMins(dkey(TODAY))+'분';
     var ls=$('lstat');ls.style.setProperty('--sk',st.sk);$('sdot').classList.toggle('live',!!st.live);
     $('lsl').textContent=st.l;$('lss').textContent=st.s;
@@ -719,7 +726,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     S.dev=k;var d=DEV[k];
     document.documentElement.style.setProperty('--c',d.c);$('dv').dataset.dev=k;
     if(from)wash(from);
-    $('devimg').src=d.img;$('csub').textContent=d.p+' · '+d.n+' · '+MOOD[k].n;
+    $('devimg').src=d.img;
     all('#chips .chip').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
     buildParts();setState(S.state,true);renderFound();
     $('v-shop').querySelector('.sub').textContent='VPOD · Rose gold';
@@ -727,7 +734,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   var chips=$('chips');Object.keys(DEV).forEach(function(k){var b=document.createElement('button');b.className='chip';b.dataset.k=k;b.style.setProperty('--k',DEV[k].c);b.innerHTML='<i></i>'+DEV[k].n;b.addEventListener('click',function(){if(S.dev!==k){setDev(k,b);hap(12)}});chips.appendChild(b)});
   function setLvl(l,quiet){
     var old=S.lvl;S.lvl=l;$('dv').dataset.lv=l;$('lv').textContent=l;
-    all('#seg button').forEach(function(x,j){x.classList.toggle('on',j<l)});
+    all('#seg button').forEach(function(x,j){x.classList.toggle('on',j===l-1)});
     document.documentElement.style.setProperty('--gs',(.6+l*.25).toFixed(2));
     buildParts();
     var bg=$('bgw');bg.classList.remove('flash');void bg.offsetWidth;bg.classList.add('flash');
@@ -743,7 +750,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   function setState(s,keep){
     S.state=s;S.running=(s==='beam');
     paint(cg,s,s==='pause'?'#9AA0A6':DEV[S.dev].c);paint($('sg2'),S.connected?'source':'pause',DEV[S.dev].c);
-    $('csn').textContent=SYM[s].n;$('csd').textContent=s==='pause'&&S.rem===0?'케어 완료':MOOD[S.dev][s];
+    $('csub').textContent=DEV[S.dev].p+' · '+(s==='pause'&&S.rem===0?'케어 완료':MOOD[S.dev][s]);
     $('ctat').textContent=CTA[s][0];$('ctai').innerHTML=CTA[s][1];
     $('ringbox').classList.toggle('running',S.running);$('dv').dataset.run=S.running?1:0;
     $('tl').textContent=s==='field'?'기록됨':'남음';
@@ -890,12 +897,12 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     /* weekday columns */
     var wd=[0,0,0,0,0,0,0];ss.forEach(function(s){wd[new Date(s.t0).getDay()]+=s.m});
     var mx=Math.max.apply(null,wd)||1,mi=wd.indexOf(Math.max.apply(null,wd));
-    h+='<div class="ins glass"><div class="hd"><span class="cap ko">요일별 누적</span><b>'+WDK[mi]+'<small>'+wd[mi]+'분</small></b></div><div class="wdc">'+wd.map(function(v,i){return '<div'+(i===mi?' class="mx"':'')+'><i style="--h:'+(v/mx*100).toFixed(0)+'%"></i><span>'+WDK[i]+'</span></div>'}).join('')+'</div></div>';
+    h+='<div class="ins glass"><div class="hd"><span class="cap ko">요일별 누적</span><b>'+wd[mi]+'<small>분 · '+WDK[mi]+'요일</small></b></div><div class="wdc">'+wd.map(function(v,i){return '<div'+(i===mi?' class="mx"':'')+'><i style="--h:'+(v/mx*100).toFixed(0)+'%"></i><span>'+WDK[i]+'</span></div>'}).join('')+'</div></div>';
     /* donut + goal ring */
     var dn=ss.filter(function(s){return s.done}).length,st=ss.filter(function(s){return !s.done&&!s.live}).length,ps=ss.reduce(function(a,s){return a+s.pauses},0);
     var pct=Math.round(dn/Math.max(dn+st,1)*100);
-    h+='<div class="ig"><div class="ins glass"><span class="cap ko">완주율</span><div class="dn">'+donut([{v:dn,c:'var(--c)'},{v:st,c:'rgba(20,23,27,.22)'}])+'<b>'+pct+'<small>%</small></b></div><div class="lg"><em style="--k:var(--c)">완료 '+dn+'</em><em style="--k:rgba(20,23,27,.22)">중단 '+st+'</em><em style="--k:rgba(20,23,27,.55)">정지 '+ps+'</em></div></div>';
-    h+='<div class="ins glass"><span class="cap ko">주간 목표</span><div class="dn">'+donut([{v:Math.min(wt,GOAL),c:'var(--c)'},{v:Math.max(GOAL-wt,0),c:'transparent'}])+'<b>'+Math.round(clamp(wt/GOAL*100,0,100))+'<small>%</small></b></div><div class="lg"><em style="--k:var(--c)">'+wt+' / '+GOAL+'분</em></div></div></div>';
+    h+='<div class="ig"><div class="ins glass"><span class="cap ko">완주율</span><div class="dn">'+donut([{v:dn,c:'var(--c)'},{v:st,c:'rgba(20,23,27,.22)'}])+'<b>'+pct+'<small>%</small></b></div><div class="lg"><span class="lgi" style="--k:var(--c)"><b>'+dn+'</b>완료</span><span class="lgi" style="--k:rgba(20,23,27,.25)"><b>'+st+'</b>중단</span><span class="lgi" style="--k:rgba(20,23,27,.6)"><b>'+ps+'</b>정지</span></div></div>';
+    h+='<div class="ins glass"><span class="cap ko">주간 목표</span><div class="dn">'+donut([{v:Math.min(wt,GOAL),c:'var(--c)'},{v:Math.max(GOAL-wt,0),c:'transparent'}])+'<b>'+Math.round(clamp(wt/GOAL*100,0,100))+'<small>%</small></b></div><div class="lg"><span class="lgi" style="--k:var(--c)"><b>'+wt+'</b>/ '+GOAL+'분</span></div></div></div>';
     box.innerHTML=h;
   }
   function showPanel(i){
