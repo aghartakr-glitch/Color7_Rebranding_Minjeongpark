@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#ffffff">
 <title>LUMORA App · 체험</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14171B;--mute:#5C6168;--ring:min(264px,31dvh);--line:rgba(20,23,27,.1);--c:#EC8159;--tint:color-mix(in srgb,var(--c) 30%,#fff);--ease:cubic-bezier(.2,.7,.2,1);
+:root{--ink:#14171B;--mute:#50555C;--ring:min(264px,31dvh);--line:rgba(20,23,27,.1);--c:#EC8159;--tint:color-mix(in srgb,var(--c) 30%,#fff);--ease:cubic-bezier(.2,.7,.2,1);
   --f:'Outfit','Noto Sans KR',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .view::-webkit-scrollbar{display:none}
@@ -406,6 +406,48 @@ body{letter-spacing:-.012em}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-height:760px){.tstat{margin-top:6px;height:26px}.chips{margin-top:10px}.time b{font-size:54px}.big b{font-size:60px}.bars{height:116px}h1{font-size:32px}}
 @media(max-height:700px){:root{--ring:25dvh}.view{padding-top:46px!important}.chips{margin-top:10px}.ringbox{margin-top:10px}.time{margin-top:8px}.time b{font-size:46px}.state{margin-top:8px}.state .sg{width:38px;padding:6px}.dock{gap:8px;padding-top:10px}.lvl{padding:6px 10px 6px 16px}.cta{height:52px}.fin{display:none}.big{margin-top:12px}.big b{font-size:50px}.card{padding:14px 16px 12px;margin-top:10px}.bars{height:96px}.cal button{width:27px;height:27px}.prod{margin-top:10px}.track{margin-top:10px;padding:14px 16px}.ds{height:38px}}
+/* ===== v4: type system =====
+   sizes 11/12/14/16/20/28/36 · weights 300/400/500 · line-height 1.1 / 1.35 / 1.45 */
+:root{--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{line-height:1.45}
+h1,h2,h3,h4{text-wrap:balance}
+p,small,.sd,.tip{text-wrap:pretty}
+h1 em{font-size:1.1em;letter-spacing:-.015em;line-height:1}
+.sub{font-size:14px;line-height:1.35}
+.cap{font-size:11px;font-weight:500}
+.cap.ko{font-size:12px;font-weight:500;letter-spacing:.01em}
+.time{display:flex;justify-content:center;align-items:baseline;gap:6px}
+.time small{margin:0;font-size:14px}
+.time b,.big b,.mini b,.ins b,.mr b,.dn b,.sn,.bar span{letter-spacing:-.03em}
+.chip{font-size:12px}
+.state .sn{font-size:12px;font-weight:500}
+.state .sd{font-size:14px}
+.lvl span{font-size:14px}
+.seg button{font-size:12px;font-weight:500}
+.fin{font-size:12px;text-decoration:none;border:1px dashed rgba(20,23,27,.28);border-radius:99px;padding:8px 16px;min-height:36px;color:var(--mute)}
+.tstat{font-size:12px}.tstat b{font-weight:500}.tstat span{font-weight:300;font-variant-numeric:tabular-nums}
+.stat b{font-weight:500}.stat small{font-size:14px}
+.mini small{font-size:12px}
+.lseg button{font-size:14px}
+.fl button{font-size:12px;font-weight:500}
+.dh b{font-size:14px;font-weight:500}.dh span{font-size:12px}
+.ses h4{font-size:16px;font-weight:400;letter-spacing:-.02em}
+.ses p{font-size:12px}
+.ses .tg{font-size:12px;font-weight:500}
+.evl{font:400 12px/1.9 var(--mono);gap:6px}
+.evl .ty{width:64px;font-weight:500}
+.memo{font-size:16px;height:36px}
+.ins b{font-size:28px}.ins b small,.ins .hd b small{font-size:12px;margin-left:4px;letter-spacing:0;font-weight:400}
+.todl,.wdc span{font-size:12px}
+.set span{font-size:16px}.set small{font-size:12px}
+.found h4,.prod h3{font-size:16px;font-weight:400}.found p,.prod p{font-size:12px}
+.bar span,.cal button{font-size:12px}.cal .h{font-size:11px}
+.tip{font-size:12px}
+.toast{font-size:14px;white-space:normal;text-align:center;max-width:calc(100% - 40px);width:max-content;border-radius:22px;line-height:1.35}
+.faces button{font-size:12px;letter-spacing:-.03em}
+.sheet b{font-weight:500}.sheet small{font-size:12px}
+
+@media(max-height:780px){:root{--ring:25dvh}.dock{gap:10px}.state{margin-top:8px}.time{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -426,11 +468,11 @@ body{letter-spacing:-.012em}
         <svg class="r" viewBox="0 0 264 264"><circle class="trk" cx="132" cy="132" r="124"/><circle class="in2" cx="132" cy="132" r="113"/><circle class="prg" id="prg" cx="132" cy="132" r="124" stroke-dasharray="779.1" stroke-dashoffset="779.1"/></svg>
         <div class="dev"><img id="devimg" src="img2/coral.webp" alt=""></div>
       </div>
-      <div class="time rise" style="--i:3"><b id="tm">14:32</b><small id="tl">min left</small></div>
+      <div class="time rise" style="--i:3"><b id="tm">14:32</b><small id="tl">남음</small></div>
       <div class="state rise" style="--i:4"><div class="sg" id="cg"></div><div><div class="sn cap" id="csn">BEAM</div><div class="sd" id="csd">진행 중</div></div></div>
-      <div class="dock"><div class="lvl glass rise" style="--i:5"><span>Edge glow · level <b id="lv">2</b></span><div class="seg" id="seg"><button>1</button><button class="on">2</button><button>3</button></div></div>
-      <button class="cta rise" style="--i:6" id="cta"><span id="ctat">Pause session</span><b id="ctai"></b></button>
-      <button class="fin" id="fin">Finish now · demo</button></div>
+      <div class="dock"><div class="lvl glass rise" style="--i:5"><span>Edge glow · 세기 <b id="lv">2</b></span><div class="seg" id="seg"><button>1</button><button class="on">2</button><button>3</button></div></div>
+      <button class="cta rise" style="--i:6" id="cta"><span id="ctat">일시정지</span><b id="ctai"></b></button>
+      <button class="fin" id="fin">데모 · 지금 완료</button></div>
     </section>
 
     <!-- CONNECT -->
@@ -442,13 +484,13 @@ body{letter-spacing:-.012em}
 
     <!-- LOG -->
     <section class="view" id="v-log" data-i="2">
-      <div class="head rise" style="--i:0"><div><h1>Your <em>log</em></h1><p class="sub">Dec 3 – Dec 9</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
+      <div class="head rise" style="--i:0"><div><h1>Your <em>log</em></h1><p class="sub">12월 3일 – 9일</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
       <div class="stat glass rise" style="--i:1" id="lstat" role="status" aria-live="polite"><i class="sdot" id="sdot"></i><div><b id="lsl">진행 중</b><small id="lss"></small></div></div>
       <div class="mini rise" style="--i:2"><div><span class="mr"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="p" id="rg1" cx="18" cy="18" r="15.5"/></svg><b id="st1">0</b></span><small>오늘 · 분</small></div><div><span class="mr"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="p" id="rg2" cx="18" cy="18" r="15.5"/></svg><b id="st2">0</b></span><small>이번 주 · 분</small></div><div><span class="sdots" id="sdots"></span><b class="sn" id="streak">6</b><small>일 연속</small></div></div>
       <div class="lseg glass rise" style="--i:3" id="lseg"><button class="on">타임라인</button><button>주간</button><button>월간</button><button>인사이트</button></div>
       <div class="lp on rise" style="--i:4" id="lp-tl"><div class="fl" id="fl"><button class="on" data-f="all">전체</button><button data-f="done">완료</button><button data-f="stop">중단</button></div><div id="tlist"></div><button class="csv" id="csv">CSV 내보내기</button></div>
-      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap" id="mlab">Minutes</span><b><span id="mval">99</span><small>min</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap ko">주간 목표</span><b id="gtxt"></b></div><div class="goal"><i id="gfill"></i></div></div></div>
-      <div class="lp" id="lp-mo"><div class="card glass"><div class="row"><span class="cap">Dec 2026</span><b><span id="dcount">8</span><small>/ 9 days</small></b></div><div class="cal" id="cal"></div><div class="tip" id="tip2"></div></div></div>
+      <div class="lp" id="lp-wk"><div class="card glass"><div class="row"><span class="cap ko" id="mlab">오늘</span><b><span id="mval">99</span><small>분</small></b></div><div class="bars" id="bars"></div><div class="tip" id="tip"></div></div><div class="card glass"><div class="row"><span class="cap ko">주간 목표</span><b id="gtxt"></b></div><div class="goal"><i id="gfill"></i></div></div></div>
+      <div class="lp" id="lp-mo"><div class="card glass"><div class="row"><span class="cap ko">2026년 12월</span><b><span id="dcount">8</span><small>/ 9일</small></b></div><div class="cal" id="cal"></div><div class="tip" id="tip2"></div></div></div>
       <div class="lp" id="lp-in"></div>
     </section>
 
@@ -639,22 +681,22 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     document.documentElement.style.setProperty('--gs',(.6+l*.25).toFixed(2));
     buildParts();
     var bg=$('bgw');bg.classList.remove('flash');void bg.offsetWidth;bg.classList.add('flash');
-    if(!quiet&&old!==l){toast('Edge glow · level '+l+' · '+['은은하게','균형 있게','선명하게'][l-1]);logEv('LEVEL',{m:liveMin(),val:old+'->'+l});hap(l*10)}
+    if(!quiet&&old!==l){toast('Edge glow · 세기 '+l+' · '+['은은하게','균형 있게','선명하게'][l-1]);logEv('LEVEL',{m:liveMin(),val:old+'->'+l});hap(l*10)}
   }
 
   /* care */
   var cg=$('cg');grid(cg);grid($('sg2'));
-  var CTA={beam:['Pause session','<svg class="ico" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'],
-           pause:['Resume session','<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'],
-           source:['Connecting…','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0" opacity=".6"/></svg>'],
-           field:['Start new session','<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>']};
+  var CTA={beam:['일시정지','<svg class="ico" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'],
+           pause:['이어서 하기','<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'],
+           source:['연결 중…','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0" opacity=".6"/></svg>'],
+           field:['새 케어 시작','<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>']};
   function setState(s,keep){
     S.state=s;S.running=(s==='beam');
     paint(cg,s,s==='beam'?DEV[S.dev].c:null);paint($('sg2'),S.connected?'source':'pause',DEV[S.dev].c);
     $('csn').textContent=SYM[s].n;$('csd').textContent=s==='pause'&&S.rem===0?'케어 완료':MOOD[S.dev][s];
     $('cta').firstElementChild.textContent=CTA[s][0];$('ctai').innerHTML=CTA[s][1];
     $('ringbox').classList.toggle('running',S.running);$('dv').dataset.run=S.running?1:0;
-    $('tl').textContent=s==='field'?'logged':'min left';
+    $('tl').textContent=s==='field'?'기록됨':'남음';
     if(s==='field'&&!keep)celebrate();
     updateStatus();
   }
@@ -666,7 +708,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   function finish(){
     if(S.state==='field'||!curSid)return;
     logEv('COMPLETE',{m:20,val:'+20 min'});lastSid=curSid;
-    S.rem=0;drawTime();setState('field');toast('Logged · +20 min');
+    S.rem=0;drawTime();setState('field');toast('기록됨 · +20분');
     if(S.view===2)liveLog(true);
     if(!embed)setTimeout(function(){if(S.view===0)$('sheet').classList.add('show')},1700);
   }
@@ -690,7 +732,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   setInterval(function(){if(S.state==='beam'&&S.rem>0){S.rem--;drawTime();if(S.rem===0)finish()}},1000);
 
   /* check-in sheet */
-  var FACES=['힘들어요','별로예요','보통이에요','좋아요','아주 좋아요'];
+  var FACES=['힘듦','별로','보통','좋음','최고'];
   (function(){var f=$('faces');FACES.forEach(function(t,i){
     var b=document.createElement('button');b.type='button';
     b.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.5" stroke-width="1.2"/><circle cx="14.5" cy="17" r=".9" fill="currentColor" stroke="none"/><circle cx="25.5" cy="17" r=".9" fill="currentColor" stroke="none"/><path d="M13.5 26.5Q20 '+(26.5+(i-2)*4.6)+' 26.5 26.5"/></svg><span>'+t+'</span>';
@@ -706,15 +748,15 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   var OPEN={},DAYS=[];
   function evText(e){
     switch(e.type){
-      case'START':return'level '+e.lvl+' · '+e.val;
+      case'START':return'세기 '+e.lvl+' · '+e.val;
       case'PAUSE':return e.val+' 남음';
       case'RESUME':return'';
-      case'LEVEL':return'level '+e.val.replace('->',' → ');
-      case'COMPLETE':return e.val;
+      case'LEVEL':return'세기 '+e.val.replace('->',' → ');
+      case'COMPLETE':return'+'+e.m+'분';
       case'CHECKIN':return'컨디션 '+e.val+'/5';
       case'CONNECT':return e.val;
       case'NOTE':return e.memo;
-      case'STOP':return e.m+' min에서 종료';
+      case'STOP':return e.m+'분에서 종료';
     }return e.val;
   }
   function evLines(s){return s.ev.map(function(e){return '<div class="evl"><span class="tm">'+hms(e.t)+'</span><span class="ty '+e.type+'">'+e.type+'</span><span>'+evText(e)+'</span></div>'}).join('')}
@@ -724,10 +766,10 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     if(!ss.length){box.innerHTML='<div class="empty">조건에 맞는 기록이 없어요</div>';return}
     var h='',cd='';
     ss.forEach(function(s){
-      if(s.day!==cd){cd=s.day;var dd=new Date(s.t0),dm=dayMins(s.day);h+='<div class="dh"><b>Dec '+dd.getDate()+' · '+WDK[dd.getDay()]+'</b><span><i class="dm"><i style="width:'+clamp(dm/20*100,0,100)+'%"></i></i>'+dm+'분</span></div>'}
+      if(s.day!==cd){cd=s.day;var dd=new Date(s.t0),dm=dayMins(s.day);h+='<div class="dh"><b>'+(dd.getMonth()+1)+'월 '+dd.getDate()+'일 · '+WDK[dd.getDay()]+'</b><span><i class="dm"><i style="width:'+clamp(dm/20*100,0,100)+'%"></i></i>'+dm+'분</span></div>'}
       var tg=s.live?['s-live',S.state==='pause'?'일시정지':'진행 중']:s.done?['s-done','완료']:['s-stop','중단'];
       var nt=s.ev.filter(function(e){return e.type==='PAUSE'}).map(function(e){return '<u style="left:'+clamp(e.m/20*100,0,100)+'%"></u>'}).join('');
-      h+='<div class="ses glass'+(OPEN[s.sid]?' open':'')+'" data-sid="'+s.sid+'"><button type="button"><i class="k" style="--k:'+DEV[s.color].c+'"></i><div class="mid"><h4>'+hm(s.t0)+' – '+(s.live?'now':hm(s.t1))+'</h4><p>'+s.dev+' · '+DEV[s.color].n+' '+lvi(s.lvl)+'</p><div class="mb" style="--k:'+DEV[s.color].c+'"><i style="width:'+clamp(s.m/20*100,0,100)+'%"></i>'+nt+'</div></div><span class="side">'+(s.ci?face(s.ci):'')+'<span class="tg '+tg[0]+'">'+tg[1]+' '+s.m+'분</span></span></button><div class="evs">'+evLines(s)+'<input class="memo" data-sid="'+s.sid+'" placeholder="메모 추가 (Enter)" maxlength="60"></div></div>';
+      h+='<div class="ses glass'+(OPEN[s.sid]?' open':'')+'" data-sid="'+s.sid+'"><button type="button"><i class="k" style="--k:'+DEV[s.color].c+'"></i><div class="mid"><h4>'+hm(s.t0)+' – '+(s.live?'지금':hm(s.t1))+'</h4><p>'+s.dev+' · '+DEV[s.color].n+' '+lvi(s.lvl)+'</p><div class="mb" style="--k:'+DEV[s.color].c+'"><i style="width:'+clamp(s.m/20*100,0,100)+'%"></i>'+nt+'</div></div><span class="side">'+(s.ci?face(s.ci):'')+'<span class="tg '+tg[0]+'">'+tg[1]+' '+s.m+'분</span></span></button><div class="evs">'+evLines(s)+'<input class="memo" data-sid="'+s.sid+'" placeholder="메모 추가 (Enter)" maxlength="60"></div></div>';
     });
     box.innerHTML=h;
   }
@@ -755,9 +797,9 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   function selBar(){
     var w=weekArr();all('#bars .bar').forEach(function(b,i){b.classList.toggle('sel',i===S.sel)});
     var d=dayAgo(6-S.sel);
-    $('mlab').textContent=S.sel===6?'Minutes · today':'Minutes · '+WD[d.getDay()];
+    $('mlab').textContent=S.sel===6?'오늘':WDK[d.getDay()]+'요일';
     $('mval').textContent=w[S.sel];
-    $('tip').textContent='Week total · '+w.reduce(function(a,b){return a+b},0)+' min';
+    $('tip').textContent='이번 주 합계 '+w.reduce(function(a,b){return a+b},0)+'분';
   }
   function renderCal(){
     var c=$('cal');c.innerHTML='';var n=0,used=0;
@@ -771,7 +813,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
         else if(m>0){var qv=clamp(35+m/20*65,35,100);b.className='d'+(qv<60?' lt':'');b.style.setProperty('--q',Math.round(qv))}
         else b.className='m'}
       b.addEventListener('click',function(){all('#cal button').forEach(function(x){x.classList.remove('s')});b.classList.add('s');
-        $('tip2').textContent=d<=9?('Dec '+d+' · '+(m>0?m+' min'+(d===9?' so far':''):'No care')):'Dec '+d});
+        $('tip2').textContent=d<=9?('12월 '+d+'일 · '+(m>0?m+'분'+(d===9?' (진행 중)':''):'케어 없음')):'12월 '+d+'일'});
       c.appendChild(b)})(d)}
     $('dcount').textContent=used;
   }
@@ -816,7 +858,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
     var w=weekArr(),bs=all('#bars .bar');
     if(bs[6])bs[6].style.setProperty('--h',clamp(w[6]/20*100,0,100)+'%');
     if(S.sel===6)$('mval').textContent=w[6];
-    $('tip').textContent='Week total · '+w.reduce(function(a,b){return a+b},0)+' min';
+    $('tip').textContent='이번 주 합계 '+w.reduce(function(a,b){return a+b},0)+'분';
     if(S.panel===0&&(force||S.rem%5===0)&&!(document.activeElement&&document.activeElement.classList.contains('memo')))renderTL();
   }
   function growLog(){var v=$('v-log');v.classList.remove('grow');void v.offsetWidth;v.classList.add('grow');growing=true;$('streak').textContent='0';countTo($('streak'),streak(),900);setTimeout(function(){growing=false},1000)}
