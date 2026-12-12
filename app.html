@@ -674,7 +674,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .ci{order:9}
 .ig .ins b.pc2{font-size:30px;margin-top:2px}
 
-.view{overflow-x:hidden}
+.view{overflow-x:clip}
 /* care controls: same glass theme as the other tabs (no black rings) */
 .sws button[aria-checked=true]{outline:none;transform:scale(1.14);box-shadow:0 0 0 2.5px #fff,0 0 0 4px color-mix(in srgb,var(--k) 55%,transparent),0 6px 14px rgba(20,23,27,.2)}
 #seg{gap:2px;padding:3px;margin-left:6px;border-radius:99px;background:rgba(20,23,27,.05)}
@@ -689,6 +689,78 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .bar{grid-template-rows:minmax(0,1fr) auto}
 .bar .tr{height:100%;min-height:0}
 .bars{height:128px}
+
+/* ===== connect / shop / me v2 ===== */
+#v-scan::before,#v-scan::after,#v-shop::before,#v-shop::after,#v-me::before,#v-me::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--c),transparent 68%);filter:blur(14px);z-index:0}
+#v-scan::before{width:240px;height:240px;right:-40px;top:300px;opacity:.4}
+#v-scan::after{width:200px;height:200px;left:-40px;top:520px;opacity:.3}
+#v-shop::before{width:240px;height:240px;right:-40px;top:120px;opacity:.4;background:radial-gradient(circle,#E0B3A8,transparent 68%)}
+#v-shop::after{width:200px;height:200px;left:-40px;top:420px;opacity:.35;background:radial-gradient(circle,#E0B3A8,transparent 68%)}
+#v-me::before{width:240px;height:240px;right:-40px;top:60px;opacity:.45}
+#v-me::after{width:200px;height:200px;left:-40px;top:420px;opacity:.3}
+.view>*{position:relative;z-index:1}
+/* connect */
+.radar{margin:18px auto 26px;--R:calc(min(250px,30dvh)/2 - 5px)}
+.radar .st:first-of-type{display:none}
+.radar .blob{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.55;filter:blur(16px);transition:background .8s}
+.radar .tk i{position:absolute;left:50%;top:50%;width:2.5px;height:9px;margin:-4.5px 0 0 -1.25px;border-radius:2px;background:rgba(20,23,27,.14);transform:rotate(calc(var(--k) * 5deg)) translateY(calc(var(--R) * -1));transition:background .5s;transition-delay:calc(var(--k) * 9ms)}
+.radar .tk i:nth-child(6n+1){height:15px;margin-top:-7.5px}
+.radar .tk i.on{background:var(--c)}
+.radar .rg,.radar .sweep{inset:15%}
+.radar .sweep{mask:radial-gradient(circle,transparent 26px,#000 27px);-webkit-mask:radial-gradient(circle,transparent 26px,#000 27px)}
+.rpill{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);display:flex;align-items:baseline;gap:2px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.rpill b{font-size:18px;font-weight:300}.rpill small{font-size:11px;color:var(--mute)}
+.found{background:linear-gradient(135deg,color-mix(in srgb,var(--k,var(--c)) 30%,rgba(255,255,255,.7)),rgba(255,255,255,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px color-mix(in srgb,var(--k,var(--c)) 14%,transparent)}
+.found .im{background:rgba(255,255,255,.88)}
+.found .st{background:rgba(255,255,255,.7)}
+.found.on .st{background:var(--ink)}
+/* shop */
+.stock{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;flex:none;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 26px rgba(20,23,27,.06)}
+.sn2{display:flex;align-items:baseline;gap:6px}
+.sn2 b{font-size:64px;font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums}
+.sn2 small{font-size:13px;color:var(--mute)}
+.cl{display:grid;grid-template-columns:repeat(3,34px);gap:7px}
+.cl i{width:34px;height:34px;border-radius:50%;animation:petIn .7s var(--ease) both;animation-delay:calc(var(--k) * 70ms)}
+.cl i.f{background:radial-gradient(circle at 32% 28%,#F2D2C8,#D99A8B 70%);box-shadow:0 6px 14px rgba(217,154,139,.45)}
+.cl i.e{border:1.5px solid rgba(20,23,27,.16);background:repeating-linear-gradient(135deg,rgba(20,23,27,.1) 0 1.5px,transparent 1.5px 5px)}
+.prod{background:linear-gradient(135deg,color-mix(in srgb,#E0B3A8 36%,rgba(255,255,255,.72)),rgba(255,255,255,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(224,179,168,.2)}
+.track{background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.3))}
+.trk-l{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px}
+.trk-l::before{left:12.5%;right:12.5%;top:13px;bottom:auto;width:auto;height:2px;background:rgba(20,23,27,.1)}
+.trk-l .fill{left:12.5%;top:13px;height:2px;width:0;background:#D99A8B;transition:width 1s var(--ease)}
+.ds{flex-direction:column;height:auto;gap:6px;text-align:center}
+.ds span{flex:none;font-size:12.5px}
+.ds small{font-size:10.5px}
+.ds.done i,.ds.now i{background:#D99A8B;color:#fff}
+.ds.now i{animation:nowp2 1.6s ease-in-out infinite}
+@keyframes nowp2{0%,100%{box-shadow:0 0 0 0 rgba(217,154,139,.5)}60%{box-shadow:0 0 0 10px rgba(217,154,139,0)}}
+.cta{margin-top:16px}
+@media(max-height:700px){.stock{margin-top:10px;padding:10px 18px}.sn2 b{font-size:52px}.cl{grid-template-columns:repeat(3,30px);gap:6px}.cl i{width:30px;height:30px}.cta{margin-top:12px;height:52px}.track{padding:14px 16px}.trk-l{margin-top:12px}}
+/* me */
+.mecard{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin-top:16px;padding:18px;flex:none;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(20,23,27,.07)}
+.mecard .o1,.mecard .o2{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:var(--c)}
+.mecard .o1{width:150px;height:150px;right:-44px;top:-60px;opacity:.85}
+.mecard .o2{width:90px;height:90px;right:60px;bottom:-60px;opacity:.4}
+.mecard>*:not(i){position:relative;z-index:1}
+.mecard .pic{width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));color:#fff;display:grid;place-items:center;font-size:24px;font-weight:300;flex:none;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.6)}
+.mecard h2{margin:0;font-weight:400;font-size:19px}
+.mecard p{margin:3px 0 0;font-size:12.5px;color:var(--mute)}
+.mecard .ms{margin-left:auto;text-align:right}
+.mecard .ms b{font-size:40px;font-weight:300;line-height:1;color:#fff;letter-spacing:-.03em}
+.mecard .ms small{display:block;font-size:11px;color:#fff;opacity:.9;margin-top:2px}
+.sgrp{margin-top:12px;padding:12px 16px 4px;flex:none;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(20,23,27,.05)}
+.sgrp .gl{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.sgrp .set{background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;margin:0;padding:12px 2px;border-top:1px solid rgba(20,23,27,.07)}
+.sgrp .gl+.set{border-top:0}
+.sgrp .set:last-child{padding-bottom:14px}
+.sgrp .fin{border:1px solid rgba(20,23,27,.12);background:rgba(255,255,255,.75);border-radius:99px;padding:9px 15px;font-size:12.5px;color:var(--ink);flex:none;white-space:nowrap}
+.sw{width:60px;height:32px}
+.sw::after{width:26px;height:26px}
+.sw::before{content:"끔";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--mute);transition:opacity .3s}
+.sw.on{background:var(--c)}
+.sw.on::after{transform:translateX(28px)}
+.sw.on::before{content:"켬";right:auto;left:11px;color:#fff}
+.sw::after{box-shadow:0 2px 6px rgba(20,23,27,.18)}
 </style>
 </head>
 <body>
@@ -739,8 +811,8 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 
     <!-- CONNECT -->
     <section class="view" id="v-scan" data-i="1">
-      <div class="head rise" style="--i:0"><div><h1>Find <em>device</em></h1><p class="sub">Find your device</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
-      <div class="radar rise" style="--i:1"><i class="st" style="width:100%;height:100%"></i><i class="st" style="width:68%;height:68%"></i><i class="st" style="width:36%;height:36%"></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><i class="sweep"></i><div class="core"><div class="sg" id="sg2"></div></div></div>
+      <div class="head rise" style="--i:0"><div><h1>Find <em>device</em></h1><p class="sub" id="fsub">주변 기기 2개를 찾았어요</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
+      <div class="radar rise" style="--i:1"><i class="blob"></i><div class="tk" id="rtk"></div><i class="st" style="width:100%;height:100%"></i><i class="st" style="width:68%;height:68%"></i><i class="st" style="width:36%;height:36%"></i><i class="rg"></i><i class="rg" style="animation-delay:1.3s"></i><i class="rg" style="animation-delay:2.6s"></i><i class="sweep"></i><div class="core"><div class="sg" id="sg2"></div></div><div class="rpill glass" id="rpill"><b>92</b><small>% 신호</small></div></div>
       <div class="rise" style="--i:2" id="found"></div>
     </section>
 
@@ -763,22 +835,26 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
     <!-- SHOP -->
     <section class="view" id="v-shop" data-i="3">
       <div class="head rise" style="--i:0"><div><h1>Quick <em>reorder</em></h1><p class="sub">VPOD · Rose gold</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
-      <div class="big rise" style="--i:1"><b id="pods">2</b><small>pods left</small></div>
-      <div class="prod glass rise" style="--i:2"><div class="im"><img src="img2/rose.webp" alt=""></div><div><h3>VPOD pod set</h3><p>Rose gold · 6 pcs</p><div class="step"><button id="qm" aria-label="minus"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="qty">1</b><button class="k" id="qp" aria-label="plus"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></div></div></div>
-      <div class="track glass rise" style="--i:3"><span class="cap">Delivery</span><div class="trk-l" id="trk"><div class="fill" id="tfill"></div></div></div>
-      <button class="cta rise" style="--i:4;margin-top:16px" id="reorder"><span>Reorder</span><b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
-      <a class="store" href="https://color7.co.kr/shop/goods.php" target="_blank" rel="noopener">Open store ↗</a>
+      <div class="stock glass rise" style="--i:1"><div class="sn2"><b id="pods">2</b><small>개 남음</small></div><div class="cl" id="cl"></div></div>
+      <div class="prod glass rise" style="--i:2"><div class="im"><img src="img2/rose.webp" alt=""></div><div><h3>VPOD 포드 세트</h3><p>로즈골드 · 6개입</p><div class="step"><button id="qm" aria-label="minus"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="qty">1</b><button class="k" id="qp" aria-label="plus"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></div></div></div>
+      <div class="track glass rise" style="--i:3"><span class="cap ko">배송 현황</span><div class="trk-l" id="trk"><div class="fill" id="tfill"></div></div></div>
+      <button class="cta rise" style="--i:4;margin-top:16px" id="reorder"><span>다시 주문</span><b><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
+      <a class="store" href="https://color7.co.kr/shop/goods.php" target="_blank" rel="noopener">스토어 열기 ↗</a>
     </section>
 
     <!-- ME -->
     <section class="view" id="v-me" data-i="4">
       <div class="head rise" style="--i:0"><div><h1>My <em>account</em></h1><p class="sub">계정과 알림</p></div></div>
-      <div class="me rise" style="--i:1"><div class="pic">M</div><div><h2>Minjeong</h2><p><span id="mstreak">6</span>일 연속</p></div></div>
-      <div class="set glass rise" style="--i:2"><div><span>케어 알림</span><small>매일 21:00</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
-      <div class="set glass rise" style="--i:3"><div><span>소모품 알림</span><small>3개 남았을 때</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
-      <div class="set glass rise" style="--i:4"><div><span>자동 종료</span><small>20분이 되면 끝내요</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
-      <div class="set glass rise" style="--i:4"><div><span>움직임 줄이기</span><small>입자·배경 움직임 끄기</small></div><button class="sw" id="calm" aria-label="움직임 줄이기" aria-pressed="false"></button></div>
-      <div class="set glass rise" style="--i:5"><div><span>데모 기록</span><small>쌓인 기록을 지우고 예시로 되돌리기 · 새로고침해도 초기화돼요</small></div><button class="fin" id="reseed" type="button">되돌리기</button></div>
+      <div class="mecard glass rise" style="--i:1"><i class="o1"></i><i class="o2"></i><div class="pic">M</div><div class="mi"><h2>Minjeong</h2><p>LUMORA 사용자</p></div><div class="ms"><b id="mstreak">6</b><small>일 연속</small></div></div>
+      <div class="sgrp glass rise" style="--i:2"><span class="gl">알림</span>
+        <div class="set"><div><span>케어 알림</span><small>매일 21:00</small></div><button class="sw on" data-sw aria-label="케어 알림"></button></div>
+        <div class="set"><div><span>소모품 알림</span><small>3개 남았을 때</small></div><button class="sw on" data-sw aria-label="소모품 알림"></button></div>
+        <div class="set"><div><span>자동 종료</span><small>20분이 되면 끝내요</small></div><button class="sw on" data-sw aria-label="자동 종료"></button></div>
+      </div>
+      <div class="sgrp glass rise" style="--i:3"><span class="gl">화면·데이터</span>
+        <div class="set"><div><span>움직임 줄이기</span><small>입자·배경 움직임 끄기</small></div><button class="sw" id="calm" aria-label="움직임 줄이기" aria-pressed="false"></button></div>
+        <div class="set"><div><span>데모 기록</span><small>쌓인 기록을 지우고 예시로 되돌려요 · 새로고침해도 초기화돼요</small></div><button class="fin" id="reseed" type="button">되돌리기</button></div>
+      </div>
       <div class="links rise" style="--i:6"><a href="index.html">← LUMORA site</a><a href="https://color7.co.kr" target="_blank" rel="noopener">Color Seven ↗</a></div>
     </section>
 
@@ -1317,25 +1393,28 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   function growLog(){var v=$('v-log');v.classList.remove('grow');void v.offsetWidth;v.classList.add('grow');growing=true;$('streak').textContent='0';countTo($('streak'),streak(),900);setTimeout(function(){growing=false},1000)}
 
   /* shop */
-  var STEPS=[['Order placed','Dec 9'],['Packed','Dec 10'],['In transit','Dec 11'],['Delivered','Dec 12']];
+  var STEPS=[['주문 완료','12월 9일'],['포장','12월 10일'],['배송 중','12월 11일'],['배송 완료','12월 12일']];
   var cur=1;
+  (function(){var c=$('cl'),i;for(i=0;i<6;i++){var d=document.createElement('i');d.className=i<2?'f':'e';d.style.setProperty('--k',i);c.appendChild(d)}})();
   (function(){var t=$('trk');STEPS.forEach(function(s,i){var d=document.createElement('div');d.className='ds';d.innerHTML='<i>'+(i+1)+'</i><span>'+s[0]+'</span><small>'+s[1]+'</small>';t.appendChild(d)})})();
-  function setStep(n){cur=n;all('#trk .ds').forEach(function(d,i){d.className='ds'+(i<n?' done':'')+(i===n?' now':'')});$('tfill').style.height=(n*42)+'px'}
+  function setStep(n){cur=n;all('#trk .ds').forEach(function(d,i){d.className='ds'+(i<n?' done':'')+(i===n?' now':'')});$('tfill').style.width=(n*25)+'%'}
   setStep(1);
   var stepT=null;function runTrack(from){clearInterval(stepT);setStep(from);stepT=setInterval(function(){if(cur<3)setStep(cur+1);else{clearInterval(stepT);if((embed==='shop'||embed==='stage')&&S.view===3){setTimeout(function(){if(S.view===3)runTrack(0)},1800)}}},1700)}
   $('qm').addEventListener('click',function(){S.qty=Math.max(1,S.qty-1);$('qty').textContent=S.qty});
   $('qp').addEventListener('click',function(){S.qty=Math.min(9,S.qty+1);$('qty').textContent=S.qty});
-  $('reorder').addEventListener('click',function(){toast('Order placed · '+S.qty+' set (demo)');runTrack(0)});
+  $('reorder').addEventListener('click',function(){toast('주문 완료 · 세트 '+S.qty+'개 (시연)');runTrack(0)});
 
   /* connect */
+  (function(){var t=$('rtk'),i;for(i=0;i<72;i++){var e=document.createElement('i');e.style.setProperty('--k',i);t.appendChild(e)}})();
+  function setSig(n){var lit=Math.round(n/100*72);all('#rtk i').forEach(function(e,i){e.classList.toggle('on',i<lit)});$('rpill').firstChild.textContent=n}
   function renderFound(){
     var f=$('found');f.innerHTML='';
-    [['coral','WSF · '+DEV.coral.n,'Strong signal · 92%'],['rose','VPOD · Rose gold','Nearby · 76%']].forEach(function(a){
-      var d=DEV[a[0]],b=document.createElement('button');b.className='found glass'+(S.connected===a[0]?' on':'');
-      b.innerHTML='<div class="im"><img src="'+d.img+'" alt=""></div><div><h4>'+a[1]+'</h4><p>'+a[2]+'</p></div><span class="st">'+(S.connected===a[0]?'Connected':'Connect')+'</span>';
+    [['coral','WSF · '+DEV.coral.n,'신호 강함 · 92%',92],['rose','VPOD · Rose gold','가까이 있음 · 76%',76]].forEach(function(a){
+      var d=DEV[a[0]],b=document.createElement('button');b.className='found glass'+(S.connected===a[0]?' on':'');b.style.setProperty('--k',d.c);if(S.connected===a[0])setSig(a[3]);
+      b.innerHTML='<div class="im"><img src="'+d.img+'" alt=""></div><div><h4>'+a[1]+'</h4><p>'+a[2]+'</p></div><span class="st">'+(S.connected===a[0]?'연결됨':'연결')+'</span>';
       b.addEventListener('click',function(){
-        if(S.connected===a[0])return;b.classList.add('busy');b.querySelector('.st').textContent='Connecting…';
-        setTimeout(function(){S.connected=a[0];logEv('CONNECT',{m:liveMin(),val:d.p+' '+d.n});setProd(d.p);setDev(a[0]);toast(d.p+' connected');renderFound()},1300)});
+        if(S.connected===a[0])return;b.classList.add('busy');b.querySelector('.st').textContent='연결 중…';
+        setTimeout(function(){S.connected=a[0];logEv('CONNECT',{m:liveMin(),val:d.p+' '+d.n});setProd(d.p);setDev(a[0]);toast(d.p+' 연결됨');renderFound()},1300)});
       f.appendChild(b)});
   }
 
