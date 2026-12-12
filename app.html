@@ -49,8 +49,9 @@ html.embed .device,html.embed .device *{pointer-events:none!important}
 @keyframes drB{to{transform:translate(-80px,-90px) scale(1.2)}}
 
 /* views */
-.view{position:absolute;inset:0;padding:58px 24px 118px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;transform:translateX(18px) scale(.99);pointer-events:none;transition:opacity .45s var(--ease),transform .55s var(--ease);display:flex;flex-direction:column}
-.view.active{opacity:1;transform:none;pointer-events:auto}
+.view{position:absolute;inset:0;padding:58px 24px 118px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;transform:translateX(34px) scale(.985);filter:blur(5px);pointer-events:none;transition:opacity .4s var(--ease),transform .6s var(--ease),filter .45s var(--ease);display:flex;flex-direction:column}
+.view.before{transform:translateX(-34px) scale(.985)}
+.view.active{opacity:1;transform:none;filter:none;pointer-events:auto}
 .view.active .rise{animation:rise .75s var(--ease) both;animation-delay:calc(var(--i,0) * .07s)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .head{display:flex;justify-content:space-between;align-items:flex-start}
@@ -87,6 +88,12 @@ svg{display:block}
 .chip{display:flex;align-items:center;gap:5px;height:30px;padding:0 10px 0 7px;border-radius:99px;font-size:11.5px;white-space:nowrap;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);transition:background .3s,color .3s}
 .chip i{width:12px;height:12px;border-radius:50%;background:var(--k)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ringbox .burst{position:absolute;inset:6%;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none;z-index:2}
+.ringbox.done .burst{animation:burst 1.5s var(--ease) both}
+.ringbox.done .burst.b2{animation-delay:.22s;border-width:1px}
+.ringbox.done .glow{animation:doneGlow 1.6s var(--ease)}
+@keyframes burst{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes doneGlow{0%{transform:scale(1)}35%{transform:scale(1.35);filter:brightness(1.15)}100%{transform:scale(1)}}
 .ringbox{position:relative;width:var(--ring);height:var(--ring);margin:16px auto 0;flex:none}
 .ringbox svg.r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .r .trk{fill:none;stroke:rgba(255,255,255,.85);stroke-width:7}
@@ -230,7 +237,7 @@ svg{display:block}
       <div class="head rise" style="--i:0"><div><h1>Today's <em>care</em></h1><p class="sub" id="csub">WSF · Coral · 20 min</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
       <div class="chips rise" style="--i:1" id="chips"></div>
       <div class="ringbox rise running" id="ringbox" style="--i:2">
-        <div class="glow"></div><i class="pul"></i><i class="pul"></i><i class="pul"></i>
+        <div class="glow"></div><i class="pul"></i><i class="pul"></i><i class="pul"></i><i class="burst"></i><i class="burst b2"></i>
         <svg class="r" viewBox="0 0 264 264"><circle class="trk" cx="132" cy="132" r="124"/><circle class="prg" id="prg" cx="132" cy="132" r="124" stroke-dasharray="779.1" stroke-dashoffset="779.1"/></svg>
         <div class="dev"><img id="devimg" src="img2/coral.webp" alt=""></div>
       </div>
@@ -294,6 +301,10 @@ svg{display:block}
   if(embed)document.documentElement.classList.add('embed');
   var $=function(id){return document.getElementById(id)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  /* haptics: standalone app only (Android Chrome; iOS ignores vibrate) */
+  var hap=function(p){try{if(!embed&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button,a'))hap(8)});
+  function celebrate(){var r=$('ringbox');r.classList.remove('done');void r.offsetWidth;r.classList.add('done');hap([18,50,18,50,36])}
   var DEV={steel:{n:'Steel',c:'#6FB1D8',img:'img2/blue.webp',p:'WSF'},mustard:{n:'Mustard',c:'#EFB44F',img:'img2/yellow.webp',p:'WSF'},coral:{n:'Coral',c:'#EC8159',img:'img2/coral.webp',p:'WSF'},rose:{n:'Rose gold',c:'#E0B3A8',img:'img2/rose.webp',p:'VPOD'}};
   var SYM={source:{c:'#6FB1D8',n:'SOURCE',d:'연결 중',cells:[[1,2],[2,0],[2,1],[2,2],[2,3],[3,2]]},
            beam:{c:null,n:'BEAM',d:'진행 중',cells:[[2,0],[2,1],[2,2],[2,3],[2,4]]},
@@ -336,6 +347,7 @@ svg{display:block}
     $('cta').firstElementChild.textContent=CTA[s][0];$('ctai').innerHTML=CTA[s][1];
     $('ringbox').classList.toggle('running',S.running);
     $('tl').textContent=s==='field'?'logged':'min left';
+    if(s==='field')celebrate();
   }
   function drawTime(){
     $('tm').textContent=fmt(S.rem);
@@ -393,7 +405,7 @@ svg{display:block}
   (function(){var t=$('trk');STEPS.forEach(function(s,i){var d=document.createElement('div');d.className='ds';d.innerHTML='<i>'+(i+1)+'</i><span>'+s[0]+'</span><small>'+s[1]+'</small>';t.appendChild(d)})})();
   function setStep(n){cur=n;all('#trk .ds').forEach(function(d,i){d.className='ds'+(i<n?' done':'')+(i===n?' now':'')});$('tfill').style.height=(n*42)+'px'}
   setStep(1);
-  var stepT=null;function runTrack(from){clearInterval(stepT);setStep(from);stepT=setInterval(function(){if(cur<3)setStep(cur+1);else{clearInterval(stepT);if(embed==='shop'){setTimeout(function(){runTrack(0)},1800)}}},1700)}
+  var stepT=null;function runTrack(from){clearInterval(stepT);setStep(from);stepT=setInterval(function(){if(cur<3)setStep(cur+1);else{clearInterval(stepT);if((embed==='shop'||embed==='stage')&&S.view===3){setTimeout(function(){if(S.view===3)runTrack(0)},1800)}}},1700)}
   $('qm').addEventListener('click',function(){S.qty=Math.max(1,S.qty-1);$('qty').textContent=S.qty});
   $('qp').addEventListener('click',function(){S.qty=Math.min(9,S.qty+1);$('qty').textContent=S.qty});
   $('reorder').addEventListener('click',function(){toast('Order placed · '+S.qty+' set (demo)');runTrack(0)});
@@ -417,7 +429,7 @@ svg{display:block}
   /* navigation */
   var ids=['v-care','v-scan','v-log','v-shop','v-me'];
   function go(i){
-    S.view=i;ids.forEach(function(id,j){$(id).classList.toggle('active',j===i)});
+    S.view=i;ids.forEach(function(id,j){var v=$(id);v.classList.toggle('active',j===i);v.classList.toggle('before',j<i)});
     $('ind').style.transform='translateX('+(i*100)+'%)';
     all('#tabs button').forEach(function(b,j){b.classList.toggle('on',j===i)});
     if(i===2){growLog();renderLog(true)}
@@ -431,18 +443,21 @@ svg{display:block}
   go(startView);
 
   /* embed: autoplay so the phone keeps moving on the marketing page */
-  if(embed==='care'){
+  var on=function(n){return embed!=='stage'||S.view===n};
+  if(embed==='care'||embed==='stage'){
     var seq=['beam','beam','pause','source','beam','field'],k=0;
-    setInterval(function(){k=(k+1)%seq.length;var s=seq[k];if(s==='field'){S.rem=Math.max(S.rem,60)}setState(s);if(s==='source')setTimeout(function(){setState('beam')},1700)},2600);
-    var devs=['coral','steel','mustard'],di=0;setInterval(function(){di=(di+1)%devs.length;setDev(devs[di])},7800);
-    setInterval(function(){S.lvl=S.lvl%3+1;all('#seg button').forEach(function(x,j){x.classList.toggle('on',j===S.lvl-1)});$('lv').textContent=S.lvl},3300);
+    setInterval(function(){if(!on(0))return;k=(k+1)%seq.length;var s=seq[k];if(s==='field'){S.rem=Math.max(S.rem,60)}setState(s);if(s==='source')setTimeout(function(){setState('beam')},1700)},2600);
+    var devs=['coral','steel','mustard'],di=0;setInterval(function(){if(!on(0))return;di=(di+1)%devs.length;setDev(devs[di])},7800);
+    setInterval(function(){if(!on(0))return;S.lvl=S.lvl%3+1;all('#seg button').forEach(function(x,j){x.classList.toggle('on',j===S.lvl-1)});$('lv').textContent=S.lvl},3300);
   }
-  if(embed==='log'){
-    var si=0;setInterval(function(){si=(si+1)%7;S.sel=si;selBar();
+  if(embed==='log'||embed==='stage'){
+    var si=0;setInterval(function(){if(!on(2))return;si=(si+1)%7;S.sel=si;selBar();
       if(si===0){growLog()}},1500);
-    growLog();
+    if(embed==='log')growLog();
   }
-  if(embed==='shop'){runTrack(0);var qi=0;setInterval(function(){S.qty=qi%3+1;$('qty').textContent=S.qty;qi++},2400)}
+  if(embed==='shop'||embed==='stage'){if(embed==='shop')runTrack(0);var qi=0;setInterval(function(){if(!on(3))return;S.qty=qi%3+1;$('qty').textContent=S.qty;qi++},2400)}
+  /* scroll-linked preview on the website: the page tells the embedded app which tab to show */
+  window.addEventListener('message',function(e){var d=e.data;if(embed==='stage'&&e.origin===location.origin&&d&&d.lumora==='go'){var i=clamp(+d.i||0,0,4);if(i!==S.view){if(i===0){S.rem=Math.max(S.rem,300);setState('beam')}go(i)}}});
 })();
 </script>
 </body>
