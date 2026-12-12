@@ -84,27 +84,7 @@ svg{display:block}
 @keyframes sgBr{0%,100%{opacity:.5;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
 
 /* CARE */
-.chips{display:flex;gap:6px;margin-top:14px}
-.chip{display:flex;align-items:center;gap:5px;height:30px;padding:0 10px 0 7px;border-radius:99px;font-size:11.5px;white-space:nowrap;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);transition:background .3s,color .3s}
-.chip i{width:12px;height:12px;border-radius:50%;background:var(--k)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ringbox .burst{position:absolute;inset:6%;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none;z-index:2}
-.ringbox.done .burst{animation:burst 1.5s var(--ease) both}
-.ringbox.done .burst.b2{animation-delay:.22s;border-width:1px}
-.ringbox.done .glow{animation:doneGlow 1.6s var(--ease)}
-@keyframes burst{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.9)}}
 @keyframes doneGlow{0%{transform:scale(1)}35%{transform:scale(1.35);filter:brightness(1.15)}100%{transform:scale(1)}}
-.ringbox{position:relative;width:var(--ring);height:var(--ring);margin:16px auto 0;flex:none}
-.ringbox svg.r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.r .trk{fill:none;stroke:rgba(255,255,255,.85);stroke-width:7}
-.r .prg{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
-.dev{position:absolute;left:50%;top:50%;width:calc(var(--ring) * .57);height:calc(var(--ring) * .57);margin:calc(var(--ring) * -.285) 0 0 calc(var(--ring) * -.285);animation:flt 5s ease-in-out infinite}
-.dev img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px color-mix(in srgb,var(--c) 45%,transparent));transition:opacity .4s}
-@keyframes flt{50%{transform:translateY(-9px) rotate(1.2deg)}}
-.pul{position:absolute;left:50%;top:50%;width:calc(var(--ring) * .57);height:calc(var(--ring) * .57);margin:calc(var(--ring) * -.285) 0 0 calc(var(--ring) * -.285);border-radius:50%;border:1.5px solid var(--c);opacity:0}
-.running .pul{animation:pul 3s ease-out infinite}
-.running .pul:nth-of-type(2){animation-delay:1s}.running .pul:nth-of-type(3){animation-delay:2s}
-@keyframes pul{0%{transform:scale(.7);opacity:.75}100%{transform:scale(1.75);opacity:0}}
 .glow{position:absolute;left:50%;top:50%;width:calc(var(--ring) * .72);height:calc(var(--ring) * .72);margin:calc(var(--ring) * -.36) 0 0 calc(var(--ring) * -.36);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 68%);animation:gl 3.2s ease-in-out infinite}
 @keyframes gl{50%{transform:scale(1.14);opacity:.65}}
 .time{text-align:center;margin-top:12px;line-height:1}
@@ -121,6 +101,48 @@ svg{display:block}
 .seg button{width:38px;height:30px;border-radius:99px;font-size:12px;background:rgba(20,23,27,.06);transition:background .3s,color .3s}
 .seg button.on{background:var(--ink);color:#fff}
 .fin{align-self:center;font-size:12px;letter-spacing:.04em;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:2px 8px}
+
+
+/* ===== care v3: body map ===== */
+.ctop{display:flex;justify-content:space-between;align-items:center;flex:none;position:relative;z-index:5}
+.dwrap{position:relative}
+.dsel{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid rgba(20,23,27,.08);font-size:15px;font-weight:500;color:var(--ink)}
+.dsel i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,23,27,.12);transition:background .4s}
+.dsel small{font-size:12px;font-weight:300;color:var(--mute)}
+.dsel svg{margin-left:2px;transition:transform .3s var(--ease)}
+.dsel[aria-expanded=true] svg{transform:rotate(180deg)}
+.dpop{position:absolute;left:0;top:48px;min-width:196px;padding:6px;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 14px 34px rgba(20,23,27,.14);z-index:30}
+.dpop[hidden]{display:none}
+.dpop button{display:flex;align-items:baseline;gap:8px;width:100%;height:42px;padding:0 14px;border-radius:16px;font-size:15px;text-align:left;align-items:center}
+.dpop button small{font-size:12px;color:var(--mute);font-weight:300}
+.dpop button[aria-selected=true]{background:rgba(20,23,27,.07)}
+.ctop .fin{width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;align-self:auto;background:rgba(255,255,255,.72);border:1px solid rgba(20,23,27,.08);color:var(--ink);text-decoration:none}
+.swrow{display:flex;align-items:center;gap:10px;margin-top:12px;flex:none}
+.swrow span{font-size:12px;color:var(--mute)}
+.swrow em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mute);border:1px solid rgba(20,23,27,.18);border-radius:99px;padding:1px 8px}
+.sws{display:flex;gap:10px}
+.sws button{width:24px;height:24px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 1px rgba(20,23,27,.14);transition:transform .3s var(--ease)}
+.sws button[aria-checked=true]{outline:2px solid var(--ink);outline-offset:3px}
+.sws button:active{transform:scale(.9)}
+.bcard{position:relative;flex:1 1 auto;min-height:186px;max-height:470px;margin-top:12px;border-radius:30px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(20,23,27,.06);padding:16px 18px 12px;display:flex;flex-direction:column;overflow:hidden}
+.bt,.bb{display:flex;justify-content:space-between;flex:none}
+.bt{align-items:flex-start}
+.bb{align-items:flex-end}
+.bl{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.lab{font-size:12px;font-weight:400;color:var(--mute)}
+.bmap{flex:1 1 0;min-height:0;display:flex;justify-content:center;align-items:center;padding:2px 0}
+.bmap svg{height:100%;width:auto;max-width:100%}
+.bcard .num{font-weight:300;font-size:clamp(46px,9.6dvh,64px);letter-spacing:-.035em;line-height:.9;font-variant-numeric:tabular-nums lining-nums;margin-right:-2px}
+.bcard .bglow{transform-box:fill-box;transform-origin:center;transition:opacity .6s}
+.bcard.running .bglow{animation:bgl 3.4s ease-in-out infinite}
+@keyframes bgl{50%{transform:scale(1.1);opacity:.7}}
+.bcard.done .bglow{animation:doneGlow 1.6s var(--ease)}
+.calm .bcard.running .bglow{animation:none}
+.lvl{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:0 2px}
+.lvl span{font-size:12px;color:var(--mute);font-weight:400}
+.lvl span b{font-weight:500;color:var(--ink);margin-left:4px}
+.seg{gap:6px}
+.seg button{width:46px;height:36px;font-size:15px;font-weight:400}
 
 /* LOG */
 .big{display:flex;align-items:baseline;gap:10px;margin-top:20px}
@@ -160,7 +182,8 @@ svg{display:block}
 .device[data-lv="2"]{--lm:1;--lb:.85}
 .device[data-lv="3"]{--lm:1.35;--lb:1}
 .bg b.amb{position:absolute;inset:-25%;opacity:0;transition:opacity .9s;pointer-events:none}
-.device[data-dev=steel] .bg .a1,.device[data-dev=mustard] .bg .a2,.device[data-dev=coral] .bg .a3,.device[data-dev=rose] .bg .a4{opacity:var(--lb)}
+.device[data-dev] .bg b.amb{--amp:.5}
+.device[data-dev=steel] .bg .a1,.device[data-dev=mustard] .bg .a2,.device[data-dev=coral] .bg .a3,.device[data-dev=rose] .bg .a4{opacity:calc(var(--lb) * var(--amp,1))}
 .bg .a1{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 58%,transparent) 0,color-mix(in srgb,var(--c) 14%,transparent) 30%,transparent 52%);animation:ambSlide calc(9s / var(--lm)) ease-in-out infinite alternate}
 .bg .a2{background:conic-gradient(from 0deg at 50% 36%,transparent 0 6%,color-mix(in srgb,var(--c) 55%,transparent) 13%,transparent 24%,transparent 56%,color-mix(in srgb,var(--c) 42%,transparent) 65%,transparent 78%);animation:ambSpin calc(34s / var(--lm)) linear infinite}
 .bg .a3{background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--c) 62%,transparent) 0,color-mix(in srgb,var(--c) 26%,transparent) 26%,transparent 55%);animation:ambBeat calc(3.8s / var(--lm)) ease-in-out infinite}
@@ -173,28 +196,6 @@ svg{display:block}
 @keyframes bgFlash{30%{filter:brightness(1.2) saturate(1.2)}}
 .bg b.wash{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--c);opacity:0;pointer-events:none;animation:washA 1s var(--ease) both}
 @keyframes washA{from{transform:scale(0);opacity:.55}to{transform:scale(34);opacity:0}}
-.r .prg{transition:stroke-dashoffset 1s linear,stroke-width .6s,stroke .6s}
-.r .trk{transition:stroke-width .6s,stroke .6s}
-.r .in2{display:none;fill:none;stroke:var(--c);stroke-width:.8;opacity:.85}
-.device[data-dev=steel] .r .trk{stroke-width:3;stroke-dasharray:1.4 7.3;stroke:rgba(20,23,27,.28)}
-.device[data-dev=steel] .r .prg{stroke-width:3.5}
-.device[data-dev=mustard] .r .prg{stroke:var(--c);stroke-width:10;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--c) 70%,transparent))}
-.device[data-dev=coral] .r .trk{stroke:color-mix(in srgb,var(--c) 20%,#fff)}
-.device[data-dev=coral] .r .prg{stroke:var(--c);stroke-width:12;filter:drop-shadow(0 0 10px var(--c))}
-.device[data-dev=rose] .r .prg{stroke:var(--c);stroke-width:5}
-.device[data-dev=rose] .r .in2{display:block}
-.device[data-dev=steel]{--an:pDrift}.device[data-dev=mustard]{--an:pTwinkle}.device[data-dev=coral]{--an:pEmber}.device[data-dev=rose]{--an:pDust}
-.parts{position:absolute;inset:-16%;pointer-events:none;opacity:0;transition:opacity .6s}
-.running .parts{opacity:1}
-.parts i{position:absolute;left:var(--l);bottom:var(--b);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);opacity:0;animation:var(--an) var(--du) linear infinite;animation-delay:var(--dl);box-shadow:0 0 8px var(--c)}
-.device[data-dev=mustard] .parts i{border-radius:1px}
-.device[data-dev=rose] .parts i{background:#fff;box-shadow:0 0 6px var(--c)}
-@keyframes pDrift{0%{opacity:0;transform:translate(0,0)}20%{opacity:.75}100%{opacity:0;transform:translate(var(--dx),-80px)}}
-@keyframes pTwinkle{0%,100%{opacity:0;transform:rotate(45deg) scale(0)}50%{opacity:1;transform:rotate(45deg) scale(1.1)}}
-@keyframes pEmber{0%{opacity:0;transform:translate(0,24px) scale(1)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),-130px) scale(.2)}}
-@keyframes pDust{0%{opacity:0;transform:translate(0,-34px)}25%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),100px)}}
-.ringbox.done .parts{animation:partsBurst 1.6s var(--ease)}
-@keyframes partsBurst{35%{transform:scale(1.35)}}
 .edge{position:absolute;inset:0;z-index:19;pointer-events:none;border-radius:inherit;transition:box-shadow .7s var(--ease),opacity .7s}
 .device[data-lv="1"] .edge{box-shadow:inset 0 0 26px color-mix(in srgb,var(--c) 24%,transparent)}
 .device[data-lv="2"] .edge{box-shadow:inset 0 0 46px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 0 1.5px color-mix(in srgb,var(--c) 40%,transparent)}
@@ -202,7 +203,6 @@ svg{display:block}
 @keyframes edgeP{50%{opacity:.6}}
 .device:not([data-view="0"]) .edge{opacity:0;animation:none}
 .device[data-run="0"] .edge{opacity:.3}
-.dev img{transition:opacity .4s,filter .6s}
 .device[data-lv="1"] .dev img{filter:drop-shadow(0 14px 18px color-mix(in srgb,var(--c) 30%,transparent)) brightness(.97)}
 .device[data-lv="3"] .dev img{filter:drop-shadow(0 20px 30px color-mix(in srgb,var(--c) 70%,transparent)) brightness(1.06)}
 .cd{position:absolute;inset:0;z-index:18;display:grid;place-items:center;pointer-events:none}
@@ -419,7 +419,6 @@ h1 em{font-size:1.1em;letter-spacing:-.015em;line-height:1}
 .time{display:flex;justify-content:center;align-items:baseline;gap:6px}
 .time small{margin:0;font-size:14px}
 .time b,.big b,.mini b,.ins b,.mr b,.dn b,.sn,.bar span{letter-spacing:-.03em}
-.chip{font-size:12px}
 .state .sn{font-size:12px;font-weight:500}
 .state .sd{font-size:14px}
 .lvl span{font-size:14px}
@@ -470,7 +469,6 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 /* ring: one grammar for every colour */
 .device[data-dev] .r .prg{stroke:var(--c);stroke-width:6;filter:none}
 .device[data-dev] .r .trk{stroke:color-mix(in srgb,var(--c) 20%,#fff);stroke-width:6;stroke-dasharray:none}
-.r .in2{display:none!important}
 /* status colours = ink / light colour only */
 .tg.s-done{background:var(--ink);color:#fff}
 .tg.s-stop{background:transparent;border:1px dashed rgba(20,23,27,.3);color:var(--mute)}
@@ -486,7 +484,6 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 :root{--ring:min(330px,calc(100vw - 56px),39dvh)}
 .ringbox{margin-top:10px}
 .dev{top:36%;width:calc(var(--ring) * .36);height:calc(var(--ring) * .36);margin:calc(var(--ring) * -.18) 0 0 calc(var(--ring) * -.18)}
-.pul{top:36%;width:calc(var(--ring) * .36);height:calc(var(--ring) * .36);margin:calc(var(--ring) * -.18) 0 0 calc(var(--ring) * -.18)}
 .glow{top:42%}
 .rt{position:absolute;left:0;right:0;top:57%;text-align:center;display:flex;justify-content:center;align-items:baseline;gap:5px;line-height:1}
 .rt b{font-weight:300;font-size:calc(var(--ring) * .2);letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums}
@@ -518,17 +515,23 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 
     <!-- CARE -->
     <section class="view active" id="v-care" data-i="0">
-      <div class="head rise" style="--i:0"><div><h1>Today's <em>care</em></h1><p class="sub" id="csub">WSF · Coral · Warm</p></div><div class="hr"><button class="fin" id="fin" type="button" aria-label="완료 시연 (데모)" title="완료 시연"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>
-      <div class="chips rise" style="--i:1" id="chips"></div>
-      <div class="ringbox rise running" id="ringbox" style="--i:2">
-        <div class="glow"></div><div class="parts" id="parts"></div><i class="pul"></i><i class="pul"></i><i class="pul"></i><i class="burst"></i><i class="burst b2"></i>
-        <svg class="r" viewBox="0 0 264 264"><circle class="trk" cx="132" cy="132" r="124"/><circle class="in2" cx="132" cy="132" r="113"/><circle class="prg" id="prg" cx="132" cy="132" r="124" stroke-dasharray="779.1" stroke-dashoffset="779.1"/></svg>
-        <div class="dev"><img id="devimg" src="img2/coral.webp" alt=""></div>
-      
-        <div class="rt"><b id="tm">14:32</b><small id="tl">남음</small></div>
+      <div class="ctop rise" style="--i:0">
+        <div class="dwrap">
+          <button class="dsel" id="dsel" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="기기 선택"><i id="dsdot"></i><b id="dsn">WSF</b><small id="dsp">하복부</small><svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
+          <div class="dpop" id="dpop" role="listbox" hidden>
+            <button type="button" role="option" data-p="WSF"><b>WSF</b><small>하복부</small></button>
+            <button type="button" role="option" data-p="VPOD"><b>VPOD</b><small>발바닥 · 좌 우</small></button>
+          </div>
+        </div>
+        <button class="fin" id="fin" type="button" aria-label="완료 시연 (데모)" title="완료 시연"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
       </div>
-      <div class="stline rise" style="--i:3" id="tstat"><div class="sg" id="cg"></div><b id="tsl">진행 중</b><span id="tss"></span></div>
-      <div class="dock"><div class="lvl glass rise" style="--i:5"><span>Edge glow · 세기 <b id="lv">2</b></span><div class="seg" id="seg"><button type="button" aria-label="세기 1">1</button><button type="button" class="on" aria-label="세기 2">2</button><button type="button" aria-label="세기 3">3</button></div></div>
+      <div class="swrow rise" style="--i:1"><span>기기 색</span><div class="sws" id="sws" role="radiogroup" aria-label="기기 색"></div><em>시연용</em></div>
+      <div class="bcard rise running" id="ringbox" style="--i:2">
+        <div class="bt"><span class="lab" id="bwhere">하복부</span><span class="lab" id="tsl">진행 중</span></div>
+        <div class="bmap" id="bmap" role="img" aria-label="케어 진행 상태"></div>
+        <div class="bb"><div class="bl"><span class="lab" id="tl">남은 시간</span><span class="lab" id="tss"></span></div><div class="num" id="tm">11:42</div></div>
+      </div>
+      <div class="dock"><div class="lvl rise" style="--i:5"><span>강도 <b id="lv">2</b></span><div class="seg" id="seg"><button type="button" aria-label="강도 1">1</button><button type="button" class="on" aria-label="강도 2">2</button><button type="button" aria-label="강도 3">3</button></div></div>
       <button class="cta rise" style="--i:6" id="cta" type="button"><span id="ctat">일시정지</span><b id="ctai"></b></button></div>
     </section>
 
@@ -598,16 +601,11 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button,a'))hap(8)});
   function celebrate(){var r=$('ringbox');r.classList.remove('done');void r.offsetWidth;r.classList.add('done');hap([18,50,18,50,36])}
   var DEV={steel:{n:'Steel',c:'#6FB1D8',img:'img2/blue.webp',p:'WSF'},mustard:{n:'Mustard',c:'#EFB44F',img:'img2/yellow.webp',p:'WSF'},coral:{n:'Coral',c:'#EC8159',img:'img2/coral.webp',p:'WSF'},rose:{n:'Rose gold',c:'#E0B3A8',img:'img2/rose.webp',p:'VPOD'}};
-  /* mood per light colour: name + one line for every care state */
-  var MOOD={steel:{n:'Calm',beam:'천천히 숨 쉬어요',pause:'잠시 쉬어가요',source:'차분히 연결 중',field:'맑게 마무리했어요'},
-            mustard:{n:'Bright',beam:'오늘도 빛 한 번',pause:'잠깐 쉬었다 가요',source:'밝게 연결 중',field:'환하게 마쳤어요'},
-            coral:{n:'Warm',beam:'따뜻하게 시작해요',pause:'온기를 잠시 멈춰요',source:'따뜻하게 연결 중',field:'따뜻하게 마쳤어요'},
-            rose:{n:'Soft',beam:'부드럽게, 천천히',pause:'부드럽게 쉬어가요',source:'살며시 연결 중',field:'부드럽게 마쳤어요'}};
   var SYM={source:{c:'#6FB1D8',n:'SOURCE',cells:[[1,2],[2,0],[2,1],[2,2],[2,3],[3,2]]},
            beam:{c:null,n:'BEAM',cells:[[2,0],[2,1],[2,2],[2,3],[2,4]]},
            field:{c:'#EFB44F',n:'FIELD',cells:[[0,2],[1,1],[1,3],[2,0],[2,4],[3,1],[3,3],[4,2]]},
            pause:{c:'#B9AAA2',n:'PAUSE',cells:[[1,0],[1,1],[1,2],[1,3],[1,4],[3,0],[3,1],[3,2],[3,3],[3,4]]}};
-  var S={dev:'coral',state:'beam',total:1200,rem:872,lvl:2,running:true,qty:1,view:0,sel:6,connected:'coral',panel:0,flt:'all'};
+  var S={dev:'coral',prod:'WSF',state:'beam',total:1200,rem:872,lvl:2,running:true,qty:1,view:0,sel:6,connected:'coral',panel:0,flt:'all'};
   var BEAMC='#EC8159';
   var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDK=['일','월','화','수','목','금','토'];
   var TODAY=new Date(2026,11,9);               /* demo "today" is fixed so the calendar stays valid */
@@ -633,9 +631,9 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
   function load(){if(embed)return null;try{var a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)&&a.length?a:null}catch(e){return null}}
   function push(type,sid,t,o){o=o||{};E.push({id:'e_'+(++seq),t:t,type:type,sid:sid,dev:o.dev||'',color:o.color||'',lvl:o.lvl||0,m:o.m||0,val:o.val==null?'':String(o.val),memo:o.memo||''})}
   function liveMin(){return Math.floor((S.total-S.rem)/60)}
-  function optsOf(sid){var f=E.filter(function(e){return e.sid===sid})[0];return f?{dev:f.dev,color:f.color,lvl:f.lvl}:{dev:DEV[S.dev].p,color:S.dev,lvl:S.lvl}}
+  function optsOf(sid){var f=E.filter(function(e){return e.sid===sid})[0];return f?{dev:f.dev,color:f.color,lvl:f.lvl}:{dev:S.prod,color:S.dev,lvl:S.lvl}}
   function logEv(type,o){if(!curSid)return;o=o||{};var b=optsOf(curSid);o.dev=b.dev;o.color=b.color;o.lvl=b.lvl;push(type,curSid,tnow(),o);if(embed&&E.length>400)E.splice(0,40);save()}
-  function startSession(back){curSid='s_'+Date.now();push('START',curSid,tnow()-(back||0)*1000,{dev:DEV[S.dev].p,color:S.dev,lvl:S.lvl,m:0,val:'20:00'});save()}
+  function startSession(back){curSid='s_'+Date.now();push('START',curSid,tnow()-(back||0)*1000,{dev:S.prod,color:S.dev,lvl:S.lvl,m:0,val:'20:00'});save()}
   function seed(){
     /* [day, hour, min, minutes, pauses, colour, level, check-in, finished] */
     [[1,19,10,20,0,'coral',2,4,1],[2,18,40,20,1,'coral',2,3,1],[4,18,5,20,0,'steel',1,4,1],[5,18,30,18,1,'mustard',2,0,0],[6,21,2,20,0,'rose',3,5,1],[7,19,20,20,0,'coral',2,4,1],[8,18,45,16,2,'mustard',2,0,0]].forEach(function(r){
@@ -695,8 +693,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
   var growing=false;
   function updateStatus(){
     var st=status(),w=weekArr(),wt=w.reduce(function(a,b){return a+b},0),sk=streak();
-    var ts=$('tstat');ts.style.setProperty('--sk',st.sk);
-    $('tsl').textContent=st.l;$('tss').textContent='오늘 '+dayMins(dkey(TODAY))+'분';
+    $('tsl').textContent=st.l;$('tss').textContent='오늘 '+dayMins(dkey(TODAY))+'분 · 목표 20분';
     var ls=$('lstat');ls.style.setProperty('--sk',st.sk);$('sdot').classList.toggle('live',!!st.live);
     $('lsl').textContent=st.l;$('lss').textContent=st.s;
     $('st1').textContent=dayMins(dkey(TODAY));$('st2').textContent=wt;if(!growing)$('streak').textContent=sk;
@@ -709,57 +706,97 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   }
 
   /* ================= care: theme + level ================= */
-  function buildParts(){
-    var box=$('parts');box.innerHTML='';var n=[10,22,38][S.lvl-1],k=S.dev,sp=[.8,1,1.3][S.lvl-1],r=Math.random;
-    for(var i=0;i<n;i++){
-      var e=document.createElement('i'),s=k==='steel'?3+r()*3:k==='mustard'?3+r()*4:k==='coral'?4+r()*5:2+r()*3;
-      e.style.cssText='--l:'+(4+r()*92).toFixed(1)+'%;--b:'+(k==='rose'?55+r()*45:r()*55).toFixed(1)+'%;--s:'+s.toFixed(1)+'px;--dx:'+((r()-.5)*50).toFixed(0)+'px;--du:'+(((k==='coral'?3.5+r()*3:6+r()*6))/sp).toFixed(1)+'s;--dl:-'+(r()*10).toFixed(1)+'s';
-      box.appendChild(e);
-    }
-  }
   function wash(el){
     if(!el||!el.getBoundingClientRect)return;
     var dv=$('dv').getBoundingClientRect(),r=el.getBoundingClientRect(),w=document.createElement('b');
     w.className='wash';w.style.left=(r.left+r.width/2-dv.left)+'px';w.style.top=(r.top+r.height/2-dv.top)+'px';$('bgw').appendChild(w);setTimeout(function(){w.remove()},1100);
   }
+  /* body map: dots drawn in the shape of the body part; lit dots spread from the patch as the session runs */
+  var BODY={
+    WSF:{where:'하복부',label:'하복부',vb:'0 0 200 215',cx:100,cy:122,R:118,sil:'M62 8C58 40 52 70 34 112C26 134 30 160 40 190L90 205L100 196L110 205L160 190C170 160 174 134 166 112C148 70 142 40 138 8Z',D:7},
+    VPOD:{where:'용천혈 · 좌 우',label:'발바닥 · 좌 우',vb:'0 0 184 220',cx:40,cy:94,R:124,D:5.2,
+      sole:'M42 28C60 28 70 44 68 64C66 86 58 104 56 126C54 152 58 170 54 188C50 206 28 208 24 190C19 170 24 146 22 124C20 100 12 84 14 62C16 42 28 28 42 28Z',
+      toes:[[58,15,8.5],[44,10,6.4],[32,13,5.6],[24,21,5],[18,31,4.3]]}
+  };
+  var bodyRefs=[];
+  function darker(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')'}
+  function buildBody(){
+    var B=BODY[S.prod],P=S.prod==='WSF',D=B.D,h='',ink='#14171B',lit='var(--bl)';
+    h+='<defs><pattern id="bpb" width="'+D+'" height="'+D+'" patternUnits="userSpaceOnUse"><circle cx="'+D/2+'" cy="'+D/2+'" r="'+(D*.22)+'" fill="rgba(20,23,27,.2)"/></pattern>'
+      +'<pattern id="bpl" width="'+D+'" height="'+D+'" patternUnits="userSpaceOnUse"><circle cx="'+D/2+'" cy="'+D/2+'" r="'+(D*.3)+'" style="fill:var(--bl)"/></pattern>'
+      +'<radialGradient id="brg"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
+      +'<filter id="bbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>'
+      +'<clipPath id="bcp">'+(P?'<path d="'+B.sil+'"/>':'<path d="'+B.sole+'"/>'+B.toes.map(function(t){return '<circle cx="'+t[0]+'" cy="'+t[1]+'" r="'+t[2]+'"/>'}).join(''))+'</clipPath>'
+      +'<mask id="bmk"><circle class="bm" cx="'+B.cx+'" cy="'+B.cy+'" r="0" fill="url(#brg)"/></mask></defs>';
+    var w=P?200:184,hh=P?215:220;
+    function part(tf){
+      return '<g transform="'+tf+'"><circle class="bg2 bglow" cx="'+B.cx+'" cy="'+B.cy+'" r="0" style="fill:var(--c)" filter="url(#bbl)" clip-path="url(#bcp)"/>'
+       +'<g clip-path="url(#bcp)"><rect width="'+w+'" height="'+hh+'" fill="url(#bpb)"/><rect width="'+w+'" height="'+hh+'" fill="url(#bpl)" mask="url(#bmk)"/></g>'
+       +(P?'<rect x="'+(B.cx-9)+'" y="'+(B.cy-9)+'" width="18" height="18" rx="5" fill="'+ink+'"/><circle cx="'+B.cx+'" cy="'+B.cy+'" r="3.2" style="fill:var(--c)"/><circle cx="'+B.cx+'" cy="'+B.cy+'" r="15" fill="none" stroke="'+ink+'" stroke-opacity=".35"/>'
+          :'<circle cx="'+B.cx+'" cy="'+B.cy+'" r="6" fill="'+ink+'"/><circle cx="'+B.cx+'" cy="'+B.cy+'" r="2.2" style="fill:var(--c)"/><circle cx="'+B.cx+'" cy="'+B.cy+'" r="11" fill="none" stroke="'+ink+'" stroke-opacity=".35"/>')+'</g>';
+    }
+    var g=P?part('translate(0,0)'):part('translate(0,0)')+part('translate(184,0) scale(-1,1)');
+    $('bmap').innerHTML='<svg viewBox="'+B.vb+'" aria-hidden="true">'+h+g+'</svg>';
+    bodyRefs=all('#bmap .bm').concat(all('#bmap .bg2'));
+    $('bwhere').textContent=B.where;
+    all('#dpop button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===S.prod)});
+    drawBody();
+  }
+  function drawBody(){
+    var B=BODY[S.prod],p=clamp(1-S.rem/S.total,0,1),m=[.86,1,1.14][S.lvl-1],R=(p*B.R*m).toFixed(1);
+    bodyRefs.forEach(function(c){c.setAttribute('r',c.classList.contains('bm')?R:(R*.9).toFixed(1))});
+  }
+  function setProd(p,user){
+    if(p===S.prod)return;
+    S.prod=p;
+    $('dsn').textContent=p;$('dsp').textContent=BODY[p].label;
+    all('#dpop button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===p)});
+    buildBody();
+    if(user&&!embed&&curSid&&(S.state==='beam'||S.state==='pause')){logEv('STOP',{m:liveMin(),val:'ended'});startSession(0);S.rem=S.total;drawTime();setState('beam')}
+    if(!embed)toast(p+' · '+BODY[p].label);
+  }
   function setDev(k,from){
     S.dev=k;var d=DEV[k];
-    document.documentElement.style.setProperty('--c',d.c);$('dv').dataset.dev=k;
+    document.documentElement.style.setProperty('--c',d.c);document.documentElement.style.setProperty('--bl',darker(d.c,.86));$('dv').dataset.dev=k;
     if(from)wash(from);
-    $('devimg').src=d.img;
-    all('#chips .chip').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
-    buildParts();setState(S.state,true);renderFound();
+    all('#sws button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.k===k)});
+    setState(S.state,true);renderFound();
     $('v-shop').querySelector('.sub').textContent='VPOD · Rose gold';
   }
-  var chips=$('chips');Object.keys(DEV).forEach(function(k){var b=document.createElement('button');b.className='chip';b.dataset.k=k;b.style.setProperty('--k',DEV[k].c);b.innerHTML='<i></i>'+DEV[k].n;b.addEventListener('click',function(){if(S.dev!==k){setDev(k,b);hap(12)}});chips.appendChild(b)});
+  var sws=$('sws');Object.keys(DEV).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('role','radio');b.setAttribute('aria-label',DEV[k].n);b.style.setProperty('--k',DEV[k].c);b.addEventListener('click',function(){if(S.dev!==k){setDev(k,b);hap(12)}});sws.appendChild(b)});
+  (function(){var sel=$('dsel'),pop=$('dpop');
+    function tg(open){pop.hidden=!open;sel.setAttribute('aria-expanded',open)}
+    sel.addEventListener('click',function(e){e.stopPropagation();tg(pop.hidden)});
+    all('#dpop button').forEach(function(b){b.addEventListener('click',function(){tg(false);setProd(b.dataset.p,true)})});
+    document.addEventListener('click',function(){if(!pop.hidden)tg(false)});
+  })();
   function setLvl(l,quiet){
     var old=S.lvl;S.lvl=l;$('dv').dataset.lv=l;$('lv').textContent=l;
     all('#seg button').forEach(function(x,j){x.classList.toggle('on',j===l-1)});
     document.documentElement.style.setProperty('--gs',(.6+l*.25).toFixed(2));
-    buildParts();
+    drawBody();
     var bg=$('bgw');bg.classList.remove('flash');void bg.offsetWidth;bg.classList.add('flash');
-    if(!quiet&&old!==l){toast('Edge glow · 세기 '+l+' · '+['은은하게','균형 있게','선명하게'][l-1]);logEv('LEVEL',{m:liveMin(),val:old+'->'+l});hap(l*10)}
+    if(!quiet&&old!==l){toast('강도 '+l+' · '+['은은하게','균형 있게','선명하게'][l-1]);logEv('LEVEL',{m:liveMin(),val:old+'->'+l});hap(l*10)}
   }
 
   /* care */
-  var cg=$('cg');grid(cg);grid($('sg2'));
+  grid($('sg2'));
   var CTA={beam:['일시정지','<svg class="ico" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>'],
            pause:['이어서 하기','<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'],
            source:['연결 중…','<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0" opacity=".6"/></svg>'],
            field:['새 케어 시작','<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>']};
   function setState(s,keep){
     S.state=s;S.running=(s==='beam');
-    paint(cg,s,s==='pause'?'#9AA0A6':DEV[S.dev].c);paint($('sg2'),S.connected?'source':'pause',DEV[S.dev].c);
-    $('csub').textContent=DEV[S.dev].p+' · '+(s==='pause'&&S.rem===0?'케어 완료':MOOD[S.dev][s]);
+    paint($('sg2'),S.connected?'source':'pause',DEV[S.dev].c);
     $('ctat').textContent=CTA[s][0];$('ctai').innerHTML=CTA[s][1];
     $('ringbox').classList.toggle('running',S.running);$('dv').dataset.run=S.running?1:0;
-    $('tl').textContent=s==='field'?'기록됨':'남음';
+    $('tl').textContent=s==='field'?'기록됨':'남은 시간';
     if(s==='field'&&!keep)celebrate();
     updateStatus();
   }
   function drawTime(){
     $('tm').textContent=fmt(S.rem);
-    var C=779.1,p=1-S.rem/S.total;$('prg').style.strokeDashoffset=(C*(1-p)).toFixed(1);
+    drawBody();
     updateStatus();if(S.view===2)liveLog();
   }
   function finish(){
@@ -939,7 +976,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
       b.innerHTML='<div class="im"><img src="'+d.img+'" alt=""></div><div><h4>'+a[1]+'</h4><p>'+a[2]+'</p></div><span class="st">'+(S.connected===a[0]?'Connected':'Connect')+'</span>';
       b.addEventListener('click',function(){
         if(S.connected===a[0])return;b.classList.add('busy');b.querySelector('.st').textContent='Connecting…';
-        setTimeout(function(){S.connected=a[0];logEv('CONNECT',{m:liveMin(),val:d.p+' '+d.n});setDev(a[0]);toast(d.p+' connected');renderFound()},1300)});
+        setTimeout(function(){S.connected=a[0];logEv('CONNECT',{m:liveMin(),val:d.p+' '+d.n});setProd(d.p);setDev(a[0]);toast(d.p+' connected');renderFound()},1300)});
       f.appendChild(b)});
   }
 
@@ -966,7 +1003,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   /* init */
   initLog();
   startSession(S.total-S.rem);
-  setDev('coral');setLvl(2,true);drawTime();setState('beam');renderFound();
+  buildBody();setDev('coral');setLvl(2,true);drawTime();setState('beam');renderFound();
   var startView={care:0,connect:1,log:2,shop:3,me:4}[q.get('screen')||embed||'care']||0;
   go(startView);
 
@@ -975,7 +1012,7 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
   if(embed==='care'||embed==='stage'){
     var seq2=['beam','beam','pause','source','beam','field'],k=0;
     setInterval(function(){if(!on(0))return;k=(k+1)%seq2.length;var s=seq2[k];if(s==='field'){S.rem=Math.max(S.rem,60)}setState(s);if(s==='source')setTimeout(function(){setState('beam')},1700)},2600);
-    var devs=['coral','steel','mustard','rose'],di=0;setInterval(function(){if(!on(0))return;di=(di+1)%devs.length;setDev(devs[di],$('chips').children[Object.keys(DEV).indexOf(devs[di])])},5200);
+    var devs=['coral','steel','mustard','rose'],di=0;setInterval(function(){if(!on(0))return;di=(di+1)%devs.length;if(di%2===0)setProd(S.prod==='WSF'?'VPOD':'WSF');setDev(devs[di],$('sws').children[Object.keys(DEV).indexOf(devs[di])])},5200);
     setInterval(function(){if(!on(0))return;setLvl(S.lvl%3+1,true)},3300);
   }
   if(embed==='log'||embed==='stage'){
