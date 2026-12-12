@@ -271,6 +271,10 @@ svg{display:block}
 .ins svg.sp circle{fill:var(--c)}
 .cal button.d{background:color-mix(in srgb,var(--ink) calc(var(--q,100) * 1%),transparent);color:#fff}
 .cal button.d.lt{color:var(--ink)}
+html.calm .bg b.amb,html.calm .parts,html.calm .edge,html.calm .bg i{animation:none!important}
+html.calm .parts{display:none}
+html.calm .dev,html.calm .glow,html.calm .pul,html.calm .cta::after{animation:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* SHOP */
 .prod{display:flex;gap:14px;align-items:center;padding:14px;margin-top:16px}
@@ -377,7 +381,7 @@ svg{display:block}
     <!-- LOG -->
     <section class="view" id="v-log" data-i="2">
       <div class="head rise" style="--i:0"><div><h1>Your <em>log</em></h1><p class="sub">Dec 3 – Dec 9</p></div><button class="av" data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button></div>
-      <div class="stat glass rise" style="--i:1" id="lstat"><i class="sdot" id="sdot"></i><div><b id="lsl">진행 중</b><small id="lss"></small></div></div>
+      <div class="stat glass rise" style="--i:1" id="lstat" role="status" aria-live="polite"><i class="sdot" id="sdot"></i><div><b id="lsl">진행 중</b><small id="lss"></small></div></div>
       <div class="mini rise" style="--i:2"><div><b id="st1">0</b><small>오늘 · 분</small></div><div><b id="st2">0</b><small>이번 주 · 분</small></div><div><b id="streak">6</b><small>일 연속</small></div></div>
       <div class="lseg glass rise" style="--i:3" id="lseg"><button class="on">타임라인</button><button>주간</button><button>월간</button><button>인사이트</button></div>
       <div class="lp on rise" style="--i:4" id="lp-tl"><div class="fl" id="fl"><button class="on" data-f="all">전체</button><button data-f="done">완료</button><button data-f="stop">중단</button></div><div id="tlist"></div><button class="csv" id="csv">CSV 내보내기</button></div>
@@ -403,6 +407,7 @@ svg{display:block}
       <div class="set glass rise" style="--i:2"><div><span>Care reminder</span><small>Every day · 21:00</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
       <div class="set glass rise" style="--i:3"><div><span>Low-supply alert</span><small>When 3 pods are left</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
       <div class="set glass rise" style="--i:4"><div><span>Auto stop</span><small>Ends the session at 20 min</small></div><button class="sw on" data-sw aria-label="toggle"></button></div>
+      <div class="set glass rise" style="--i:4"><div><span>Reduce motion</span><small>입자·배경 움직임 끄기</small></div><button class="sw" id="calm" aria-label="Reduce motion" aria-pressed="false"></button></div>
       <div class="set glass rise" style="--i:5"><div><span>데모 기록</span><small>2주치 예시 기록으로 되돌리기</small></div><button class="fin" id="reseed" style="padding:6px 12px">Reset</button></div>
       <div class="links rise" style="--i:6"><a href="index.html">← LUMORA site</a><a href="https://color7.co.kr" target="_blank" rel="noopener">Color Seven ↗</a></div>
     </section>
@@ -415,7 +420,7 @@ svg{display:block}
       <button data-go="4" aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button>
     </nav>
     <div class="cd" id="cd"></div>
-    <div class="sheet glass" id="sheet"><b>오늘 컨디션은 어때요?</b><small>케어 직후 느낌을 한 번 남겨요</small><div class="faces" id="faces"></div><button class="skip" id="skip" type="button">건너뛰기</button></div>
+    <div class="sheet glass" id="sheet" role="dialog" aria-label="컨디션 체크인"><b>오늘 컨디션은 어때요?</b><small>케어 직후 느낌을 한 번 남겨요</small><div class="faces" id="faces"></div><button class="skip" id="skip" type="button">건너뛰기</button></div>
     <div class="toast" id="toast"></div>
   </div>
   <div class="hint">탭과 버튼을 눌러보세요</div>
@@ -770,6 +775,9 @@ svg{display:block}
 
   /* me */
   all('[data-sw]').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on')})});
+  (function(){var b=$('calm'),k='lumora-calm',on=false;try{on=!embed&&localStorage.getItem(k)==='1'}catch(e){}
+    function ap(){document.documentElement.classList.toggle('calm',on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+    ap();b.addEventListener('click',function(){on=!on;try{localStorage.setItem(k,on?'1':'0')}catch(e){}ap()})})();
   $('reseed').addEventListener('click',function(){if(embed)return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
 
   /* navigation */
