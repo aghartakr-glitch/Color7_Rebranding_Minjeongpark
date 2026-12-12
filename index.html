@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUMORA · 칼라세븐</title>
 <meta name="description" content="칼라세븐의 가시광선 제품군 LUMORA. 피부에 붙이고 20분, Daily light care.">
+<script>(function(){var h=document.documentElement,off=false;try{var q=new URLSearchParams(location.search).get('motion');if(q==='off')localStorage.setItem('lumora-motion','off');if(q==='on')localStorage.removeItem('lumora-motion');off=localStorage.getItem('lumora-motion')==='off'}catch(e){off=/[?&]motion=off/.test(location.search)}if(!off)h.classList.add('motion-on')})()</script>
 <meta name="theme-color" content="#F3F4F5">
 <meta property="og:title" content="LUMORA · 칼라세븐"><meta property="og:description" content="Daily light care. 피부에 붙이고 20분.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314171B'/%3E%3Crect x='6' y='6' width='9' height='9' rx='3' fill='%236FB1D8'/%3E%3Crect x='17' y='6' width='9' height='9' rx='3' fill='%23EFB44F'/%3E%3Crect x='6' y='17' width='9' height='9' rx='3' fill='%23EC8159'/%3E%3Crect x='17' y='17' width='9' height='9' rx='3' fill='%23E0B3A8'/%3E%3C/svg%3E">
@@ -436,14 +437,15 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
 #cur{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:60;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s;opacity:0}
 #cur.on{opacity:1}
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
-@media(pointer:coarse){#cur{display:none}}
+@media(any-pointer:coarse) and (not (any-pointer:fine)){#cur{display:none}}
 
 @media (prefers-reduced-motion:reduce){
-  #intro{display:none}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero .ln>span{transform:none}.hero .sub,.hero .cta{opacity:1}
-  .rv{opacity:1;transform:none}.cb img{clip-path:none}.wd>span{transform:none}
+  html:not(.motion-on) #intro{display:none}
+  html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after{animation:none!important;transition:none!important}
+  html:not(.motion-on) .hero .ln>span{transform:none}html:not(.motion-on) .hero .sub,html:not(.motion-on) .hero .cta{opacity:1}
+  html:not(.motion-on) .rv{opacity:1;transform:none}html:not(.motion-on) .cb img{clip-path:none}html:not(.motion-on) .wd>span{transform:none}
 }
+.mtog{margin-top:18px;background:none;border:1px solid rgba(20,23,27,.22);border-radius:999px;padding:6px 14px;font:400 12px/1 var(--f);letter-spacing:.04em;color:inherit}
 </style>
 </head>
 <body>
@@ -723,6 +725,7 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
       <img src="img/lumora-wordmark.png" alt="LUMORA" width="109" height="20">
       <div class="meta">주식회사 칼라세븐<br>Tel. 1577-5691 · E-mail. sales@color7.co.kr</div>
     </div>
+    <button class="mtog" id="mtog" type="button" hidden></button>
     <nav class="fnav" aria-label="푸터 메뉴"><a href="#company">회사소개</a><a href="#products">제품소개</a><a href="#tech">테크놀로지</a><a href="#news">공지사항/뉴스</a><a href="#help">고객센터</a><a href="#top" class="up">맨 위로 ↑</a></nav>
     <p>우편번호 (06719) 서울시 서초구 반포대로 4길 62 (서초동, 거암빌딩 신관 4층)<br>사업자등록번호 220-87-95946 / 통신판매업신고 제2012-서울서초-1831호 / 업무진행자 채석모<br>COPYRIGHT(C) 2014 CONTENT COLOR7 all right reserved</p>
   </div>
@@ -731,10 +734,19 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine=window.matchMedia('(pointer:fine)').matches;
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('motion-on');
+  var fine=window.matchMedia('(pointer:fine)').matches||window.matchMedia('(any-pointer:fine)').matches;
   if(RM||!('IntersectionObserver' in window)){document.documentElement.classList.add('noanim');var it=$('intro');if(it)it.style.display='none'}
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+
+
+  /* motion toggle: motion is on by default, even when the OS asks for reduced motion; this switch turns it off */
+  (function(){var b=$('mtog');if(!b)return;
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var on=document.documentElement.classList.contains('motion-on');
+    b.hidden=false;b.textContent=on?'Motion · on (tap to turn off)':'Motion · off (tap to turn on)';
+    b.addEventListener('click',function(){try{if(on)localStorage.setItem('lumora-motion','off');else localStorage.removeItem('lumora-motion')}catch(e){}location.reload()});
+  })();
 
   /* marquee */
   var words=[['Light Is Our Life','#6FB1D8'],['And Active Vitamin','#EFB44F'],['Daily light care','#EC8159'],['20 min','#E0B3A8']];
