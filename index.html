@@ -401,6 +401,13 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
 @keyframes spin{to{rotate:360deg}}
 @keyframes pulse{0%{scale:.72;opacity:.8}100%{scale:1.3;opacity:0}}
 @keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@media(max-width:760px){
+  @keyframes kb{from{scale:1;translate:0 0}to{scale:1.09;translate:-2.2% -1.6%}}
+  @keyframes kb2{from{scale:1.09;translate:2.2% 1.2%}to{scale:1;translate:0 0}}
+  @keyframes bob{50%{translate:0 -20px;rotate:2deg}}
+  @keyframes bobT{50%{translate:0 -22px}}
+  @keyframes bob2{50%{translate:0 -13px}}
+}
 .hero .pic img{animation:kb 20s ease-in-out infinite alternate}
 .bleed .im{animation:kb 24s ease-in-out infinite alternate}
 .bleed:nth-child(even) .im{animation-name:kb2}
@@ -420,7 +427,7 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
 .vbg i{display:none}
 .hs .track figure{transform:translateY(calc(var(--k,0) * 3.2svh + var(--fd,0) * var(--fd,0) * 3svh)) rotate(calc(var(--fd,0) * 2.2deg)) skewX(calc(var(--vel,0) * -6deg)) scale(calc(1 - var(--fd,0) * var(--fd,0) * .05));transition:box-shadow .5s;box-shadow:0 30px 60px rgba(30,34,40,.12)}
 .hs .track figure:nth-child(odd){--k:1}.hs .track figure:nth-child(even){--k:-1}
-@media(max-width:760px){.hs .track figure{transform:none!important}}
+@media(max-width:760px){.hs .track figure{transform:rotate(calc(var(--fd,0) * 2.4deg)) scale(calc(1 - var(--fd,0) * var(--fd,0) * .06))!important}}
 .bleed::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.7),rgba(255,236,200,.28) 40%,transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .5s}
 .bleed:hover::after{opacity:1}
 .words .row{transform:translate3d(calc(var(--sx,0) * var(--dir,-1) * 1px),0,0) skewX(calc(var(--vel,0) * -8deg))}
@@ -432,7 +439,7 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
 .collage figure:hover img{transform:scale(1.045)}
 .collage .a{grid-column:1/8;--sp:-110}
 .collage .b{grid-column:8/13;margin-top:clamp(70px,14vw,230px);--sp:120}
-@media(max-width:760px){.collage .a,.collage .b{grid-column:1/-1;--sp:0;margin-top:0}.collage .b{margin-top:16px}.collage figure{border-radius:24px}}
+@media(max-width:760px){.collage .a,.collage .b{grid-column:1/-1;margin-top:0}.collage .a{--sp:-46}.collage .b{--sp:46}.collage .b{margin-top:16px}.collage figure{border-radius:24px}}
 /* cursor lens */
 #cur{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:60;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s;opacity:0}
 #cur.on{opacity:1}
@@ -841,6 +848,26 @@ footer .meta{font-size:14px;color:#B9BDC3;text-align:right;line-height:1.8}
   window.addEventListener('resize',function(){measure();req()});
   window.addEventListener('load',function(){measure();req()});
   measure();frame();
+
+  /* touch devices: no mouse, so drive the pointer-style effects by swipe and by a slow autonomous drift */
+  if(!RM){
+    var mobq=window.matchMedia('(max-width:760px)');
+    function fdUpdate(){if(!mobq.matches)return;var vw=window.innerWidth;figs.forEach(function(f){var fr=f.getBoundingClientRect();f.style.setProperty('--fd',clamp(((fr.left+fr.width/2)-vw/2)/(vw*.7),-1.3,1.3).toFixed(3))})}
+    track.addEventListener('scroll',fdUpdate,{passive:true});window.addEventListener('resize',fdUpdate);fdUpdate();
+  }
+  if(!fine&&!RM){
+    var stT=$('stage'),t0d=performance.now();
+    (function drift(t){
+      if(!document.hidden){
+        var k=(t-t0d)/1000,x=Math.sin(k*.55)*.5,y=Math.cos(k*.43)*.5;
+        hero.style.setProperty('--mx',x.toFixed(3));hero.style.setProperty('--my',y.toFixed(3));
+        hero.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');hero.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');
+        if(stT){stT.style.setProperty('--tx',(Math.sin(k*.7)*6).toFixed(2));stT.style.setProperty('--ty',(Math.cos(k*.6)*6).toFixed(2))}
+        [].forEach.call(document.querySelectorAll('.bleed,.collage figure'),function(b,i){b.style.setProperty('--gx',(50+Math.sin(k*.5+i)*40).toFixed(1)+'%');b.style.setProperty('--gy',(50+Math.cos(k*.4+i*1.7)*40).toFixed(1)+'%')});
+      }
+      requestAnimationFrame(drift);
+    })(t0d);
+  }
 
   /* pointer: hero parallax + glow, product tilt, magnetic buttons */
   if(fine&&!RM){
