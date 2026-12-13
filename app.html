@@ -875,7 +875,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .mod,.bcard,.lhero,.mecard{box-shadow:var(--sh-2)}
 .bcard{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%),var(--g-card)}
 
-/* ===== ambient motion (Log charts): slow, tiny, desynchronised; off in calm / reduced-motion ===== */
+/* ===== ambient motion (Log charts): slow, tiny, desynchronised; off only via in-app Reduce motion (calm) ===== */
 @keyframes ddFloat{from{translate:-4px 3px}to{translate:4px -5px}}
 @keyframes petGlow{50%{filter:brightness(1.16) saturate(1.2);scale:1.04}}
 @keyframes pbGlow{50%{filter:brightness(1.18) saturate(1.1)}}
@@ -892,7 +892,6 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .chart circle.l{animation:lastPulse 2.6s ease-in-out infinite}
 .bar.sel i{animation:selGlow 3.6s ease-in-out infinite}
 html.calm .clock .dd,html.calm .petal .pt,html.calm .pbars .pb i,html.calm .bc .big,html.calm .bc .sml,html.calm .chart circle.l,html.calm .bar.sel i{animation:none!important}
-@media(prefers-reduced-motion:reduce){.clock .dd,.petal .pt,.pbars .pb i,.bc .big,.bc .sml,.chart circle.l,.bar.sel i{animation:none!important}}
 @keyframes heroA{from{translate:-12px 10px;scale:1}to{translate:8px -8px;scale:1.07}}
 @keyframes heroB{from{translate:-16px 4px;scale:1}to{translate:18px -6px;scale:1.1}}
 @keyframes sdWave{0%,100%{scale:1 .78}50%{scale:1 1.22}}
@@ -901,7 +900,6 @@ html.calm .clock .dd,html.calm .petal .pt,html.calm .pbars .pb i,html.calm .bc .
 .sdots i{animation:sdWave 2.8s ease-in-out infinite}
 .sdots i:nth-child(2){animation-delay:-.4s}.sdots i:nth-child(3){animation-delay:-.8s}.sdots i:nth-child(4){animation-delay:-1.2s}.sdots i:nth-child(5){animation-delay:-1.6s}.sdots i:nth-child(6){animation-delay:-2s}.sdots i:nth-child(7){animation-delay:-2.4s}
 html.calm .lhero .c1,html.calm .lhero .c2,html.calm .sdots i{animation:none!important}
-@media(prefers-reduced-motion:reduce){.lhero .c1,.lhero .c2,.sdots i{animation:none!important}}
 </style>
 </head>
 <body>
