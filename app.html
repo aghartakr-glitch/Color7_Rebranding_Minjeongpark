@@ -875,7 +875,7 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .mod,.bcard,.lhero,.mecard{box-shadow:var(--sh-2)}
 .bcard{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%),var(--g-card)}
 
-/* ===== ambient motion (Log charts): slow, tiny, desynchronised; off only via in-app Reduce motion (calm) ===== */
+/* ===== ambient motion (Log charts): slow, tiny, desynchronised; always on ===== */
 @keyframes ddFloat{from{translate:-4px 3px}to{translate:4px -5px}}
 @keyframes petGlow{50%{filter:brightness(1.16) saturate(1.2);scale:1.04}}
 @keyframes pbGlow{50%{filter:brightness(1.18) saturate(1.1)}}
@@ -991,7 +991,6 @@ html.calm .lhero .c1,html.calm .lhero .c2,html.calm .sdots i{animation:none!impo
         <div class="set"><div><span>Auto stop</span><small>20분이 되면 끝내요</small></div><button class="sw on" data-sw aria-label="Auto stop"></button></div>
       </div>
       <div class="sgrp glass rise" style="--i:3"><span class="gl">Display & data</span>
-        <div class="set"><div><span>Reduce motion</span><small>Particles & background motion off</small></div><button class="sw" id="calm" aria-label="Reduce motion" aria-pressed="false"></button></div>
         <div class="set"><div><span>Demo data</span><small>쌓인 기록을 지우고 예시로 되돌려요 · 새로고침해도 초기화돼요</small></div><button class="fin" id="reseed" type="button">Reset</button></div>
       </div>
       <div class="links rise" style="--i:6"><a href="index.html">← LUMORA site</a><a href="https://color7.co.kr" target="_blank" rel="noopener">Color Seven ↗</a></div>
@@ -1559,9 +1558,6 @@ $('gfill').style.setProperty('--g',clamp(wt/GOAL*100,0,100)+'%');
 
   /* me */
   all('[data-sw]').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on')})});
-  (function(){var b=$('calm'),k='lumora-calm',on=false;try{on=!embed&&localStorage.getItem(k)==='1'}catch(e){}
-    function ap(){document.documentElement.classList.toggle('calm',on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
-    ap();b.addEventListener('click',function(){on=!on;try{localStorage.setItem(k,on?'1':'0')}catch(e){}ap()})})();
   $('reseed').addEventListener('click',function(){if(embed)return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
 
   /* navigation */
