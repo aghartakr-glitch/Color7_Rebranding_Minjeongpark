@@ -876,13 +876,13 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .bcard{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%),var(--g-card)}
 
 /* ===== ambient motion (Log charts): slow, tiny, desynchronised; off in calm / reduced-motion ===== */
-@keyframes ddFloat{from{translate:-2px 1.5px}to{translate:2px -2.5px}}
-@keyframes petGlow{50%{filter:brightness(1.07) saturate(1.12)}}
-@keyframes pbGlow{50%{filter:brightness(1.09)}}
-@keyframes bcBreath{to{scale:1.025}}
-@keyframes smlFloat{from{translate:-3px 2px}to{translate:3px -3px}}
-@keyframes lastPulse{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent))}}
-@keyframes selGlow{50%{filter:brightness(1.08)}}
+@keyframes ddFloat{from{translate:-4px 3px}to{translate:4px -5px}}
+@keyframes petGlow{50%{filter:brightness(1.16) saturate(1.2);scale:1.04}}
+@keyframes pbGlow{50%{filter:brightness(1.18) saturate(1.1)}}
+@keyframes bcBreath{to{scale:1.05}}
+@keyframes smlFloat{from{translate:-7px 5px}to{translate:7px -6px}}
+@keyframes lastPulse{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 9px var(--c))}}
+@keyframes selGlow{50%{filter:brightness(1.16)}}
 .clock .dd{animation:ddIn .6s var(--ease) both,ddFloat calc(5s + var(--n) * .37s) ease-in-out infinite alternate;animation-delay:calc(var(--n) * 40ms + .2s),calc(var(--n) * -.9s)}
 .clock .dd:nth-of-type(odd){animation-direction:normal,alternate-reverse}
 .petal .pt{animation:petIn .9s var(--ease) both,petGlow 4.5s ease-in-out infinite;animation-delay:calc(var(--n) * 70ms),calc(var(--n) * -.6s)}
@@ -893,6 +893,15 @@ h1 em{font-size:1.08em;font-weight:400;letter-spacing:-.01em}
 .bar.sel i{animation:selGlow 3.6s ease-in-out infinite}
 html.calm .clock .dd,html.calm .petal .pt,html.calm .pbars .pb i,html.calm .bc .big,html.calm .bc .sml,html.calm .chart circle.l,html.calm .bar.sel i{animation:none!important}
 @media(prefers-reduced-motion:reduce){.clock .dd,.petal .pt,.pbars .pb i,.bc .big,.bc .sml,.chart circle.l,.bar.sel i{animation:none!important}}
+@keyframes heroA{from{translate:-12px 10px;scale:1}to{translate:8px -8px;scale:1.07}}
+@keyframes heroB{from{translate:-16px 4px;scale:1}to{translate:18px -6px;scale:1.1}}
+@keyframes sdWave{0%,100%{scale:1 .78}50%{scale:1 1.22}}
+.lhero .c1{animation:heroA 7s ease-in-out infinite alternate}
+.lhero .c2{animation:heroB 9s ease-in-out -3s infinite alternate}
+.sdots i{animation:sdWave 2.8s ease-in-out infinite}
+.sdots i:nth-child(2){animation-delay:-.4s}.sdots i:nth-child(3){animation-delay:-.8s}.sdots i:nth-child(4){animation-delay:-1.2s}.sdots i:nth-child(5){animation-delay:-1.6s}.sdots i:nth-child(6){animation-delay:-2s}.sdots i:nth-child(7){animation-delay:-2.4s}
+html.calm .lhero .c1,html.calm .lhero .c2,html.calm .sdots i{animation:none!important}
+@media(prefers-reduced-motion:reduce){.lhero .c1,.lhero .c2,.sdots i{animation:none!important}}
 </style>
 </head>
 <body>
